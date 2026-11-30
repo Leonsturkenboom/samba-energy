@@ -257,3 +257,19 @@
     .case-kpi-label { font-size: 0.95rem; }
     .case-link { right: 14px; bottom: 14px; padding: 10px 14px; }
 }
+
+/* ---- JOUW ASSETS: SAMBA-film achter het blauwe vlak ---- */
+.assets-section > .assets-film-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--blue-accent);
+    opacity: 0.82;
+    pointer-events: none;
+}
+
+.assets-section > .assets-header,
+.assets-section > .assets-carousel-wrapper {
+    position: relative;
+    z-index: 2;
+}
