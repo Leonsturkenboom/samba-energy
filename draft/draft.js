@@ -109,13 +109,32 @@
             }
         }
 
-        // ONZE KLANTEN: het microgrid-verhaal start één keer zodra de sectie in beeld komt
+        // ONZE KLANTEN: achtergrondlijnen als video. Het verhaal (intro) speelt één keer
+        // zodra de sectie in beeld komt; daarna naadloos de loop in de eindstand.
         var section = document.getElementById('success');
+        var intro = section && section.querySelector('.cases-bg-intro');
+        var loop = section && section.querySelector('.cases-bg-loop');
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function showLoop(play) {
+            if (!loop) return;
+            loop.classList.add('is-on');
+            if (intro) intro.classList.remove('is-on');
+            if (play) { var p = loop.play(); if (p && p.catch) p.catch(function () {}); }
+        }
+        if (intro && loop) {
+            if (reduce) {
+                showLoop(false); // stilstaand beeld van de eindstand
+            } else {
+                intro.addEventListener('ended', function () { showLoop(true); });
+                intro.addEventListener('play', function () { loop.preload = 'auto'; loop.load(); });
+            }
+        }
         if (section && 'IntersectionObserver' in window) {
             var io = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) {
                         section.classList.add('is-live');
+                        if (intro && !reduce) { var p = intro.play(); if (p && p.catch) p.catch(function () { showLoop(true); }); }
                         io.disconnect();
                     }
                 });
@@ -123,6 +142,7 @@
             io.observe(section);
         } else if (section) {
             section.classList.add('is-live');
+            showLoop(!reduce);
         }
 
         // Kaart omdraaien naar het microgrid van de klant (en terug)
