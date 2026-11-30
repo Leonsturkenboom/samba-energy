@@ -88,7 +88,26 @@
     document.addEventListener('DOMContentLoaded', function () {
         // Film achter JOUW ASSETS: script.js zet assets-video's op 0,2x; deze film op 0,5x
         var film = document.querySelector('#assets .assets-film');
-        if (film) film.addEventListener('play', function () { film.playbackRate = 0.5; });
+        if (film) {
+            film.addEventListener('play', function () { film.playbackRate = 0.5; });
+            // Elke keer dat je bij JOUW ASSETS komt, begint de film bij de mini-pc (begin van de loop)
+            var assets = document.getElementById('assets');
+            if (assets && 'IntersectionObserver' in window) {
+                var inView = false;
+                new IntersectionObserver(function (entries) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting && !inView) {
+                            inView = true;
+                            try { film.currentTime = 0; } catch (e) { /* nog niet geladen: begint vanzelf bij 0 */ }
+                            var p = film.play();
+                            if (p && p.catch) p.catch(function () {});
+                        } else if (!entry.isIntersecting) {
+                            inView = false;
+                        }
+                    });
+                }, { threshold: 0.3 }).observe(assets);
+            }
+        }
 
         // ONZE KLANTEN: het microgrid-verhaal start één keer zodra de sectie in beeld komt
         var section = document.getElementById('success');
