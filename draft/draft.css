@@ -1,0 +1,244 @@
+/* ========================================
+   DRAFT: Section 6 ONZE KLANTEN (succesverhalen)
+   Only loaded by /draft/. Move into style.css when the draft goes live.
+   ======================================== */
+
+.cases-section {
+    background: #F5F0EB;
+    padding: 96px 0;
+}
+
+.cases-section > .container {
+    width: 100%;
+}
+
+.cases-section .section-header {
+    margin-bottom: 48px;
+}
+
+.cases-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    margin-bottom: 14px;
+}
+
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* ---- Card ---- */
+.case-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid #E6DFD7;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.case-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+}
+
+/* Kop: type + bedrijfsnaam */
+.case-head {
+    padding: 22px 24px 18px;
+}
+
+.case-type {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--green-dark);
+}
+
+.case-name {
+    font-family: var(--font-body);
+    font-size: 1.35rem;
+    font-weight: 500;
+    color: var(--bg-dark);
+    margin-top: 6px;
+    line-height: 1.25;
+}
+
+/* Foto links, hoofdresultaat rechts */
+.case-body {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    flex: 1;
+    min-height: 240px;
+}
+
+.case-photo {
+    position: relative;
+    overflow: hidden;
+    background: #E6DFD7;
+}
+
+.case-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s ease;
+}
+
+.case-card:hover .case-photo img {
+    transform: scale(1.04);
+}
+
+.case-photo--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        repeating-linear-gradient(-45deg, transparent 0 14px, rgba(33, 33, 33, 0.05) 14px 16px),
+        #E6DFD7;
+}
+
+.case-photo--placeholder span {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #8A8178;
+}
+
+.case-result {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 20px 18px;
+    background: var(--bg-dark);
+    color: var(--white);
+}
+
+.case-result-value {
+    font-family: var(--font-data);
+    font-size: clamp(1.35rem, 1.9vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--accent-yellow);
+    white-space: nowrap;
+}
+
+.case-result-label {
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    line-height: 1.35;
+}
+
+.case-result-note {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.5px;
+    opacity: 0.55;
+    margin-top: 4px;
+}
+
+/* Link naar de subpagina */
+.case-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--bg-dark);
+    text-decoration: none;
+    border-top: 1px solid #EEE8E1;
+    transition: background 0.25s ease;
+}
+
+.case-link:hover {
+    background: var(--accent-yellow);
+}
+
+.case-link-arrow {
+    transition: transform 0.25s ease;
+}
+
+.case-link:hover .case-link-arrow {
+    transform: translateX(4px);
+}
+
+/* Kaarten komen na elkaar binnen */
+.cases-section .cases-grid .case-card {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease;
+}
+.cases-section .cases-grid.revealed .case-card { opacity: 1; transform: translateY(0); }
+.cases-section .cases-grid.revealed .case-card:nth-child(1) { transition-delay: 0.1s; }
+.cases-section .cases-grid.revealed .case-card:nth-child(2) { transition-delay: 0.25s; }
+.cases-section .cases-grid.revealed .case-card:nth-child(3) { transition-delay: 0.4s; }
+.cases-section .cases-grid.revealed .case-card:hover { transform: translateY(-4px); transition-delay: 0s; }
+
+/* ---- Variant A (?variant=a): resultaat rechts in de kop, foto volle breedte eronder ---- */
+.cases--a .case-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "head result"
+        "photo photo"
+        "link link";
+}
+.cases--a .case-body { display: contents; }
+.cases--a .case-head { grid-area: head; }
+.cases--a .case-photo { grid-area: photo; aspect-ratio: 4 / 3; }
+.cases--a .case-link { grid-area: link; }
+.cases--a .case-result {
+    grid-area: result;
+    background: transparent;
+    color: var(--bg-dark);
+    align-items: flex-end;
+    text-align: right;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 22px 24px 18px 0;
+}
+.cases--a .case-result-value {
+    color: var(--bg-dark);
+    background: linear-gradient(transparent 58%, var(--accent-yellow) 58%);
+    padding: 0 2px;
+}
+.cases--a .case-result-label { font-size: 0.78rem; max-width: 130px; }
+.cases--a .case-result-note { display: none; }
+
+/* ---- Responsive ---- */
+@media (max-width: 1024px) {
+    .cases-grid {
+        grid-template-columns: 1fr;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+    .case-body { min-height: 220px; }
+}
+
+@media (max-width: 480px) {
+    .cases-section { padding: 64px 0; }
+    .case-body { grid-template-columns: 1fr; }
+    .case-photo { aspect-ratio: 16 / 10; }
+    .case-result { padding: 18px 20px; }
+    .cases--a .case-result { padding: 22px 20px 18px 0; }
+}

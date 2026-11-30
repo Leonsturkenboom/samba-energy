@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vind je ritme</title>
+    <link rel="icon" type="image/svg+xml" href="/Logo SAMBA.svg">
+    <meta name="description" content="Intelligent gestuurd platform dat je assets monitort, gebruik optimaliseert, kosten verlaagt en je binnen de netlimiet houdt.">
+    <meta name="keywords" content="SAMBA, smart asset management, bedrijfsautomatisering, business automation, energy management, energie management, energiebeheer, energy optimization, energie-optimalisatie, smart grid, zonne-energie, solar energy, solar panels, zonnepanelen, dynamische energieprijzen, dynamic energy pricing, EV laadpalen, EV charging stations, electric vehicle charging, batterijopslag, battery storage, energy storage, warmtepomp, heat pump, boiler, verlichting, lighting, smart lighting, AI forecasting, machine learning, energy forecasting, energievoorspelling, demand response, load balancing, peak shaving, piekscheren, energiebesparing, energy savings, cost reduction, kostenbesparing, duurzaamheid, sustainability, green energy, groene energie, renewable energy, hernieuwbare energie, grid optimization, netoptimalisatie, power management, asset monitoring, asset tracking, IoT, internet of things, smart building, slim gebouw, facility management, energy dashboard, real-time monitoring, automatisering, automation, SaaS, energy platform, energieplatform, MKB, SME, bedrijfsenergie, commercial energy, industrial energy">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="author" content="SAMBA Energy">
+    <link rel="canonical" href="https://samba.energy/">
+    <meta property="og:title" content="SAMBA | Verlaag je energiekosten met slimme asset management & bedrijfsautomatisering">
+    <meta property="og:description" content="Intelligent gestuurd platform dat je assets monitort, gebruik optimaliseert, kosten verlaagt en je binnen de netlimiet houdt.">
+    <meta property="og:url" content="https://samba.energy/">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://samba.energy/images/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="SAMBA Energy">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://samba.energy/images/og-image.jpg">
+    <meta name="twitter:title" content="SAMBA | Verlaag je energiekosten met slimme asset management & bedrijfsautomatisering">
+    <meta name="twitter:description" content="Intelligent gestuurd platform dat je assets monitort, gebruik optimaliseert, kosten verlaagt en je binnen de netlimiet houdt.">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "SAMBA Energy",
+        "url": "https://samba.energy",
+        "description": "Intelligent gestuurd platform dat je assets monitort, gebruik optimaliseert, kosten verlaagt en je binnen de netlimiet houdt.",
+        "logo": "https://samba.energy/Logo SAMBA.svg"
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "SAMBA Energy",
+        "url": "https://samba.energy/",
+        "potentialAction": {
+            "@type": "SearchAction",
+            "target": "https://samba.energy/?q={search_term_string}",
+            "query-input": "required name=search_term_string"
+        }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "SAMBA Energy — Slim energiebeheer",
+        "url": "https://samba.energy/",
+        "description": "Intelligent gestuurd platform dat je assets monitort, gebruik optimaliseert, kosten verlaagt en je binnen de netlimiet houdt.",
+        "hasPart": [
+            {
+                "@type": "WebPageElement",
+                "name": "Waarom SAMBA",
+                "description": "Herkenbaar? De problemen die SAMBA oplost voor energiebeheer.",
+                "url": "https://samba.energy/#problem"
+            },
+            {
+                "@type": "WebPageElement",
+                "name": "Slim energiebeheer",
+                "description": "Eén app, volledige controle over je energieverbruik en assets.",
+                "url": "https://samba.energy/#smart"
+            },
+            {
+                "@type": "WebPageElement",
+                "name": "Automatisch besparen",
+                "description": "Automatisch besparen, altijd binnen de netlimiet.",
+                "url": "https://samba.energy/#flexible"
+            },
+            {
+                "@type": "WebPageElement",
+                "name": "Jouw assets",
+                "description": "Jouw assets slim aangestuurd: zonnepanelen, batterijen, laadpalen.",
+                "url": "https://samba.energy/#assets"
+            },
+            {
+                "@type": "WebPageElement",
+                "name": "Ontdek jouw besparing",
+                "description": "Bereken wat SAMBA voor jou kan besparen en vraag een demo aan.",
+                "url": "https://samba.energy/#request"
+            }
+        ]
+    }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css?v=20260523a">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261130a">
+</head>
+<body>
+
+    <!-- Cookie Banner -->
+    <div class="cookie-banner" id="cookieBanner">
+        <div class="cookie-content">
+            <p class="cookie-text" data-i18n="cookie.text">Deze website gebruikt cookies om je ervaring te verbeteren. Door verder te gaan ga je akkoord met ons cookiebeleid.</p>
+            <div class="cookie-buttons">
+                <button class="cookie-btn cookie-accept" id="cookieAccept" data-i18n="cookie.accept">Accepteren</button>
+                <button class="cookie-btn cookie-decline" id="cookieDecline" data-i18n="cookie.decline">Weigeren</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <a href="#" class="nav-logo">
+                    <img class="logo-icon" src="/Logo SAMBA.svg" alt="SAMBA" width="32" height="32">
+                </a>
+                <span class="nav-dashes" id="navDashes">
+                    <span class="nav-dashes-inner">/ / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / / /</span>
+                </span>
+            </div>
+            <div class="nav-right">
+                <ul class="nav-links">
+                    <li><a href="#problem" data-i18n="nav.problem">PROBLEEM</a></li>
+                    <li><a href="#smart" data-i18n="nav.smart">PRODUCT</a></li>
+                    <li><a href="#flexible" data-i18n="nav.flexible">WERKING</a></li>
+                    <li><a href="#assets" data-i18n="nav.assets">JOUW ASSETS</a></li>
+                    <li><a href="#success" data-i18n="nav.success">ONZE KLANTEN</a></li>
+                </ul>
+                <button class="cta-cycling" id="ctaCycling" aria-label="Plan een demo of energiescan">
+                    <span class="cta-cycling-text" id="ctaCyclingText">PLAN DEMO</span>
+                </button>
+                <button class="lang-globe" id="langToggle" aria-label="Wissel taal">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                    </svg>
+                </button>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Section 1: Hero -->
+    <section class="hero" id="hero">
+        <div class="slash-bg" id="slashBg"></div>
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="heartbeat-container">
+                    <svg class="heartbeat-svg" viewBox="0 0 600 80" preserveAspectRatio="none">
+                        <path class="heartbeat-line" d="M0,40 L150,40 L180,40 L200,10 L220,70 L240,20 L260,50 L280,35 L300,40 L600,40" fill="none" stroke="#EEFF41" stroke-width="3"/>
+                    </svg>
+                </div>
+                <h1 class="hero-title">
+                    <span class="hero-line hero-line-1" data-i18n="hero.line1">Ritme in je assets,</span>
+                    <span class="hero-line hero-line-2" data-i18n="hero.line2">Grip op de zaak</span>
+                </h1>
+                <p class="hero-subtitle" data-i18n="hero.subtitle">Intelligent gestuurd platform dat je assets monitort, gebruik optimaliseert, kosten verlaagt en je binnen de netlimiet houdt.</p>
+                <div class="hero-buttons">
+                    <a href="#request" class="btn btn-outline" data-i18n="hero.cta1">Bekijk een live demo</a>
+                    <a href="#request" class="btn btn-outline" data-i18n="hero.cta2">Bereken je besparing</a>
+                </div>
+            </div>
+            <div class="globe-container">
+                <div class="globe-wrapper">
+                    <canvas id="globeCanvas" width="550" height="600"></canvas>
+                </div>
+            </div>
+        </div>
+        <a href="#problem" class="scroll-indicator">
+            <svg class="scroll-indicator-arrow" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Section 2: Abbreviation Marquee -->
+    <section class="abbreviation" id="abbreviation">
+        <div class="marquee">
+            <div class="marquee-content" id="marqueeContent"><span>SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / </span><span>SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / SLIMME ASSET MANAGEMENT &amp; BEDRIJFSAUTOMATISERING / </span></div>
+        </div>
+    </section>
+
+    <!-- Section 2b: Problem Statement -->
+    <section class="problem-section" id="problem">
+        <video class="problem-video lazy-video" id="problemVideo" muted playsinline preload="none" data-src="/achtergrond-landingspagina.mp4" poster="/images/problem-poster.jpg">
+        </video>
+        <div class="problem-overlay"></div>
+        <div class="container">
+            <div class="problem-inner scroll-reveal">
+                <h2 class="problem-title" data-i18n="problem.title">Herkenbaar?</h2>
+                <div class="problem-grid">
+                    <div class="problem-item">
+                        <div class="problem-icon">
+                            <svg viewBox="0 0 48 48" width="64" height="64" fill="none">
+                                <text x="1" y="22" font-family="IBM Plex Sans, sans-serif" font-size="26" font-weight="700" fill="currentColor">&euro;</text>
+                                <path d="M16 38 L22 30 L28 34 L36 20 L44 14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M38 14 L44 14 L44 20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <p data-i18n="problem.item1">Hoge energiekosten drukken je marge</p>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-icon">
+                            <svg viewBox="0 0 48 48" width="64" height="64" fill="none">
+                                <path d="M24 8 L24 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M10 24 L16 24 M32 24 L38 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="24" cy="24" r="14" stroke="currentColor" stroke-width="2"/>
+                                <path d="M20 20 L28 28 M28 20 L20 28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M24 38 L24 42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <p data-i18n="problem.item2">Netcongestie beperkt je groei</p>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-icon">
+                            <svg viewBox="0 0 48 48" width="64" height="64" fill="none">
+                                <rect x="4" y="8" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <rect x="30" y="8" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <rect x="4" y="28" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <rect x="30" y="28" width="14" height="14" rx="3" stroke="currentColor" stroke-width="2"/>
+                                <path d="M18 15 L30 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.4"/>
+                                <path d="M18 35 L30 35" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.4"/>
+                                <path d="M11 22 L11 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.4"/>
+                                <path d="M37 22 L37 28" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="3 3" opacity="0.4"/>
+                            </svg>
+                        </div>
+                        <p data-i18n="problem.item3">Je assets werken niet samen</p>
+                    </div>
+                    <div class="problem-item">
+                        <div class="problem-icon">
+                            <svg viewBox="0 0 48 48" width="64" height="64" fill="none">
+                                <rect x="6" y="10" width="36" height="24" rx="4" stroke="currentColor" stroke-width="2"/>
+                                <line x1="18" y1="38" x2="30" y2="38" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="24" y1="34" x2="24" y2="38" stroke="currentColor" stroke-width="2"/>
+                                <text x="19" y="27" font-family="IBM Plex Sans, sans-serif" font-size="16" font-weight="700" fill="currentColor">?</text>
+                            </svg>
+                        </div>
+                        <p data-i18n="problem.item4">Geen overzicht, geen controle</p>
+                    </div>
+                </div>
+                <div class="problem-bottom">
+                    <p class="problem-cta" data-i18n="problem.cta">SAMBA lost dit op. In &eacute;&eacute;n platform.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: SMART / KPIs -->
+    <section class="smart-section" id="smart">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title yellow" data-i18n="smart.title">E&eacute;n app, volledige controle</h2>
+                <p class="section-subtitle yellow" data-i18n="smart.subtitle">Verlaag als MKBer je energiekosten met slimme optimalisatie van al je assets vanuit &eacute;&eacute;n dashboard</p>
+            </div>
+            <div class="smart-cards scroll-reveal">
+                <!-- Card 1: Kosten besparen -->
+                <div class="smart-card">
+                    <div class="smart-card-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <!-- Grey trail (hidden, appears on expand, stays in place) -->
+                            <path d="M8 14 L14 18 L20 16 L26 26 L32 24 L38 32" fill="none" stroke="currentColor" class="smart-trail smart-grey" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M34 32 L40 33 L39 27" fill="none" stroke="currentColor" class="smart-trail smart-grey" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <!-- Arrow (yellow on expand, animates away) -->
+                            <path d="M8 14 L14 18 L20 16 L26 26 L32 24 L38 32" fill="none" stroke="currentColor" class="smart-arrow" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M34 32 L40 33 L39 27" fill="none" stroke="currentColor" class="smart-arrow-head" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <text x="34" y="12" font-family="IBM Plex Sans, sans-serif" font-size="18" font-weight="700" fill="currentColor">&euro;</text>
+                        </svg>
+                    </div>
+                    <h3 class="smart-card-title" data-i18n="smart.card1.title">Kosten besparen</h3>
+                    <p class="smart-card-desc" data-i18n="smart.card1.desc">Bespaar tot wel 50% in combinatie met dynamische energieprijzen of gewoon door hoger gebruik van je eigen zonnepanelen.</p>
+                </div>
+                <!-- Card 2: AI forecasting -->
+                <div class="smart-card">
+                    <div class="smart-card-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <path d="M6 34 L12 30 L18 32 L24 24 L30 26 L36 18 L42 14" fill="none" stroke="currentColor" class="smart-grey" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.4"/>
+                            <path d="M6 34 L12 30 L18 32 L24 24" fill="none" stroke="currentColor" class="smart-grey" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M24 24 L30 20 L36 16 L42 10" fill="none" stroke="currentColor" class="smart-dash" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+                            <circle cx="24" cy="24" r="3" fill="currentColor"/>
+                            <circle cx="9" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                            <path d="M9 2 L9 5 M9 13 L9 16 M2 9 L5 9 M13 9 L16 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="9" cy="9" r="1.5" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h3 class="smart-card-title" data-i18n="smart.card2.title">Slimme forecasting</h3>
+                    <p class="smart-card-desc" data-i18n="smart.card2.desc">Om per dag en per week het gebruik van je assets te plannen, maken we gebruik van AI multi-data gedreven forecasting algoritmen.</p>
+                </div>
+                <!-- Card 3: Simpel -->
+                <div class="smart-card">
+                    <div class="smart-card-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <rect x="6" y="8" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+                            <rect x="10" y="13" width="10" height="7" rx="2" fill="currentColor" class="smart-content smart-grey-fill" opacity="0.2"/>
+                            <rect x="23" y="13" width="15" height="3" rx="1.5" fill="currentColor" class="smart-content smart-grey-fill" opacity="0.3"/>
+                            <rect x="23" y="19" width="10" height="3" rx="1.5" fill="currentColor" class="smart-content smart-grey-fill" opacity="0.15"/>
+                            <rect x="10" y="25" width="28" height="3" rx="1.5" fill="currentColor" class="smart-content smart-grey-fill" opacity="0.1"/>
+                            <line x1="18" y1="38" x2="30" y2="38" stroke="currentColor" class="smart-grey" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="24" y1="34" x2="24" y2="38" stroke="currentColor" class="smart-grey" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <h3 class="smart-card-title" data-i18n="smart.card3.title">Simpel</h3>
+                    <p class="smart-card-desc" data-i18n="smart.card3.desc">Al je asset-beheer vanuit &eacute;&eacute;n app. Implementatie volledig verzorgd en met doorlopende ondersteuning.</p>
+                </div>
+                <!-- Card 4: Veilig -->
+                <div class="smart-card">
+                    <div class="smart-card-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <path d="M24 6 L40 14 V26 C40 36, 32 44, 24 46 C16 44, 8 36, 8 26 V14 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="20" y="20" width="8" height="10" rx="2" fill="none" stroke="currentColor" class="smart-grey" stroke-width="2"/>
+                            <path d="M21 20 V17 C21 14, 24 12, 27 14 V20" fill="none" stroke="currentColor" class="smart-grey smart-shackle" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="24" cy="25" r="1.5" fill="currentColor" class="smart-grey-fill"/>
+                        </svg>
+                    </div>
+                    <h3 class="smart-card-title" data-i18n="smart.card4.title">Veilig</h3>
+                    <p class="smart-card-desc" data-i18n="smart.card4.desc">Lokale aansturing en dataopslag. Werkt volledig in eigen beheer, blijft operationeel bij internet- of stroomuitval en is digitaal veilig afgeschermd.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: FLEXIBLE -->
+    <section class="flexible-section" id="flexible">
+        <video class="section-video lazy-video" muted playsinline preload="none" loop data-src="/videos/Flexibel.mp4" poster="/images/flexibel-poster.jpg">
+        </video>
+        <div class="section-overlay"></div>
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title dark" data-i18n="flexible.title">Automatisch besparen, altijd binnen de limiet</h2>
+                <p class="section-subtitle dark" data-i18n="flexible.subtitle">Verbruik meer als energie goedkoop is, minder als het duur is en blijf altijd onder je netlimiet</p>
+            </div>
+            <div class="flexible-tabs scroll-reveal">
+                <button class="tab-btn active" data-tab="cost-savings" data-i18n="flexible.tab1">Kostenbesparing</button>
+                <button class="tab-btn" data-tab="grid-limit" data-i18n="flexible.tab2">Netlimiet</button>
+            </div>
+            <div class="flexible-content scroll-reveal">
+                <!-- Cost Savings Tab -->
+                <div class="tab-panel active" id="tab-cost-savings">
+                    <h3 class="tab-subtitle" data-i18n="flexible.cost.title">Bespaar kosten met slim timen</h3>
+                    <div class="chart-comparison">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <span class="chart-card-title" data-i18n="flexible.cost.without">Zonder SAMBA</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                            <p class="chart-card-desc" data-i18n="flexible.cost.without.desc">Verbruik is niet afgestemd op zonne-opwek of lage dynamische energieprijzen. Veel energie wordt ingekocht wanneer de prijs hoog is.</p>
+                            <div class="chart-wrapper">
+                                <div id="chartWithout" style="width:100%;height:100%;"></div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <span class="chart-card-title" data-i18n="flexible.cost.with">Met SAMBA</span>
+                                <span class="status-dot green"></span>
+                            </div>
+                            <p class="chart-card-desc" data-i18n="flexible.cost.with.desc">Verbruik volgt de zonne-opwek of wanneer prijzen laag zijn vanuit het net. Hierdoor bespaar je significant kosten.</p>
+                            <div class="chart-wrapper">
+                                <div id="chartWith" style="width:100%;height:100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Grid Limit Tab -->
+                <div class="tab-panel" id="tab-grid-limit">
+                    <h3 class="tab-subtitle" data-i18n="flexible.grid.title">Blijf binnen je netcapaciteit</h3>
+                    <div class="chart-comparison">
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <span class="chart-card-title" data-i18n="flexible.grid.without">Zonder SAMBA</span>
+                                <span class="status-dot red"></span>
+                            </div>
+                            <p class="chart-card-desc" data-i18n="flexible.grid.without.desc">Verbruik overschrijdt regelmatig de netlimiet. Dit leidt tot boetes en hogere kosten voor je netaansluiting.</p>
+                            <div class="chart-wrapper">
+                                <div id="chartGridWithout" style="width:100%;height:100%;"></div>
+                            </div>
+                        </div>
+                        <div class="chart-card">
+                            <div class="chart-card-header">
+                                <span class="chart-card-title" data-i18n="flexible.grid.with">Met SAMBA</span>
+                                <span class="status-dot green"></span>
+                            </div>
+                            <p class="chart-card-desc" data-i18n="flexible.grid.with.desc">Houdt automatisch je verbruik onder de netlimiet. Voorkom daarmee boetes en bespaar significant op je netaansluiting.</p>
+                            <div class="chart-wrapper">
+                                <div id="chartGridWith" style="width:100%;height:100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 5: ASSETS -->
+    <section class="assets-section" id="assets">
+        <div class="assets-header scroll-reveal">
+            <h2 class="section-title yellow" data-i18n="assets.title">Jouw assets, slim aangestuurd</h2>
+            <p class="section-subtitle yellow" data-i18n="assets.subtitle">Van laadpaal tot verlichting: Elke asset bespaart en versimpelt onder SAMBA's regie</p>
+        </div>
+        <div class="assets-carousel-wrapper">
+            <div class="assets-carousel" id="assetsCarousel">
+                <!-- Card 1: Laadpark -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <rect x="12" y="16" width="18" height="10" rx="3" fill="none" class="icon-grey" stroke-width="2"/>
+                            <path d="M14 16 L17 8 L27 8 L30 16" fill="none" class="icon-grey" stroke-width="2" stroke-linejoin="round"/>
+                            <circle cx="17" cy="28" r="2" fill="none" class="icon-grey" stroke-width="1.5"/>
+                            <circle cx="27" cy="28" r="2" fill="none" class="icon-grey" stroke-width="1.5"/>
+                            <path d="M34 14 L34 8 L38 8 L38 20 L34 20 L34 18" fill="none" class="icon-yellow icon-animate-pulse" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <line x1="36" y1="11" x2="36" y2="17" class="icon-yellow" stroke-width="1.5" stroke-linecap="round"/>
+                            <path d="M38 13 L42 13" class="icon-yellow" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card1.title">Laadpark</h3>
+                    <p class="asset-headline" data-i18n="assets.card1.headline">Laad slimmer, betaal minder.</p>
+                    <p class="asset-desc" data-i18n="assets.card1.desc">Bespaar tot wel &euro;700 per laadpunt per jaar. Optimaliseert je laadmomenten op basis van energieprijzen, eigen zonne-opwek en aansluitcapaciteit.</p>
+                    <img class="asset-card-img" src="/images/laadpark.png" alt="Laadpark">
+                </div>
+                <!-- Card 2: Zonnepanelen -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <circle cx="24" cy="20" r="7" fill="none" class="icon-yellow" stroke-width="2"/>
+                            <path d="M24 8 L24 11 M24 29 L24 32 M12 20 L15 20 M33 20 L36 20 M15.5 11.5 L17.6 13.6 M30.4 26.4 L32.5 28.5 M32.5 11.5 L30.4 13.6 M17.6 26.4 L15.5 28.5" class="icon-yellow icon-animate-pulse" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M10 38 L16 38 L18 34 L22 40 L26 34 L30 40 L32 38 L38 38" fill="none" class="icon-grey" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card2.title">Zonnepanelen</h3>
+                    <p class="asset-headline" data-i18n="assets.card2.headline">Haal meer uit elke zonnige minuut.</p>
+                    <p class="asset-desc" data-i18n="assets.card2.desc">Bespaar tot wel 50% op je energierekening in combinatie met dynamische energieprijzen of gewoon door hoger gebruik van je eigen zonnepanelen.</p>
+                    <img class="asset-card-img" src="/images/zonnepaneel.png" alt="Zonnepanelen">
+                </div>
+                <!-- Card 3: Batterij -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <rect x="10" y="14" width="28" height="20" rx="4" fill="none" class="icon-grey" stroke-width="2"/>
+                            <rect x="38" y="20" width="4" height="8" rx="1" class="icon-grey-fill" opacity="0.4"/>
+                            <rect x="14" y="18" width="6" height="12" rx="1" class="icon-yellow-fill icon-animate-charge" opacity="0.15"/>
+                            <rect x="22" y="18" width="6" height="12" rx="1" class="icon-yellow-fill icon-animate-charge" opacity="0.25"/>
+                            <rect x="30" y="18" width="6" height="12" rx="1" class="icon-yellow-fill icon-animate-charge" opacity="0.1"/>
+                            <path d="M17 22 L17 26 M19 24 L15 24" class="icon-yellow" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card3.title">Batterij</h3>
+                    <p class="asset-headline" data-i18n="assets.card3.headline">Minder batterij, meer rendement.</p>
+                    <p class="asset-desc" data-i18n="assets.card3.desc">Dankzij slimme aansturing van je flexibele assets heb je 50&ndash;70% minder batterijcapaciteit nodig. Door onze holistische aansturing verdient de batterij zich sneller terug.</p>
+                    <img class="asset-card-img" src="/images/batterij.png" alt="Batterij">
+                </div>
+                <!-- Card 4: Back-up power -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <path d="M24 6 C13 6 4 15 4 26 C4 37 13 46 24 46 C35 46 44 37 44 26 C44 15 35 6 24 6Z" fill="none" class="icon-grey" stroke-width="2"/>
+                            <path d="M20 16 L20 24 L16 24 L26 38 L26 28 L30 28 L20 16Z" class="icon-yellow-fill icon-animate-pulse"/>
+                            <path d="M14 26 L8 26 M34 26 L40 26" class="icon-grey" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card4.title">Back-up power</h3>
+                    <p class="asset-headline" data-i18n="assets.card4.headline">Verzeker continu&iuml;teit, sta niet stil.</p>
+                    <p class="asset-desc" data-i18n="assets.card4.desc">Schakelt naadloos over bij stroomuitval of netcongestie. Ons platform prioriteert je kritieke processen en niet-essenti&euml;le apparaten worden uitgeschakeld.</p>
+                    <img class="asset-card-img" src="/images/back-up.png" alt="Back-up power">
+                </div>
+                <!-- Card 5: Andere flex assets -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <rect x="8" y="10" width="14" height="12" rx="2" fill="none" class="icon-grey" stroke-width="2"/>
+                            <rect x="26" y="10" width="14" height="12" rx="2" fill="none" class="icon-grey" stroke-width="2"/>
+                            <rect x="8" y="26" width="14" height="12" rx="2" fill="none" class="icon-grey" stroke-width="2"/>
+                            <rect x="26" y="26" width="14" height="12" rx="2" fill="none" class="icon-grey" stroke-width="2"/>
+                            <circle cx="15" cy="16" r="2" class="icon-yellow-fill icon-animate-pulse" opacity="0.5"/>
+                            <circle cx="33" cy="16" r="2" class="icon-yellow-fill icon-animate-pulse" opacity="0.5"/>
+                            <circle cx="15" cy="32" r="2" class="icon-yellow-fill icon-animate-pulse" opacity="0.5"/>
+                            <circle cx="33" cy="32" r="2" class="icon-yellow-fill icon-animate-pulse" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card5.title">Andere flex assets</h3>
+                    <p class="asset-headline" data-i18n="assets.card5.headline">Automatisch besparen, afgestemd op jouw proces.</p>
+                    <p class="asset-desc" data-i18n="assets.card5.desc">Bespaar tot wel 50% op je energierekening per asset. Van warmtepompen, boilers tot koelcellen en heftrucks: stuurt al je flexibele assets aan op energieprijzen en zonne-opwek.</p>
+                    <img class="asset-card-img" src="/images/flex-assets.png" alt="Flex assets">
+                </div>
+                <!-- Card 6: Verlichting -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <path d="M24 6 C17 6, 12 12, 12 18 C12 24, 16 28, 19 31 L19 35 L29 35 L29 31 C32 28, 36 24, 36 18 C36 12, 31 6, 24 6Z" fill="none" class="icon-grey" stroke-width="2"/>
+                            <line x1="19" y1="39" x2="29" y2="39" class="icon-grey" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="21" y1="43" x2="27" y2="43" class="icon-grey" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M18 18 Q21 12, 24 18 Q27 24, 30 18" fill="none" class="icon-yellow icon-animate-glow" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card6.title">Verlichting</h3>
+                    <p class="asset-headline" data-i18n="assets.card6.headline">Altijd licht waar nodig, nooit waar niet.</p>
+                    <p class="asset-desc" data-i18n="assets.card6.desc">Automatiseer je verlichting. Ons platform detecteert aanwezigheid en stemt verlichting automatisch af op bezetting en tijdschema&rsquo;s. Zo staat de verlichting nooit onnodig aan.</p>
+                    <img class="asset-card-img" src="/images/verlichting.png" alt="Verlichting">
+                </div>
+                <!-- Card 7: Beveiliging -->
+                <div class="asset-card">
+                    <div class="asset-icon">
+                        <svg viewBox="0 0 48 48" width="48" height="48">
+                            <path d="M24 6 L38 14 V26 C38 36, 30 44, 24 46 C18 44, 10 36, 10 26 V14 Z" fill="none" class="icon-grey icon-animate-pulse" stroke-width="2" stroke-linejoin="round"/>
+                            <rect x="20" y="22" width="8" height="8" rx="2" fill="none" class="icon-yellow" stroke-width="1.5"/>
+                            <path d="M21 22 V19 C21 16, 24 14, 27 16 V22" fill="none" class="icon-yellow" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="24" cy="26" r="1.5" class="icon-yellow-fill"/>
+                        </svg>
+                    </div>
+                    <h3 class="asset-title" data-i18n="assets.card7.title">Beveiliging</h3>
+                    <p class="asset-headline" data-i18n="assets.card7.headline">Asset, Energie &eacute;n gebouw management in &eacute;&eacute;n.</p>
+                    <p class="asset-desc" data-i18n="assets.card7.desc">Combineer gebouwbeveiliging met asset management in &eacute;&eacute;n ecosysteem. Ons platform biedt volledige flexibiliteit in notificaties en alarmen.</p>
+                    <img class="asset-card-img" src="/images/security.png" alt="Beveiliging">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: ONZE KLANTEN (succesverhalen) -->
+    <section class="cases-section" id="success">
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <p class="cases-eyebrow" data-i18n="cases.eyebrow">Onze succesverhalen</p>
+                <h2 class="section-title dark" data-i18n="cases.title">Wat het oplevert in de praktijk</h2>
+                <p class="section-subtitle dark" data-i18n="cases.subtitle">Bekijk hoe bedrijven onze slimme aansturing al gebruiken met meetbaar resultaat</p>
+            </div>
+            <div class="cases-grid scroll-reveal">
+                <!-- Case 1 -->
+                <article class="case-card">
+                    <header class="case-head">
+                        <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
+                        <h3 class="case-name">Oedipus Brewing</h3>
+                    </header>
+                    <div class="case-body">
+                        <div class="case-photo">
+                            <img src="/images/cases/oedipus-brewing.jpg" alt="Gisttanks en fusten in de brouwerij van Oedipus Brewing" loading="lazy">
+                        </div>
+                        <div class="case-result">
+                            <span class="case-result-value">&euro;&nbsp;XX.XXX</span>
+                            <span class="case-result-label" data-i18n="cases.c1.result">bespaard per jaar</span>
+                            <span class="case-result-note" data-i18n="cases.note">gemeten over XX maanden</span>
+                        </div>
+                    </div>
+                    <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
+                </article>
+                <!-- Case 2 -->
+                <article class="case-card">
+                    <header class="case-head">
+                        <span class="case-type" data-i18n="cases.c2.type">Type bedrijf</span>
+                        <h3 class="case-name" data-i18n="cases.c2.name">Bedrijfsnaam</h3>
+                    </header>
+                    <div class="case-body">
+                        <div class="case-photo case-photo--placeholder">
+                            <span data-i18n="cases.photo">Foto volgt</span>
+                        </div>
+                        <div class="case-result">
+                            <span class="case-result-value">&minus;XX%</span>
+                            <span class="case-result-label" data-i18n="cases.c2.result">piekvermogen op de aansluiting</span>
+                            <span class="case-result-note" data-i18n="cases.note">gemeten over XX maanden</span>
+                        </div>
+                    </div>
+                    <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
+                </article>
+                <!-- Case 3 -->
+                <article class="case-card">
+                    <header class="case-head">
+                        <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
+                        <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
+                    </header>
+                    <div class="case-body">
+                        <div class="case-photo case-photo--placeholder">
+                            <span data-i18n="cases.photo">Foto volgt</span>
+                        </div>
+                        <div class="case-result">
+                            <span class="case-result-value">XX%</span>
+                            <span class="case-result-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span>
+                            <span class="case-result-note" data-i18n="cases.note">gemeten over XX maanden</span>
+                        </div>
+                    </div>
+                    <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 7: REQUEST -->
+    <section class="request-section" id="request">
+        <video class="section-video lazy-video" muted playsinline preload="none" loop data-src="/videos/Request3.mp4" poster="/images/request-poster.jpg">
+        </video>
+        <div class="section-overlay"></div>
+        <div class="container">
+            <div class="section-header scroll-reveal">
+                <h2 class="section-title yellow" data-i18n="request.title">Ontdek jouw besparing</h2>
+                <p class="section-subtitle yellow" data-i18n="request.subtitle">Met een energiescan analyseren wij jouw situatie en laten we zien hoeveel je kunt besparen en hoeveel ruimte er nog is op je netaansluiting. Vraag hem hieronder aan en ontvang direct een voorbeeldrapport in je mailbox. Liever eerst ons platform zien? Plan een demo, op locatie of online.</p>
+            </div>
+            <form class="request-form scroll-reveal" id="requestForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyName" data-i18n="request.company">Bedrijfsnaam *</label>
+                        <input type="text" id="companyName" name="companyName" placeholder="Uw bedrijfsnaam" data-i18n-placeholder="request.placeholder.company" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="contactPerson" data-i18n="request.contact">Contactpersoon *</label>
+                        <input type="text" id="contactPerson" name="contactPerson" placeholder="Uw naam" data-i18n-placeholder="request.placeholder.contact" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email" data-i18n="request.email">E-mailadres *</label>
+                        <input type="email" id="email" name="email" placeholder="email@bedrijf.nl" data-i18n-placeholder="request.placeholder.email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone" data-i18n="request.phone">Telefoonnummer</label>
+                        <input type="tel" id="phone" name="phone" placeholder="06 12345678" data-i18n-placeholder="request.placeholder.phone">
+                    </div>
+                </div>
+                <div class="form-group full">
+                    <label for="situation" data-i18n="request.situation">Uw situatie (optioneel)</label>
+                    <textarea id="situation" name="situation" rows="4" placeholder="Vertel ons over uw huidige energiesituatie, apparaten, of specifieke wensen..." data-i18n-placeholder="request.placeholder.situation"></textarea>
+                </div>
+                <div class="form-checkbox">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="optin_updates" value="ja">
+                        <span class="checkmark"></span>
+                        <span data-i18n="request.optin">Meld me aan voor updates over SAMBA</span>
+                    </label>
+                </div>
+                <div style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+                    <input type="text" name="website" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-submit" data-i18n="request.cta.demo">Plan een demo</button>
+                    <button type="submit" class="btn btn-submit" data-i18n="request.cta.analysis">Vraag energiescan aan</button>
+                </div>
+                <p class="form-note" data-i18n="request.note">Geheel vrijblijvend bespreken we graag alle mogelijkheden door.</p>
+            </form>
+            <div class="form-success" id="formSuccess" style="display:none;">
+                <div class="success-icon">&#10003;</div>
+                <h3 data-i18n="request.success.title">Bedankt!</h3>
+                <p data-i18n="request.success.text">We hebben je aanvraag ontvangen en nemen zo snel mogelijk contact met je op.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Section 8: Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-inner">
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <a href="#problem" class="footer-link" data-i18n="footer.problem">PROBLEEM</a>
+                    <a href="#smart" class="footer-link" data-i18n="footer.smart">PRODUCT</a>
+                    <a href="#flexible" class="footer-link" data-i18n="footer.flexible">WERKING</a>
+                </div>
+                <div class="footer-col">
+                    <a href="#assets" class="footer-link" data-i18n="footer.assets">JOUW ASSETS</a>
+                    <a href="#success" class="footer-link" data-i18n="footer.success">ONZE KLANTEN</a>
+                    <a href="#request" class="footer-link" data-i18n="footer.request">AANVRAAG</a>
+                </div>
+                <div class="footer-col">
+                    <a href="#" class="footer-link">LEGAL</a>
+                    <a href="/privacy" class="footer-link" id="footerPrivacy">PRIVACY</a>
+                    <a href="/about" class="footer-link" data-i18n="footer.about" id="footerAbout">OVER ONS</a>
+                </div>
+                <div class="footer-col">
+                    <a href="/contact" class="footer-link" data-i18n="footer.contact" id="footerContact">CONTACT</a>
+                    <a href="/status" class="footer-link" data-i18n="footer.status" id="footerStatus">STATUS</a>
+                </div>
+            </div>
+            <div class="footer-brand">
+                <a href="#hero" class="footer-logo">
+                    <img class="logo-icon-footer" src="/Logo SAMBA.svg" alt="SAMBA" width="120" height="120">
+                </a>
+                <p class="footer-slogan">Ritme in je assets,<br>Grip op de zaak</p>
+                <a href="https://www.linkedin.com/company/sambaenergy" class="linkedin-icon" aria-label="LinkedIn" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" width="28" height="28" fill="#FBFBFB"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+    <script src="/script.js?v=20261130a"></script>
+    <script src="/draft/draft.js?v=20261130a"></script>
+
+    <!-- Floating Energiescan Widget -->
+    <div class="energyscan-widget" id="energyscanWidget">
+        <div class="energyscan-popup" id="energyscanPopup">
+            <button class="energyscan-close" id="energyscanClose" aria-label="Sluiten">&#215;</button>
+            <p class="energyscan-popup-text" data-i18n="widget.text">We helpen je graag inzicht te krijgen hoeveel ruimte er nog is op uw netaansluiting én hoeveel kosten u kunt besparen.</p>
+            <button class="energyscan-popup-cta" id="energyscanCta" data-i18n="widget.cta">Vraag energiescan aan</button>
+        </div>
+        <button class="energyscan-btn" id="energyscanBtn" aria-label="Start nu een energiescan">
+            <svg class="scan-bolt" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" width="64" height="64" aria-hidden="true">
+                <path d="M13 2L4.09 12.97H11L10 22L20.91 11.03H14L13 2Z"/>
+            </svg>
+            <span class="scan-frame-icon">
+                <span class="scan-tl"></span>
+                <span class="scan-tr"></span>
+                <span class="scan-bl"></span>
+                <span class="scan-br"></span>
+                <span class="scan-label">SCAN</span>
+                <span class="scan-line"></span>
+                <span class="scan-label" data-i18n="scan.sub">NU</span>
+            </span>
+        </button>
+    </div>
+
+</body>
+</html>

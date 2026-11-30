@@ -1361,7 +1361,7 @@ function initDashesStop() {
    Mobile: section label slides through dashes from right to left as you scroll through a section
    ---------------------------------------- */
 function initActiveNav() {
-    const sectionIds = ['problem', 'smart', 'flexible', 'assets', 'request'];
+    const sectionIds = ['problem', 'smart', 'flexible', 'assets', 'success', 'request'];
     const sectionEls = sectionIds.map(id => document.getElementById(id)).filter(Boolean);
     const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
     const dashesInner = document.querySelector('.nav-dashes-inner');
