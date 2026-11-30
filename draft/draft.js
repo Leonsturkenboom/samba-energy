@@ -36,7 +36,7 @@
         'cases.net.export': 'TERUGLEVERING',
         'cases.c1.type': 'Brouwerij',
         'cases.c1.sector': 'Food',
-        'cases.c1.result': 'minder energiekosten per jaar',
+        'cases.c1.result': 'lagere energiekosten',
         'cases.c2.type': 'Installateur',
         'cases.c2.sector': 'Energie',
         'cases.c2.result': 'piekvermogen op de aansluiting',
@@ -75,7 +75,7 @@
         'cases.net.export': 'EXPORT',
         'cases.c1.type': 'Brewery',
         'cases.c1.sector': 'Food',
-        'cases.c1.result': 'lower energy costs per year',
+        'cases.c1.result': 'lower energy costs',
         'cases.c2.type': 'Installer',
         'cases.c2.sector': 'Energy',
         'cases.c2.result': 'peak power on the grid connection',
@@ -143,6 +143,104 @@
         } else if (section) {
             section.classList.add('is-live');
             showLoop(!reduce);
+        }
+
+        // Hoofdlijnen ONZE KLANTEN. Gemeten op de echte posities (zonder de scroll-reveal-
+        // verschuiving), opnieuw getekend als de sectie van maat verandert.
+        // Beneden: SAMBA -> drie kaarten. Boven: het spiegelbeeld, net (links) en zon (rechts)
+        // komen van boven en lopen om de titel heen. Net vervaagt naar de sectie erboven.
+        var lines = section && section.querySelector('.cases-lines');
+        if (lines) {
+            var NS = 'http://www.w3.org/2000/svg';
+            var hubEl = section.querySelector('.cases-hub');
+            var headEl = section.querySelector('.cases-header');
+            var cardEls = section.querySelectorAll('.case-flip');
+            var label = function (key, fallback) {
+                try { return translations[currentLang][key] || fallback; } catch (e) { return fallback; }
+            };
+            var docPos = function (el) {
+                var x = 0, y = 0;
+                for (var e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+                return { x: x, y: y };
+            };
+            var box = function (el) {
+                var a = docPos(el), b = docPos(section);
+                return { x: a.x - b.x, y: a.y - b.y, w: el.offsetWidth, h: el.offsetHeight };
+            };
+            var r1 = function (v) { return Math.round(v * 10) / 10; };
+            var flow = function (d, base, baseOp, dash, dashOp, extra) {
+                return '<g class="cl-flow"' + (extra || '') + '>' +
+                    '<path class="cl-base" d="' + d + '" style="stroke:' + base + ';stroke-opacity:' + baseOp + '"/>' +
+                    '<path class="cl-dash" d="' + d + '" style="stroke:' + dash + ';stroke-opacity:' + dashOp + '"/></g>';
+            };
+            var node = function (x, y, r, col, ring, t, d) {
+                return '<circle class="cl-halo" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + (r * 3) + '" fill="url(#clGlow' + col.slice(1) + ')" style="--t:' + t + 's;--d:' + d + 's"/>' +
+                    '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r + '" fill="' + col + '" fill-opacity="0.9"' + (ring ? ' stroke="' + ring + '" stroke-width="1.5"' : '') + '/>';
+            };
+            var glowDef = function (col) {
+                return '<radialGradient id="clGlow' + col.slice(1) + '"><stop offset="0" stop-color="' + col + '" stop-opacity="0.55"/>' +
+                    '<stop offset="1" stop-color="' + col + '" stop-opacity="0"/></radialGradient>';
+            };
+            var drawLines = function () {
+                if (!hubEl || !headEl || cardEls.length < 3 || !hubEl.offsetWidth) { lines.innerHTML = ''; return; }
+                var W = section.clientWidth, H = section.clientHeight;
+                var hd = box(headEl);
+                // De hub staat met translate(-50%,-50%); die zit niet in offsetLeft, wel in de rect.
+                // (De hub staat niet in een scroll-reveal, dus de rect is hier betrouwbaar.)
+                var hr = hubEl.getBoundingClientRect(), sr = section.getBoundingClientRect();
+                var hx = hr.left - sr.left + hr.width / 2, hy = hr.top - sr.top + hr.height / 2;
+                var cards = Array.prototype.map.call(cardEls, function (c) { var b = box(c); return { x: b.x + b.w / 2, y: b.y, l: b.x }; });
+                var D = cards[0].y - hy;                       // SAMBA -> bovenkant kaart
+                var down = function (cx) {                     // SAMBA naar een kaart
+                    return 'M' + r1(hx) + ',' + r1(hy) + ' C' + r1(hx) + ',' + r1(hy + 0.62 * D) + ' ' + r1(cx) + ',' + r1(hy + 0.38 * D) + ' ' + r1(cx) + ',' + r1(hy + D);
+                };
+                var up = function (cx, top) {                  // spiegelbeeld: van boven naar SAMBA
+                    return 'M' + r1(cx) + ',' + r1(top) + ' L' + r1(cx) + ',' + r1(hy - D) + ' C' + r1(cx) + ',' + r1(hy - 0.38 * D) + ' ' + r1(hx) + ',' + r1(hy - 0.62 * D) + ' ' + r1(hx) + ',' + r1(hy);
+                };
+                var xl = cards[0].x, xr = cards[2].x;
+                var sunY = Math.max(40, hd.y - 22);           // zon net boven de titel
+                var ax = cards[0].l + 26;                      // accu links op SAMBA-hoogte
+                lines.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+                lines.innerHTML =
+                    '<defs>' + glowDef('#F3E62F') + glowDef('#085E34') +
+                    '<linearGradient id="clNetBase" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + r1(hy) + '">' +
+                    '<stop offset="0" stop-color="#0066FF" stop-opacity="0"/><stop offset="1" stop-color="#0066FF" stop-opacity="0.3"/></linearGradient>' +
+                    '<linearGradient id="clNetDash" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + r1(hy) + '">' +
+                    '<stop offset="0" stop-color="#0066FF" stop-opacity="0"/><stop offset="1" stop-color="#0066FF" stop-opacity="0.9"/></linearGradient>' +
+                    '</defs>' +
+                    '<g class="cl-main">' +
+                    /* net: van boven, buiten beeld, zwaait mee in SAMBA */
+                    '<g class="cl-sway" style="transform-origin:' + r1(hx) + 'px ' + r1(hy) + 'px">' +
+                    flow(up(xl, -20), 'url(#clNetBase)', 1, 'url(#clNetDash)', 1) +
+                    '<text class="cl-label" x="' + r1(xl - 16) + '" y="' + r1(hd.y + 34) + '" text-anchor="end" data-i18n="cases.net.grid">' + label('cases.net.grid', 'NET') + '</text></g>' +
+                    /* zon: grote knoop bovenaan */
+                    flow(up(xr, sunY), '#F3E62F', 0.6, '#C9B800', 0.95) +
+                    /* accu */
+                    flow('M' + r1(ax) + ',' + r1(hy) + ' L' + r1(hx) + ',' + r1(hy), '#085E34', 0.3, '#085E34', 0.85) +
+                    /* SAMBA naar de klanten */
+                    cards.map(function (c) { return flow(down(c.x), '#F3E62F', 0.6, '#C9B800', 0.95); }).join('') +
+                    node(xr, sunY, 20, '#F3E62F', '#C9B800', 2.8, 0) +
+                    '<text class="cl-label" x="' + r1(xr + 32) + '" y="' + r1(sunY + 4) + '" data-i18n="cases.net.sun">' + label('cases.net.sun', 'ZON') + '</text>' +
+                    node(ax, hy, 8, '#085E34', null, 3.4, -1) +
+                    '<text class="cl-label" x="' + r1(ax) + '" y="' + r1(hy + 30) + '" text-anchor="middle" data-i18n="cases.net.battery">' + label('cases.net.battery', 'ACCU') + '</text>' +
+                    cards.map(function (c, i) { return node(c.x, c.y - 2, 6, '#F3E62F', '#C9B800', 2.2, -0.7 * i); }).join('') +
+                    '</g>';
+            };
+            var queued = false;
+            var redraw = function () {
+                if (queued) return;
+                queued = true;
+                requestAnimationFrame(function () { queued = false; drawLines(); });
+            };
+            drawLines();
+            window.addEventListener('load', redraw);
+            if ('ResizeObserver' in window) {
+                var ro = new ResizeObserver(redraw);
+                ro.observe(section);
+                if (headEl) ro.observe(headEl);
+            } else {
+                window.addEventListener('resize', redraw);
+            }
         }
 
         // Kaart omdraaien naar het microgrid van de klant (en terug)
