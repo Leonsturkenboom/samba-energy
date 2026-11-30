@@ -65,9 +65,31 @@
     box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
 }
 
-/* Kop: type + bedrijfsnaam */
+/* Kop: type + bedrijfsnaam links, sector rechts */
 .case-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     padding: 22px 26px 18px;
+}
+
+.case-id {
+    min-width: 0;
+}
+
+.case-sector {
+    flex-shrink: 0;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--bg-dark);
+    color: var(--accent-yellow);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
 .case-type {
@@ -227,7 +249,8 @@
 
 @media (max-width: 480px) {
     .cases-section { padding: 64px 0; }
-    .case-head { padding: 18px 20px 14px; }
+    .case-head { padding: 18px 20px 14px; gap: 12px; }
+    .case-sector { padding: 7px 12px; font-size: 0.68rem; letter-spacing: 1.5px; }
     .case-kpi { top: 14px; left: 14px; padding: 14px 16px; }
     .case-kpi-value { font-size: 2rem; }
     .case-kpi-label { font-size: 0.95rem; }

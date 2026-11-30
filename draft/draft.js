@@ -24,11 +24,14 @@
         'cases.more': 'Lees het verhaal',
         'cases.photo': 'Foto volgt',
         'cases.c1.type': 'Brouwerij',
+        'cases.c1.sector': 'Food',
         'cases.c1.result': 'bespaard per jaar',
         'cases.c2.type': 'Type bedrijf',
+        'cases.c2.sector': 'Logistiek',
         'cases.c2.name': 'Bedrijfsnaam',
         'cases.c2.result': 'piekvermogen op de aansluiting',
         'cases.c3.type': 'Type bedrijf',
+        'cases.c3.sector': 'Agro',
         'cases.c3.name': 'Bedrijfsnaam',
         'cases.c3.result': 'eigen zonnestroom zelf gebruikt'
     });
@@ -50,11 +53,14 @@
         'cases.more': 'Read the story',
         'cases.photo': 'Photo to follow',
         'cases.c1.type': 'Brewery',
+        'cases.c1.sector': 'Food',
         'cases.c1.result': 'saved per year',
         'cases.c2.type': 'Type of business',
+        'cases.c2.sector': 'Logistics',
         'cases.c2.name': 'Company name',
         'cases.c2.result': 'peak power on the grid connection',
         'cases.c3.type': 'Type of business',
+        'cases.c3.sector': 'Agri',
         'cases.c3.name': 'Company name',
         'cases.c3.result': 'own solar power used on site'
     });
