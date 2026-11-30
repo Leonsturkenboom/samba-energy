@@ -19,7 +19,6 @@
         'footer.assets': 'JOUW ASSETS',
         'footer.success': 'ONZE KLANTEN',
 
-        'cases.eyebrow': 'Onze succesverhalen',
         'cases.title': 'Wat het oplevert in de praktijk',
         'cases.subtitle': 'Bekijk hoe bedrijven onze slimme aansturing al gebruiken met meetbaar resultaat',
         'cases.more': 'Lees het verhaal',
@@ -47,7 +46,6 @@
         'footer.assets': 'YOUR ASSETS',
         'footer.success': 'OUR CLIENTS',
 
-        'cases.eyebrow': 'Our success stories',
         'cases.title': 'What it delivers in practice',
         'cases.subtitle': 'See how companies already use our smart control with measurable results',
         'cases.more': 'Read the story',
@@ -62,14 +60,4 @@
         'cases.c3.name': 'Company name',
         'cases.c3.result': 'own solar power used on site'
     });
-
-    // Layout variant for review: /draft/?variant=a puts the result in the header
-    try {
-        if (new URLSearchParams(window.location.search).get('variant') === 'a') {
-            document.addEventListener('DOMContentLoaded', function () {
-                var section = document.getElementById('success');
-                if (section) section.classList.add('cases--a');
-            });
-        }
-    } catch (e) { /* no-op */ }
 })();
