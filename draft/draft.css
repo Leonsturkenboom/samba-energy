@@ -27,6 +27,20 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Elke achtergrondlijn deint langzaam heen en weer, elk in een eigen richting en tempo */
+.mg-drift {
+    transform-box: view-box;
+    transform-origin: 720px 450px;
+    animation: mgDrift calc(var(--dt, 20s) * 0.55) ease-in-out infinite alternate;
+    animation-delay: var(--dd, 0s);
+}
+
+@keyframes mgDrift {
+    from { transform: translate(0, 0) rotate(0deg); }
+    to { transform: translate(var(--dx, 40px), var(--dy, 30px)) rotate(var(--r, 3deg)); }
 }
 
 .cases-header {
@@ -84,10 +98,11 @@
 
 /* Verhaal zoals de landingspagina, één keer: eerst vooral net (blauw),
    dan groeit de zon (geel), dan komt de accu (groen). Eindstand: vooral geel.
-   Start pas als de sectie in beeld komt (.is-live via draft.js). */
+   Start pas als de sectie in beeld komt (.is-live via draft.js).
+   Zon, accu en SAMBA in de hoofdstrook (.mg-solid) blijven vast van kleur en dekkend. */
 .mg-ph-b2 { opacity: 1; }
 .mg-ph-y2, .mg-ph-y3, .mg-ph-g { opacity: 0; }
-.mg-ph-sun { opacity: 0.35; }
+.mg-solid { opacity: 1; }
 
 .cases-section.is-live .mg-ph-b1 { animation: mgB1 30s ease-in-out forwards; }
 .cases-section.is-live .mg-ph-b2 { animation: mgB2 30s ease-in-out forwards; }
@@ -95,7 +110,6 @@
 .cases-section.is-live .mg-ph-y3 { animation: mgY3 30s ease-in-out forwards; }
 .cases-section.is-live .mg-ph-g { animation: mgG 30s ease-in-out forwards; }
 .cases-section.is-live .mg-ph-net { animation: mgNet 30s ease-in-out forwards; }
-.cases-section.is-live .mg-ph-sun { animation: mgSun 30s ease-in-out forwards; }
 
 @keyframes mgB1 { 0%, 22% { opacity: 1; } 60% { opacity: 0.45; } 100% { opacity: 0.2; } }
 @keyframes mgB2 { 0%, 20% { opacity: 1; } 45%, 100% { opacity: 0; } }
@@ -103,7 +117,6 @@
 @keyframes mgY3 { 0%, 45% { opacity: 0; } 68%, 100% { opacity: 1; } }
 @keyframes mgG { 0%, 55% { opacity: 0; } 80%, 100% { opacity: 1; } }
 @keyframes mgNet { 0%, 22% { opacity: 1; } 60% { opacity: 0.5; } 100% { opacity: 0.25; } }
-@keyframes mgSun { 0%, 20% { opacity: 0.35; } 45% { opacity: 0.8; } 70%, 100% { opacity: 1; } }
 
 /* ---- Kaarten ---- */
 .cases-grid {
@@ -459,12 +472,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mg-dash, .mg-data, .mg-pkt, .mg-pktd, .mg-mpkt, .mg-cdash, .mg-cpkt, .mg-glow,
+    .mg-dash, .mg-data, .mg-pkt, .mg-pktd, .mg-mpkt, .mg-cdash, .mg-cpkt, .mg-glow, .mg-drift,
     .cases-section.is-live [class*="mg-ph-"] { animation: none !important; }
     /* direct de eindstand van het verhaal: vooral geel */
     .mg-ph-b1 { opacity: 0.2; }
     .mg-ph-b2 { opacity: 0; }
-    .mg-ph-y2, .mg-ph-y3, .mg-ph-g, .mg-ph-sun { opacity: 1; }
+    .mg-ph-y2, .mg-ph-y3, .mg-ph-g { opacity: 1; }
     .mg-ph-net { opacity: 0.25; }
     .case-flip-inner { transition: none; }
 }
