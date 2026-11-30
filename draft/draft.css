@@ -3,29 +3,30 @@
    Only loaded by /draft/. Move into style.css when the draft goes live.
    ======================================== */
 
-/* ---- Achtergrond: SAMBA-film (zwart-wit) onder SAMBA-geel, 30% transparant ----
-   Strakke randen: geen fade naar de buursecties. */
+/* ---- Achtergrond: SAMBA-geel uit het logo, film 30% zichtbaar erover ----
+   Film zwart-wit in multiply: hij kan het geel alleen donkerder maken, nooit
+   bleker, dus de tint blijft logo-geel. Strakke randen: geen fade naar de
+   buursecties. */
 .cases-section {
+    --logo-yellow: #F3E62F; /* gemeten uit Logo SAMBA.svg */
     position: relative;
     overflow: hidden;
+    isolation: isolate;
     min-height: 100vh;
     display: flex;
     align-items: center;
     padding: 96px 0;
-    background: var(--accent-yellow);
+    background: var(--logo-yellow);
 }
 
 .cases-video {
-    filter: grayscale(1) contrast(1.1);
+    filter: grayscale(1) contrast(1.15);
+    mix-blend-mode: multiply;
+    opacity: 0.3;
 }
 
 .cases-color {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background: var(--accent-yellow);
-    opacity: 0.7;
+    display: none;
 }
 
 .cases-section > .container {
@@ -83,7 +84,7 @@
     padding: 8px 14px;
     border-radius: 999px;
     background: var(--bg-dark);
-    color: var(--accent-yellow);
+    color: var(--logo-yellow);
     font-family: var(--font-mono);
     font-size: 0.74rem;
     font-weight: 600;
@@ -178,7 +179,7 @@
     font-weight: 700;
     line-height: 1;
     letter-spacing: -1px;
-    color: var(--accent-yellow);
+    color: var(--logo-yellow);
     white-space: nowrap;
 }
 
@@ -199,7 +200,7 @@
     gap: 12px;
     padding: 12px 16px;
     border-radius: 10px;
-    background: var(--accent-yellow);
+    background: var(--logo-yellow);
     color: var(--bg-dark);
     font-family: var(--font-mono);
     font-size: 0.78rem;
@@ -214,7 +215,7 @@
 
 .case-link:hover {
     background: var(--bg-dark);
-    color: var(--accent-yellow);
+    color: var(--logo-yellow);
 }
 
 .case-link-arrow {
