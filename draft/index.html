@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261130c">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261130d">
 </head>
 <body>
 
@@ -530,8 +530,11 @@
                 <!-- Case 1 -->
                 <article class="case-card">
                     <header class="case-head">
-                        <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
-                        <h3 class="case-name">Oedipus Brewing</h3>
+                        <div class="case-id">
+                            <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
+                            <h3 class="case-name">Oedipus Brewing</h3>
+                        </div>
+                        <span class="case-sector" data-i18n="cases.c1.sector">Food</span>
                     </header>
                     <div class="case-photo">
                         <img src="/images/cases/oedipus-brewing-1658.jpg" alt="Gisttanks in de brouwerij van Oedipus Brewing" loading="lazy">
@@ -545,8 +548,11 @@
                 <!-- Case 2 -->
                 <article class="case-card">
                     <header class="case-head">
-                        <span class="case-type" data-i18n="cases.c2.type">Type bedrijf</span>
-                        <h3 class="case-name" data-i18n="cases.c2.name">Bedrijfsnaam</h3>
+                        <div class="case-id">
+                            <span class="case-type" data-i18n="cases.c2.type">Type bedrijf</span>
+                            <h3 class="case-name" data-i18n="cases.c2.name">Bedrijfsnaam</h3>
+                        </div>
+                        <span class="case-sector" data-i18n="cases.c2.sector">Logistiek</span>
                     </header>
                     <div class="case-photo case-photo--placeholder">
                         <span class="case-photo-todo" data-i18n="cases.photo">Foto volgt</span>
@@ -560,8 +566,11 @@
                 <!-- Case 3 -->
                 <article class="case-card">
                     <header class="case-head">
-                        <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
-                        <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
+                        <div class="case-id">
+                            <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
+                            <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
+                        </div>
+                        <span class="case-sector" data-i18n="cases.c3.sector">Agro</span>
                     </header>
                     <div class="case-photo case-photo--placeholder">
                         <span class="case-photo-todo" data-i18n="cases.photo">Foto volgt</span>
@@ -674,7 +683,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261130c"></script>
+    <script src="/draft/draft.js?v=20261130d"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
