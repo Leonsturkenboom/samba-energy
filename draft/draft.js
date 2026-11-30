@@ -64,4 +64,10 @@
         'cases.c3.name': 'Company name',
         'cases.c3.result': 'own solar power used on site'
     });
+
+    // Film achter JOUW ASSETS: script.js zet assets-video's op 0,2x; deze film op 0,5x
+    document.addEventListener('DOMContentLoaded', function () {
+        var film = document.querySelector('#assets .assets-film');
+        if (film) film.addEventListener('play', function () { film.playbackRate = 0.5; });
+    });
 })();
