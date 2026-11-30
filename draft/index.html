@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261130l">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261130n">
 </head>
 <body>
 
@@ -525,6 +525,8 @@
             <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg" src="/videos/klanten-lijnen-intro.mp4"></video>
             <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg" src="/videos/klanten-lijnen-loop.mp4"></video>
         </div>
+        <!-- Hoofdlijnen: getekend door draft.js op de echte posities van titel, SAMBA en kaarten -->
+        <svg class="cases-lines" aria-hidden="true" data-grid="NET" data-sun="ZON" data-battery="ACCU"></svg>
         <div class="container">
             <div class="cases-header scroll-reveal">
                 <h2 class="section-title dark" data-i18n="cases.title">Wat het oplevert in de praktijk</h2>
@@ -532,49 +534,6 @@
             </div>
 
             <div class="cases-net-wrap">
-            <svg class="cases-net" aria-hidden="true" viewBox="0 0 1160 130" preserveAspectRatio="none">
-                <g class="mg-halo">
-                    <path d="M40,100 C260,100 400,40 568,38"></path><path d="M1120,24 C910,24 780,34 594,34"></path><path d="M580,48 C580,96 183,74 183,130"></path><path d="M580,48 L580,130"></path><path d="M580,48 C580,96 977,74 977,130"></path>
-                </g>
-                <g class="mg-net-sway">
-                    <g class="mg-lines">
-                        <path d="M-760,24 C-200,24 380,34 566,34" style="stroke: #2563EB; stroke-width: 6"></path>
-                        <path class="mg-dash" d="M-760,24 C-200,24 380,34 566,34" style="stroke: #8DB4FF; stroke-width: 2"></path>
-                        <path class="mg-pkt" d="M-760,24 C-200,24 380,34 566,34" style="stroke: #FBFBFB; stroke-width: 5; --t: 3.6s"></path>
-                        <text class="mg-label" x="54" y="12" data-i18n="cases.net.grid">NET</text>
-                    </g>
-                </g>
-                <g class="mg-lines">
-                    <g class="mg-solid">
-                        <path d="M40,100 C260,100 400,40 568,38" style="stroke: #085E34; stroke-width: 6"></path>
-                        <path class="mg-dash" d="M40,100 C260,100 400,40 568,38" style="stroke: #3FBF7F; stroke-width: 2"></path>
-                        <path class="mg-pkt" d="M40,100 C260,100 400,40 568,38" style="stroke: #FBFBFB; stroke-width: 5; --t: 4.2s; --d: -1s"></path>
-                    </g>
-                    <g class="mg-solid">
-                        <path d="M1120,24 C910,24 780,34 594,34" style="stroke: #F3E62F; stroke-width: 7"></path>
-                        <path class="mg-dash" d="M1120,24 C910,24 780,34 594,34" style="stroke: #C9B800; stroke-width: 2.5"></path>
-                        <path class="mg-pkt" d="M1120,24 C910,24 780,34 594,34" style="stroke: #212121; stroke-width: 6; --t: 3s"></path>
-                    </g>
-                    <path d="M580,48 C580,96 183,74 183,130" style="stroke: #F3E62F; stroke-width: 7"></path>
-                    <path class="mg-dash" d="M580,48 C580,96 183,74 183,130" style="stroke: #C9B800; stroke-width: 2.5"></path>
-                    <path class="mg-pkt" d="M580,48 C580,96 183,74 183,130" style="stroke: #212121; stroke-width: 6; --t: 2.8s"></path>
-                    <path d="M580,48 L580,130" style="stroke: #F3E62F; stroke-width: 7"></path>
-                    <path class="mg-dash" d="M580,48 L580,130" style="stroke: #C9B800; stroke-width: 2.5"></path>
-                    <path class="mg-pktd" d="M580,48 L580,130" style="stroke: #212121; stroke-width: 6; --t: 1.6s"></path>
-                    <path d="M580,48 C580,96 977,74 977,130" style="stroke: #F3E62F; stroke-width: 7"></path>
-                    <path class="mg-dash" d="M580,48 C580,96 977,74 977,130" style="stroke: #C9B800; stroke-width: 2.5"></path>
-                    <path class="mg-pkt" d="M580,48 C580,96 977,74 977,130" style="stroke: #212121; stroke-width: 6; --t: 3.1s; --d: -1.2s"></path>
-                </g>
-                <circle class="mg-glow" cx="40" cy="100" r="14" style="fill: #085E34; --t: 3.4s; --d: -1s"></circle>
-                <circle cx="40" cy="100" r="7" style="fill: #085E34"></circle>
-                <text class="mg-label" x="54" y="122" data-i18n="cases.net.battery">ACCU</text>
-                <circle class="mg-glow" cx="1120" cy="24" r="16" style="fill: #F3E62F; --t: 2.8s"></circle>
-                <circle cx="1120" cy="24" r="8" style="fill: #F3E62F; stroke: #C9B800; stroke-width: 1.5"></circle>
-                <circle class="mg-glow" cx="183" cy="127" r="10" style="fill: #F3E62F; --t: 2.2s"></circle>
-                <circle class="mg-glow" cx="580" cy="127" r="10" style="fill: #F3E62F; --t: 2.2s; --d: -0.7s"></circle>
-                <circle class="mg-glow" cx="977" cy="127" r="10" style="fill: #F3E62F; --t: 2.2s; --d: -1.4s"></circle>
-                <text class="mg-label" x="1030" y="14" data-i18n="cases.net.sun">ZON</text>
-            </svg>
             <div class="cases-hub" aria-hidden="true">
                 <img class="cases-hub-logo" src="/images/cases/samba-logo.png" alt="">
             </div>
@@ -597,8 +556,8 @@
                             <div class="case-photo">
                                 <img src="/images/cases/oedipus-brewing-1658.jpg" alt="Gisttanks in de brouwerij van Oedipus Brewing" loading="lazy">
                                 <div class="case-kpi">
-                                    <span class="case-kpi-value">&euro;&nbsp;17.500</span>
-                                    <span class="case-kpi-label" data-i18n="cases.c1.result">minder energiekosten per jaar</span>
+                                    <span class="case-kpi-value">31&ndash;38%</span>
+                                    <span class="case-kpi-label" data-i18n="cases.c1.result">lagere energiekosten</span>
                                 </div>
                                 <span class="case-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
                                 <button type="button" class="case-flip-btn" aria-label="Draai om: microgrid van Oedipus Brewing"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg><span data-i18n="cases.flip">MICROGRID</span></button>
@@ -881,7 +840,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261130m"></script>
+    <script src="/draft/draft.js?v=20261130n"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
