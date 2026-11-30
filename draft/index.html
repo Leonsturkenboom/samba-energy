@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261130a">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261130b">
 </head>
 <body>
 
@@ -518,11 +518,14 @@
 
     <!-- Section 6: ONZE KLANTEN (succesverhalen) -->
     <section class="cases-section" id="success">
+        <video class="section-video lazy-video cases-video" muted playsinline preload="none" loop data-src="/videos/samba-film-bg.mp4" poster="/images/cases/samba-film-poster.jpg">
+        </video>
+        <div class="cases-color" aria-hidden="true"></div>
+        <div class="cases-fade" aria-hidden="true"></div>
         <div class="container">
             <div class="section-header scroll-reveal">
-                <p class="cases-eyebrow" data-i18n="cases.eyebrow">Onze succesverhalen</p>
-                <h2 class="section-title dark" data-i18n="cases.title">Wat het oplevert in de praktijk</h2>
-                <p class="section-subtitle dark" data-i18n="cases.subtitle">Bekijk hoe bedrijven onze slimme aansturing al gebruiken met meetbaar resultaat</p>
+                <h2 class="section-title cases-title" data-i18n="cases.title">Wat het oplevert in de praktijk</h2>
+                <p class="section-subtitle cases-subtitle" data-i18n="cases.subtitle">Bekijk hoe bedrijven onze slimme aansturing al gebruiken met meetbaar resultaat</p>
             </div>
             <div class="cases-grid scroll-reveal">
                 <!-- Case 1 -->
@@ -531,17 +534,15 @@
                         <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
                         <h3 class="case-name">Oedipus Brewing</h3>
                     </header>
-                    <div class="case-body">
-                        <div class="case-photo">
-                            <img src="/images/cases/oedipus-brewing.jpg" alt="Gisttanks en fusten in de brouwerij van Oedipus Brewing" loading="lazy">
+                    <div class="case-photo">
+                        <img src="/images/cases/oedipus-brewing.jpg" alt="Gisttanks en fusten in de brouwerij van Oedipus Brewing" loading="lazy">
+                        <div class="case-kpi">
+                            <span class="case-kpi-value">&euro;&nbsp;XX.XXX</span>
+                            <span class="case-kpi-label" data-i18n="cases.c1.result">bespaard per jaar</span>
+                            <span class="case-kpi-note" data-i18n="cases.note">gemeten over XX maanden</span>
                         </div>
-                        <div class="case-result">
-                            <span class="case-result-value">&euro;&nbsp;XX.XXX</span>
-                            <span class="case-result-label" data-i18n="cases.c1.result">bespaard per jaar</span>
-                            <span class="case-result-note" data-i18n="cases.note">gemeten over XX maanden</span>
-                        </div>
+                        <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
-                    <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
                 </article>
                 <!-- Case 2 -->
                 <article class="case-card">
@@ -549,17 +550,15 @@
                         <span class="case-type" data-i18n="cases.c2.type">Type bedrijf</span>
                         <h3 class="case-name" data-i18n="cases.c2.name">Bedrijfsnaam</h3>
                     </header>
-                    <div class="case-body">
-                        <div class="case-photo case-photo--placeholder">
-                            <span data-i18n="cases.photo">Foto volgt</span>
+                    <div class="case-photo case-photo--placeholder">
+                        <span class="case-photo-todo" data-i18n="cases.photo">Foto volgt</span>
+                        <div class="case-kpi">
+                            <span class="case-kpi-value">&minus;XX%</span>
+                            <span class="case-kpi-label" data-i18n="cases.c2.result">piekvermogen op de aansluiting</span>
+                            <span class="case-kpi-note" data-i18n="cases.note">gemeten over XX maanden</span>
                         </div>
-                        <div class="case-result">
-                            <span class="case-result-value">&minus;XX%</span>
-                            <span class="case-result-label" data-i18n="cases.c2.result">piekvermogen op de aansluiting</span>
-                            <span class="case-result-note" data-i18n="cases.note">gemeten over XX maanden</span>
-                        </div>
+                        <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
-                    <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
                 </article>
                 <!-- Case 3 -->
                 <article class="case-card">
@@ -567,17 +566,15 @@
                         <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
                         <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
                     </header>
-                    <div class="case-body">
-                        <div class="case-photo case-photo--placeholder">
-                            <span data-i18n="cases.photo">Foto volgt</span>
+                    <div class="case-photo case-photo--placeholder">
+                        <span class="case-photo-todo" data-i18n="cases.photo">Foto volgt</span>
+                        <div class="case-kpi">
+                            <span class="case-kpi-value">XX%</span>
+                            <span class="case-kpi-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span>
+                            <span class="case-kpi-note" data-i18n="cases.note">gemeten over XX maanden</span>
                         </div>
-                        <div class="case-result">
-                            <span class="case-result-value">XX%</span>
-                            <span class="case-result-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span>
-                            <span class="case-result-note" data-i18n="cases.note">gemeten over XX maanden</span>
-                        </div>
+                        <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
                     </div>
-                    <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span class="case-link-arrow" aria-hidden="true">&rarr;</span></a>
                 </article>
             </div>
         </div>
@@ -681,7 +678,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261130a"></script>
+    <script src="/draft/draft.js?v=20261130b"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
