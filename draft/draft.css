@@ -27,14 +27,14 @@
     width: 100%;
     height: 100%;
     pointer-events: none;
-    opacity: 0.5;
+    opacity: 0.3;
 }
 
 /* Elke achtergrondlijn deint langzaam heen en weer, elk in een eigen richting en tempo */
 .mg-drift {
     transform-box: view-box;
     transform-origin: 720px 450px;
-    animation: mgDrift calc(var(--dt, 20s) * 0.55) ease-in-out infinite alternate;
+    animation: mgDrift var(--dt, 20s) ease-in-out infinite alternate;
     animation-delay: var(--dd, 0s);
 }
 
@@ -58,12 +58,73 @@
 .cases-header .section-subtitle { color: var(--bg-dark); opacity: 1; }
 
 /* ---- Hoofd-microgrid: SAMBA voedt de drie klanten ---- */
+.cases-net-wrap {
+    position: relative;
+}
+
 .cases-net {
     display: block;
     width: 100%;
     height: 130px;
     overflow: visible;
 }
+
+/* Hoofdknooppunt: draaiend SAMBA-logo zoals in de app */
+.cases-hub {
+    position: absolute;
+    left: 50%;
+    top: 36px;
+    width: 78px;
+    height: 78px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 0 7px rgba(243, 230, 47, 0.22), 0 8px 24px rgba(33, 33, 33, 0.16);
+}
+
+.cases-hub::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 2px solid rgba(243, 230, 47, 0.7);
+    animation: hubPulse 2.6s ease-out infinite;
+}
+
+.cases-hub-logo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    animation: hubSpin 30s linear infinite;
+}
+
+.cases-hub-label {
+    position: absolute;
+    left: calc(50% + 50px);
+    top: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--bg-dark);
+    white-space: nowrap;
+    text-shadow: 0 0 4px var(--white), 0 0 8px var(--white);
+}
+
+@keyframes hubSpin { to { transform: rotate(360deg); } }
+@keyframes hubPulse { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.45); opacity: 0; } }
+
+/* Netlijn komt van buiten beeld en zwaait mee, scharnierend in SAMBA */
+.mg-net-sway {
+    transform-box: view-box;
+    transform-origin: 580px 36px;
+    animation: netSway 11s ease-in-out infinite alternate;
+}
+
+@keyframes netSway { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
 
 .mg-halo path { fill: none; stroke: var(--white); stroke-width: 16; stroke-linecap: round; }
 .mg-lines, .mg-lines g { fill: none; stroke-linecap: round; }
@@ -116,7 +177,7 @@
 @keyframes mgY2 { 0%, 20% { opacity: 0; } 45%, 100% { opacity: 1; } }
 @keyframes mgY3 { 0%, 45% { opacity: 0; } 68%, 100% { opacity: 1; } }
 @keyframes mgG { 0%, 55% { opacity: 0; } 80%, 100% { opacity: 1; } }
-@keyframes mgNet { 0%, 22% { opacity: 1; } 60% { opacity: 0.5; } 100% { opacity: 0.25; } }
+@keyframes mgNet { 0%, 22% { opacity: 1; } 60% { opacity: 0.55; } 100% { opacity: 0.3; } }
 
 /* ---- Kaarten ---- */
 .cases-grid {
@@ -456,7 +517,7 @@
         max-width: 480px;
         margin: 0 auto;
     }
-    .cases-net { display: none; }
+    .cases-net-wrap { display: none; }
     .cases-header { margin-bottom: 32px; }
 }
 
@@ -473,12 +534,13 @@
 
 @media (prefers-reduced-motion: reduce) {
     .mg-dash, .mg-data, .mg-pkt, .mg-pktd, .mg-mpkt, .mg-cdash, .mg-cpkt, .mg-glow, .mg-drift,
+    .mg-net-sway, .cases-hub-logo, .cases-hub::before,
     .cases-section.is-live [class*="mg-ph-"] { animation: none !important; }
     /* direct de eindstand van het verhaal: vooral geel */
     .mg-ph-b1 { opacity: 0.2; }
     .mg-ph-b2 { opacity: 0; }
     .mg-ph-y2, .mg-ph-y3, .mg-ph-g { opacity: 1; }
-    .mg-ph-net { opacity: 0.25; }
+    .mg-ph-net { opacity: 0.3; }
     .case-flip-inner { transition: none; }
 }
 
