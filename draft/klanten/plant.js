@@ -8,7 +8,7 @@
    ======================================== */
 (function () {
     var BUS = 430, BUS2 = 692, RISER = 260;
-    var LOADS = [
+    var OEDIPUS = [
         { id: 'hlt', name: 'Boilervaten', kw: '2 × 14 kW + 14 kW', x: 385, y: 560, row: 1 },
         { id: 'koel', name: 'Koelcellen', kw: '3–4 kW', x: 620, y: 560, row: 1 },
         { id: 'pers', name: 'Aircompressor', kw: '5–9 kW', x: 880, y: 560, row: 1 },
@@ -24,11 +24,13 @@
         chiller: '<rect class="fill" x="-46" y="-32" width="92" height="68" rx="6"/><path d="M-32 -18 V22 M-20 -18 V22 M-8 -18 V22"/><path d="M24 -14 V18 M10 -6 L38 10 M10 10 L38 -6"/>',
         hlt: '<path class="fill" d="M-28 -28 Q-28 -48 0 -48 Q28 -48 28 -28 V32 Q28 40 20 40 H-20 Q-28 40 -28 32 Z"/><path d="M-20 40 V48 M20 40 V48"/><path d="M0 26 C-14 18 -8 4 0 -8 C8 4 14 18 0 26 Z"/>',
         pers: '<rect class="fill" x="-46" y="-4" width="92" height="40" rx="20"/><path d="M-28 36 V46 M28 36 V46"/><rect class="fill" x="-30" y="-32" width="32" height="28" rx="4"/><circle cx="26" cy="-20" r="11"/><path d="M26 -20 L32 -26 M26 -9 V-4"/>',
+        asset: '<rect class="fill" x="-40" y="-36" width="80" height="72" rx="8"/><circle cx="0" cy="0" r="15"/><path d="M0 -15 V-25 M0 15 V25 M-15 0 H-25 M15 0 H25"/>',
         keuken: '<path class="fill" d="M-40 -4 H40 V26 Q40 42 24 42 H-24 Q-40 42 -40 26 Z"/><path d="M-50 -4 H50"/><path d="M-20 -18 q7 -9 0 -18 M0 -18 q7 -9 0 -18 M20 -18 q7 -9 0 -18"/>'
     };
     var PYLON = '<path d="M-26 80 L-8 -82 H8 L26 80"/><path d="M-42 -58 H42 M-32 -26 H32"/><path d="M-42 -58 V-46 M42 -58 V-46 M-32 -26 V-14 M32 -26 V-14"/><path d="M-22 46 L17 8 M22 46 L-17 8 M-15 -6 L11 -40 M15 -6 L-11 -40"/>';
     var ACCU = '<rect class="fill" x="-38" y="-60" width="76" height="120" rx="10"/><path d="M-12 -60 V-70 H12 V-60"/><path d="M-26 -16 H26 M-26 16 H26"/>';
 
+    ICON.asset2 = ICON.asset;
     function pts(a) { return 'M' + a.map(function (p) { return p[0] + ' ' + p[1]; }).join(' L'); }
     function route(src, l) {
         if (l.row === 0) return src.concat([[l.x, BUS], [l.x, l.y + 38]]);
@@ -56,8 +58,8 @@
         return out;
     }
 
-    function plantSVG() {
-        var s = '<svg class="fx" viewBox="0 0 1080 1080" aria-hidden="true">';
+    function plantSVG(LOADS, vb) {
+        var s = '<svg class="fx" viewBox="' + (vb || '0 0 1080 1080') + '" aria-hidden="true">';
         s += '<path class="fx-hall" d="M230 370 L230 300 L490 370 L490 300 L750 370 L750 300 L1010 370 L1010 930 L230 930 Z"/>';
         s += '<g class="fx-panels">' + panelPolys(0).map(function (p) { return '<polygon class="panel" points="' + p + '"/>'; }).join('') + '</g>';
         s += '<g class="fx-xpanels">' + panelPolys(26).map(function (p) { return '<polygon class="panel" points="' + p + '"/>'; }).join('') + '</g>';
@@ -66,7 +68,10 @@
         s += '<path class="fx-cable-hot" d="M120 412 L120 430 L232 430"/>';
         s += '<g class="fx-cable2"><path class="cable" d="M110 412 L110 420 L232 420"/><path class="cable" d="M130 412 L130 440 L232 440"/></g>';
         s += '<path class="fx-cable cable" d="M120 412 L120 430 L232 430"/>';
-        var w = ['M232 ' + BUS + ' L950 ' + BUS, 'M' + RISER + ' ' + BUS + ' L' + RISER + ' ' + BUS2 + ' L720 ' + BUS2];
+        var top = Math.max.apply(null, LOADS.filter(function (l) { return l.row < 2; }).map(function (l) { return l.x; }).concat([620]));
+        var low = LOADS.filter(function (l) { return l.row === 2; }).map(function (l) { return l.x; });
+        var w = ['M232 ' + BUS + ' L' + top + ' ' + BUS];
+        if (low.length) w.push('M' + RISER + ' ' + BUS + ' L' + RISER + ' ' + BUS2 + ' L' + Math.max.apply(null, low) + ' ' + BUS2);
         LOADS.forEach(function (l) {
             if (l.row === 0) w.push('M' + l.x + ' ' + BUS + ' L' + l.x + ' ' + (l.y + 38));
             else w.push('M' + l.x + ' ' + (l.row === 1 ? BUS : BUS2) + ' L' + l.x + ' ' + (l.y - 50));
@@ -236,11 +241,32 @@
         'd-koel': sturing({ focus: ['koel'], chart: 'koel', meter: null }),
         limiet: sturing({ cable: 22, gauge: 1, meter: null, wait: ['laad', 'koel'], tags: ['limiter'] }),
         zonplus: sturing({ xpanels: 1, zonW: 12, net: 0.08, meter: 0.15, tags: ['kwp', 'xkwp'] }),
-        batterij: sturing({ xpanels: 1, batt: 'ghost', mastO: 0.5, net: 0.08, meter: 0.15, tags: ['batt-later'] })
+        batterij: sturing({ xpanels: 1, batt: 'ghost', mastO: 0.5, net: 0.08, meter: 0.15, tags: ['batt-later'] }),
+        leeg: {},
+        kaart: sturing({ tags: [], meter: null, stagger: true })
     };
 
-    function Plant(root) {
-        root.innerHTML = plantSVG();
+    /* Achterkant van de klantkaarten op de voorpagina: klein fabriekje, ingezoomd op de hal */
+    var MINI = '30 190 1010 800';
+    var PRESETS = {
+        oedipus: { mini: true, viewBox: MINI, loads: [
+            { id: 'hlt', name: 'Boilervaten', x: 430, y: 560, row: 1 },
+            { id: 'pers', name: 'Compressor', x: 810, y: 560, row: 1 },
+            { id: 'laad', name: 'Heftrucks', x: 430, y: 790, row: 2 },
+            { id: 'chiller', name: 'Koeling', x: 950, y: 318, row: 0 }] },
+        factor50: { mini: true, viewBox: MINI, batt: true, loads: [
+            { id: 'laad', name: 'Laadpalen', x: 430, y: 560, row: 1 },
+            { id: 'asset', name: 'Asset', x: 810, y: 560, row: 1 }] },
+        case3: { mini: true, viewBox: MINI, exp: true, loads: [
+            { id: 'asset', name: 'Asset', x: 430, y: 560, row: 1 },
+            { id: 'asset2', name: 'Asset', x: 810, y: 560, row: 1 }] }
+    };
+
+    function Plant(root, opts) {
+        opts = opts || {};
+        var LOADS = opts.loads || OEDIPUS;
+        root.classList.toggle('plant-mini', !!opts.mini);
+        root.innerHTML = plantSVG(LOADS, opts.viewBox);
         var svg = root.querySelector('svg');
         function q(c) { return svg.querySelector(c); }
         function qa(c) { return Array.prototype.slice.call(svg.querySelectorAll(c)); }
@@ -277,16 +303,17 @@
             el.panels.forEach(function (p, i) { op(p, c.panels ? c.panels : 0, stag ? 0.3 + i * 0.05 : 0); });
             el.xg.classList.toggle('is-ghost', c.xpanels === 'ghost');
             el.xpanels.forEach(function (p, i) { op(p, c.xpanels ? 1 : 0, c.xpanels === 1 ? 0.2 + i * 0.06 : 0); });
-            op(el.wires, c.wires ? 1 : 0); op(el.wz, c.panels ? c.panels : 0); op(el.wa, c.batt ? 0.6 : 0);
+            var batt = c.batt || (opts.batt && c.devs ? 'solid' : null);
+            op(el.wires, c.wires ? 1 : 0); op(el.wz, c.panels ? c.panels : 0); op(el.wa, batt ? 0.6 : 0);
             op(el.cable, c.cable ? 1 : 0); el.cable.style.strokeWidth = (c.cable || 34) + 'px';
             op(el.cable2, c.cable2 ? 1 : 0); op(el.ghost, c.ghostCable ? 1 : 0);
             el.hot.classList.toggle('is-on', !!c.hot);
-            el.batt.classList.toggle('is-ghost', c.batt === 'ghost'); op(el.batt, c.batt ? 1 : 0);
+            el.batt.classList.toggle('is-ghost', batt === 'ghost'); op(el.batt, batt ? 1 : 0);
             op(el.chip, c.chip ? 1 : 0, c.chip ? 0.2 : 0);
             /* apparaten: zichtbaar, kleur naar bron, focus dimt de rest */
             LOADS.forEach(function (l, i) {
                 var on = c.devs ? 1 : 0, foc = !c.focus || c.focus.indexOf(l.id) >= 0;
-                var flex = FLEX.indexOf(l.id) >= 0;
+                var flex = l.id !== 'keuken';
                 var d = stag ? 0.5 + i * 0.15 : 0;
                 op(el.devs[l.id], on ? (foc ? 1 : 0.28) : 0, d);
                 var tint = c.tint === 'zon' && !flex ? 'net' : c.tint;
@@ -306,11 +333,11 @@
                 if (c.focusNet) { netO = c.focusNet.indexOf(l.id) >= 0 ? 1 : 0.55; zonO = 0; }
                 op(el.fpath.net[l.id], c.devs ? netO : 0, d);
                 op(el.fpath.zon[l.id], c.devs ? zonO : 0, d);
-                op(el.fpath.accu[l.id], 0);
+                op(el.fpath.accu[l.id], batt === 'solid' && c.devs && foc ? 0.55 : 0, d);
             });
             el.flows.net.style.strokeWidth = (c.netW || 9) + 'px';
             el.flows.zon.style.strokeWidth = (c.zonW || 9) + 'px';
-            op(el.flows.exp.querySelector('path'), c.exp || 0);
+            op(el.flows.exp.querySelector('path'), c.exp || (opts.exp && c.devs ? 0.8 : 0));
             /* onderin: balk, meter of grafiekje */
             op(el.meter, c.meter == null ? 0 : 1);
             if (c.meter != null) el.mfill.style.transform = 'scaleX(' + c.meter + ')';
@@ -332,9 +359,11 @@
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         els.forEach(function (el) {
             if (el.hasAttribute('data-graph')) { el.innerHTML = graphSVG(); el._graph = true; }
-            else { el._plant = new Plant(el); }
+            else { el._plant = new Plant(el, PRESETS[el.getAttribute('data-preset')]); }
             el.classList.add('is-off');
         });
+        /* data-defer: de pagina zet de stand zelf (bijvoorbeeld bij het omdraaien van een kaart) */
+        els = els.filter(function (el) { return !el.hasAttribute('data-defer'); });
         function show(el) {
             if (el._graph) playGraph(el);
             else el._plant.set(el.getAttribute('data-state'));
