@@ -100,6 +100,7 @@
         s += lines('conn2', 120, 190, ['Twee aansluitingen', '3 × 80 A'], 'note-net');
         s += lines('conn1', 120, 190, ['Eén aansluiting', '3 × 210 A'], 'note-net');
         s += '<text class="fx-note note-sun" data-tag="kwp" x="615" y="262" text-anchor="middle">50 kWp</text>';
+        s += lines('zonsys', 615, 212, ['Zonnesysteem', '50 kWp'], 'note-sun');
         s += '<text class="fx-note note-sun" data-tag="xkwp" x="615" y="232" text-anchor="middle">+ 27 tot 74 kWp</text>';
         s += '<text class="fx-q" data-tag="q-cable" x="176" y="488" text-anchor="middle">?</text>';
         s += '<text class="fx-q" data-tag="q-batt" x="196" y="700" text-anchor="middle">?</text>';
@@ -111,8 +112,8 @@
         s += '<text class="fx-q q-big" data-tag="q-devs" x="620" y="700" text-anchor="middle">?</text>';
         s += pill('inkaart', 620, 160, 'APPARATEN EN VERMOGEN IN KAART');
         s += pill('flex', 620, 160, 'FLEXIBEL VERMOGEN 45 TOT 71 KW');
-        s += pill('limiter', 620, 160, 'GRID LIMITER BEWAAKT DE AANSLUITING');
-        s += pill('sturing', 620, 160, 'SAMBA STUURT OP ZON EN PRIJS');
+        s += pill('limiter', 620, 160, 'GRID LIMITER BEWAAKT NETAANSLUITING');
+        s += pill('sturing', 620, 160, 'SIMBA STUURT OP ZON EN PRIJS');
         /* onderin: balk uit het net / eigen opwek */
         s += '<g class="fx-meter"><text class="m-net" x="64" y="1010">UIT HET NET</text><rect class="m-own" x="262" y="990" width="556" height="26" rx="13"/>' +
             '<rect class="m-fill" x="262" y="990" width="556" height="26" rx="13"/><text class="m-sun" x="1016" y="1010" text-anchor="end">EIGEN OPWEK</text></g>';
@@ -238,7 +239,7 @@
            met daaronder de balk uit het net / eigen opwek */
         krap: S({ devs: 0, names: 0, wires: 0, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap', 'q-devs'] }),
         /* meten is weten: alleen de apparaten en hun vermogen */
-        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', tags: ['inkaart'], stagger: true }),
+        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', tags: ['inkaart', 'zonsys'], stagger: true }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
         sturing: sturing({ tags: ['kwp', 'sturing'], stagger: true }),
         'd-hlt': sturing({ focus: ['hlt'], chart: 'week', meter: null }),
