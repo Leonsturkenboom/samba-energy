@@ -4,16 +4,16 @@
    (losse beelden in de tekst) en optie B (de slider).
    Alleen getallen die Leon noemt plus het vermogen per apparaat.
 
-   Optie A: <div class="plant" data-state="spits"></div>, <div class="plant" data-graph="namiddag"></div>
+   Optie A: <div class="plant" data-state="spits"></div>, <div class="plant" data-graph></div>
    of een fabriekje dat om de paar seconden wisselt: <div class="plant" data-cycle="sturing limiet"></div>
    ======================================== */
 (function () {
     var BUS = 430, BUS2 = 692, RISER = 260;
     var OEDIPUS = [
-        { id: 'hlt', name: 'Boilervaten', kw: '2 × 14 kW + 14 kW', x: 385, y: 560, row: 1 },
-        { id: 'koel', name: 'Koelcellen', kw: '3–4 kW', x: 620, y: 560, row: 1 },
+        { id: 'hlt', name: 'Boilervaten', kw: '28 kW', x: 385, y: 560, row: 1 },
+        { id: 'koel', name: 'Koelcellen', kw: '10 kW', x: 620, y: 560, row: 1 },
         { id: 'pers', name: 'Aircompressor', kw: '5–9 kW', x: 880, y: 560, row: 1 },
-        { id: 'laad', name: 'Heftruckladers', kw: '25 kW', x: 360, y: 790, row: 2 },
+        { id: 'laad', name: 'Heftruckladers', kw: '2–5 kW', x: 360, y: 790, row: 2 },
         { id: 'keuken', name: 'Keuken en taproom', kw: '', x: 720, y: 790, row: 2 },
         { id: 'chiller', name: 'Proceskoeling', kw: '62 kW', x: 950, y: 318, row: 0 }
     ];
@@ -107,7 +107,7 @@
         s += lines('batt-adv', 120, 838, ['Batterij?', 'back-up en', 'kostenoptimalisatie']);
         s += lines('batt-later', 120, 838, ['Batterij', 'later eenvoudig', 'toe te voegen']);
         s += pill('spits', 620, 160, 'SPITS AAN HET EIND VAN DE DAG');
-        s += pill('krap', 620, 160, 'AANSLUITING TE KRAP', 'pill-red');
+        s += pill('krap', 620, 160, 'AANSLUITING BIJNA VOL', 'pill-warn');
         s += '<text class="fx-q q-big" data-tag="q-devs" x="620" y="700" text-anchor="middle">?</text>';
         s += pill('inkaart', 620, 160, 'APPARATEN EN VERMOGEN IN KAART');
         s += pill('flex', 620, 160, 'FLEXIBEL VERMOGEN 45 TOT 71 KW');
@@ -223,37 +223,6 @@
         root._raf = requestAnimationFrame(frame);
     }
 
-    /* ---------- Grafiek: verbruik piekt in de namiddag, de zon eerder (zonder getallen) ---------- */
-    var USE = [0.3, 0.28, 0.28, 0.28, 0.3, 0.36, 0.48, 0.58, 0.62, 0.6, 0.58, 0.56, 0.56, 0.6, 0.7, 0.86, 1.04, 1.1, 0.96, 0.76, 0.58, 0.46, 0.38, 0.33, 0.3];
-    var SUNP = USE.map(function (_, h) { var v = Math.sin((h - 6) / 14 * Math.PI); return h >= 6 && h <= 20 ? Math.max(0, v) * 0.78 : 0; });
-    var LIMIT = 0.92;
-    function peakSVG() {
-        var use = gPath(USE);
-        /* alleen de daguren, zodat de vloeiende lijn niet onder de as duikt */
-        var sunPts = []; for (var h = 6; h <= 20; h++) sunPts.push([GX(h), GY(SUNP[h])]);
-        var sun = curve(sunPts) + ' Z';
-        var x0 = GX(15.3), x1 = GX(18.4);
-        return '<svg class="gx gx-peak" viewBox="0 0 1080 1080" aria-hidden="true">' +
-            '<text class="p-ttl" x="110" y="150">VERBRUIK EN ZONNESTROOM OVER EEN WERKDAG</text>' +
-            '<g class="g-leg"><rect x="110" y="186" width="560" height="136" rx="12"/>' +
-            '<path d="M136 220 H186" class="g-voorL"/><text x="204" y="229">Verbruik</text>' +
-            '<rect x="136" y="250" width="50" height="16" rx="3" class="p-sunL"/><text x="204" y="266">Zonnestroom</text>' +
-            '<path d="M136 296 H186" class="p-limL"/><text x="204" y="305">Grens van de aansluiting</text></g>' +
-            '<rect class="p-band" x="' + x0.toFixed(1) + '" y="' + GY(1.24).toFixed(1) + '" width="' + (x1 - x0).toFixed(1) + '" height="' + (860 - GY(1.24)).toFixed(1) + '" rx="14"/>' +
-            '<text class="p-blbl" x="' + ((x0 + x1) / 2).toFixed(1) + '" y="' + (GY(1.24) - 16).toFixed(1) + '" text-anchor="middle">PIEK</text>' +
-            '<path class="p-sun" d="' + sun + '"/>' +
-            '<path class="g-axis" d="M110 860 H1000"/>' +
-            '<path class="p-lim" d="M110 ' + GY(LIMIT).toFixed(1) + ' H1000"/>' +
-            '<path class="p-use" pathLength="1" d="' + use + '"/>' +
-            [['nacht', 2.5], ['ochtend', 8], ['middag', 12.5], ['namiddag', 16.8], ['avond', 21]].map(function (w) { return '<text class="g-word" x="' + GX(w[1]) + '" y="900" text-anchor="middle">' + w[0] + '</text>'; }).join('') +
-            '<text class="g-note" x="110" y="960">Illustratie: stroom over een werkdag</text></svg>';
-    }
-    function playPeak(root) {
-        root.classList.remove('is-play');
-        void root.offsetWidth;
-        root.classList.add('is-play');
-    }
-
     /* ---------- Standen van het fabriekje ---------- */
     var BASE = { hall: 1, mast: 1, panels: 1, wires: 1, devs: 1, names: 1, cable: 34, tint: 'net', net: 1, meter: null };
     function S(extra) { var o = {}, k; for (k in BASE) o[k] = BASE[k]; for (k in extra) o[k] = extra[k]; return o; }
@@ -265,8 +234,9 @@
         groot: S({ zon: 0.55, exp: 0.6, meter: 0.72, tags: ['conn1', 'kwp'] }),
         spits: S({ panels: 0.25, hot: 1, netW: 12, focusNet: ['hlt', 'keuken'], meter: 1, tags: ['conn1', 'spits'] }),
         vraag: S({ zon: 0.55, exp: 0.6, meter: 0.72, ghostCable: 1, batt: 'ghost', xpanels: 'ghost', tags: ['conn1', 'kwp', 'q-cable', 'q-batt', 'q-panels'] }),
-        /* het probleem: de apparaten kennen we nog niet, de aansluiting is te krap (rood) */
-        krap: S({ devs: 0, names: 0, wires: 0, cable: 14, red: 1, gauge: 1, tags: ['krap', 'q-devs'] }),
+        /* het probleem: de apparaten kennen we nog niet, de aansluiting komt dicht bij de grens (oranje),
+           met daaronder de balk uit het net / eigen opwek */
+        krap: S({ devs: 0, names: 0, wires: 0, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap', 'q-devs'] }),
         /* meten is weten: alleen de apparaten en hun vermogen */
         meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', tags: ['inkaart'], stagger: true }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
@@ -345,9 +315,12 @@
             op(el.wires, c.wires ? 1 : 0); op(el.wz, c.panels ? c.panels : 0); op(el.wa, batt ? 0.6 : 0);
             op(el.cable, c.cable ? 1 : 0); el.cable.style.strokeWidth = (c.cable || 34) + 'px';
             op(el.cable2, c.cable2 ? 1 : 0); op(el.ghost, c.ghostCable ? 1 : 0);
-            el.hot.classList.toggle('is-on', !!(c.hot || c.red));
-            el.hot.classList.toggle('is-red', !!c.red); el.cable.classList.toggle('is-red', !!c.red);
-            el.gauge.classList.toggle('is-red', !!c.red);
+            el.hot.classList.toggle('is-on', !!(c.hot || c.warn));
+            el.hot.classList.toggle('is-warn', !!c.warn); el.cable.classList.toggle('is-warn', !!c.warn);
+            el.gauge.classList.toggle('is-warn', !!c.warn);
+            /* aansluiting en balk tegelijk: de aansluiting iets omhoog, de balk eronder */
+            var both = !!c.gauge && c.meter != null;
+            el.gauge.classList.toggle('is-top', both); el.meter.classList.toggle('is-low', both);
             el.batt.classList.toggle('is-ghost', batt === 'ghost'); op(el.batt, batt ? 1 : 0);
             op(el.chip, c.chip ? 1 : 0, c.chip ? 0.2 : 0);
             /* apparaten: zichtbaar, kleur naar bron, focus dimt de rest */
@@ -414,9 +387,7 @@
         if (!els.length) return;
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         els.forEach(function (el) {
-            var g = el.getAttribute('data-graph');
-            if (g === 'namiddag') { el.innerHTML = peakSVG(); el._peak = true; }
-            else if (g != null) { el.innerHTML = graphSVG(); el._graph = true; }
+            if (el.hasAttribute('data-graph')) { el.innerHTML = graphSVG(); el._graph = true; }
             else { el._plant = new Plant(el, PRESETS[el.getAttribute('data-preset')]); }
             el.classList.add('is-off');
         });
@@ -424,7 +395,6 @@
         els = els.filter(function (el) { return !el.hasAttribute('data-defer'); });
         function show(el) {
             if (el._graph) playGraph(el);
-            else if (el._peak) playPeak(el);
             else if (el.hasAttribute('data-cycle')) {
                 el._cycle = cycle(el._plant, el.getAttribute('data-cycle').split(/\s+/), function (st) {
                     var f = el.closest('figure'); if (f) f.setAttribute('data-now', st);
@@ -445,7 +415,7 @@
         els.forEach(function (el) { io.observe(el); });
     }
 
-    window.SambaPlant = { Plant: Plant, STATES: STATES, graphSVG: graphSVG, playGraph: playGraph, peakSVG: peakSVG, playPeak: playPeak, cycle: cycle, mountAll: mountAll };
+    window.SambaPlant = { Plant: Plant, STATES: STATES, graphSVG: graphSVG, playGraph: playGraph, cycle: cycle, mountAll: mountAll };
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountAll);
     else mountAll();
 })();

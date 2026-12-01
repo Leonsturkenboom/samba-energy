@@ -72,21 +72,31 @@ body.sl { background: #212121; }
 .sl-end h2 { margin: 0 0 22px; font-weight: 300; font-size: clamp(1.9rem, 4vw, 3.2rem); }
 .sl-end .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 /* ons advies: genummerd */
-.sl-adv { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
-.sl-adv h3 { margin: 0; }
-.sl-num { flex: 0 0 auto; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #EEFF41; font-size: 1.35rem; font-weight: 500; line-height: 1; }
-.sl-adv + p { margin-top: 12px; }
+/* klantprofiel in de WIE-slide */
+.sl-profile { margin: 14px 0 16px; padding: 14px 16px; border-radius: 12px; background: #212121; color: #FBFBFB; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 18px; font-size: 0.9rem; line-height: 1.35; }
+.sl-profile dt { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 1.5px; text-transform: uppercase; color: #BDBDBD; }
+.sl-profile dd { margin: 2px 0 0; }
+/* brede kaart op wit: ons advies en het resultaat */
+.slide.on-plain { background: #FBFBFB; padding-right: 5vw; }
+.sl-wide { width: min(1120px, 100%); max-height: none; box-shadow: none; background: transparent; padding: 0; }
+.sl-wide h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); margin-bottom: 22px; }
+.sl-advice { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.sl-advice article { padding: 20px 18px; border: 1px solid #E6DFD7; border-radius: 16px; background: #FFFFFF; }
+.sl-advice h3 { margin: 12px 0 8px; font-size: 1.08rem; }
+.sl-advice p { font-size: 0.95rem !important; line-height: 1.55 !important; }
+.sl-num { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #EEFF41; font-size: 1.3rem; font-weight: 500; line-height: 1; }
+.sl-res { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.sl-res article { padding: 20px 18px; border-radius: 16px; background: #212121; color: #FBFBFB; }
+.sl-res h4 { margin: 0 0 10px; font-family: var(--mono); font-size: 0.68rem; letter-spacing: 1.5px; text-transform: uppercase; color: #BDBDBD; }
+.sl-res b { display: block; font-size: clamp(1.35rem, 1.75vw, 1.8rem); font-weight: 400; line-height: 1.1; white-space: nowrap; color: #F3E62F; }
+.sl-res p { margin: 10px 0 0 !important; font-size: 0.92rem !important; line-height: 1.45 !important; color: #D9D9D9; }
+/* nog geen foto */
+.stage-photo.ph-todo { background: repeating-linear-gradient(135deg, #2B2B2B 0 18px, #262626 18px 36px); }
+.stage-photo.ph-todo span { position: absolute; top: 42%; left: 0; right: 0; text-align: center; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 4px; text-transform: uppercase; color: rgba(251, 251, 251, 0.45); }
 /* het fabriekje wisselt: het onderschrift wisselt mee */
 .sl-card .cap { display: none; }
 .slide[data-now="sturing"] .cap[data-cap="sturing"], .slide[data-now="limiet"] .cap[data-cap="limiet"], .slide:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
 /* resultaat: gewoon op wit */
-.slide.on-plain { background: #FBFBFB; padding-right: 5vw; }
-.sl-result { width: min(1040px, 100%); box-shadow: none; background: transparent; padding: 0; }
-.sl-result h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
-.sl-result .kpis { gap: 14px; margin-top: 22px; }
-.sl-result .kpi { flex: 1 1 170px; padding: 20px 18px; border: 1px solid #E6DFD7; border-top: 6px solid #EEFF41; background: #FFFFFF; color: #212121; }
-.sl-result .kpi b { font-family: var(--body); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2.05rem); letter-spacing: 0; color: #212121; white-space: nowrap; }
-.sl-result .kpi span { color: #5C5C5C; }
 /* footer na de laatste slide: klikt vast aan de onderkant */
 body.sl .footer { position: relative; z-index: 1; scroll-snap-align: end; }
 
@@ -107,16 +117,26 @@ body.sl-light .sl-dots button.is-on { border-color: #212121; }
 .sl-next.is-hidden { opacity: 0; pointer-events: none; }
 .sl-next svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.4; }
 
+@media (max-width: 1000px) {
+    .sl-advice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sl-res { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 820px) {
     .stage-art, .stage-graph { top: 6px; right: auto; left: 50%; width: min(96vw, 44svh); transform: translateX(-50%); }
     .slide { align-items: flex-end; padding: 0 12px 64px; }
     .sl-card { width: 100%; max-height: calc(100svh - 64px - min(96vw, 44svh) - 84px); padding: 20px 20px; }
     .slide.on-photo .sl-card { max-height: calc(100svh - 64px - 96px); }
     .slide.on-plain { align-items: center; padding: 20px 16px 64px; }
-    .sl-result { max-height: none; }
-    .sl-result .kpis { gap: 10px; margin-top: 16px; }
-    .sl-result .kpi { flex: 1 1 140px; padding: 14px 14px; }
-    .sl-result .kpi b { font-size: 1.4rem; }
+    .sl-wide { max-height: none; }
+    .sl-wide h2 { margin-bottom: 14px; }
+    /* advies: vegen van links naar rechts */
+    .sl-advice { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 0 -16px; padding: 0 16px 6px; scrollbar-width: none; }
+    .sl-advice::-webkit-scrollbar { display: none; }
+    .sl-advice article { flex: 0 0 78%; scroll-snap-align: start; }
+    .sl-res { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .sl-res article { padding: 14px 14px; }
+    .sl-res article:first-child { grid-column: 1 / -1; }
+    .sl-res b { font-size: 1.35rem; }
     .sl-card p { font-size: 0.98rem; }
     .sl-dots { display: none; }
     .sl-next { left: 50%; transform: translateX(-50%); }
