@@ -71,10 +71,15 @@
     overflow: visible;
 }
 
-/* Hoofdlijnen 40% dekking; de lijn naar de kaart onder de muis 80%, zonder gloed */
-.cl-main .cl-flow, .cl-main .cl-node { opacity: 0.4; transition: opacity 0.35s ease; }
+/* Hoofdlijnen 30% dekking; de lijn naar de kaart onder de muis 80%, zonder gloed.
+   Met een kaart onder de muis worden zon en accu dikker en het net dunner. */
+.cl-main .cl-flow, .cl-main .cl-node { opacity: 0.3; transition: opacity 0.35s ease; }
 .cl-main .is-hot { opacity: 0.8; }
-.cl-main .cl-label { opacity: 0.4; }
+.cl-base, .cl-dash { transition: stroke-width 0.45s ease; }
+.cl-main.has-hot [data-src="zon"] .cl-base, .cl-main.has-hot [data-src="accu"] .cl-base { stroke-width: 18; }
+.cl-main.has-hot [data-src="zon"] .cl-dash, .cl-main.has-hot [data-src="accu"] .cl-dash { stroke-width: 6; }
+.cl-main.has-hot [data-src="net"] .cl-base { stroke-width: 5; }
+.cl-main.has-hot [data-src="net"] .cl-dash { stroke-width: 2; }
 .cl-rays { transform-box: view-box; animation: clRays 40s linear infinite; }
 @keyframes clRays { to { transform: rotate(360deg); } }
 .cl-main .is-hot .cl-dash { animation-duration: 0.6s; }
@@ -91,17 +96,6 @@
 
 .cl-halo { animation: clPulse var(--t, 3s) ease-in-out infinite; animation-delay: var(--d, 0s); }
 @keyframes clPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-
-.cl-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    fill: var(--bg-dark);
-    paint-order: stroke;
-    stroke: var(--white);
-    stroke-width: 4px;
-}
 
 .cases-net-wrap {
     position: relative;
@@ -156,10 +150,11 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-card:hover .case-img2, .case-card:focus-within .case-img2 { opacity: 1; }
 .case-card:hover .case-media img, .case-card:focus-within .case-media img { transform: scale(1.05); }
 .case-media::after { content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity 0.7s ease, background 0.7s ease; }
-.case-media--todo { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(135deg, #2B2B2B 0 14px, #262626 14px 28px); }
+.case-media--todo { display: block; background: repeating-linear-gradient(135deg, #2B2B2B 0 14px, #262626 14px 28px); }
 .case-media--todo::after { background: #EEFF41; opacity: 0; }
 .case-card:hover .case-media--todo::after { opacity: 0.07; }
-.case-todo { position: relative; top: -40px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(251, 251, 251, 0.45); }
+/* 'Foto volgt' klein onder het sectorlabel, zodat het grote logo vrij staat */
+.case-todo { position: absolute; top: 54px; left: 16px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(251, 251, 251, 0.45); }
 
 /* sector: eigen kleur per sector */
 .case-sector {
@@ -172,15 +167,15 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-sector[data-sector="energie"] { --sector: #60A5FA; }
 .case-sector[data-sector="agro"] { --sector: #22C55E; }
 
-.case-logo { position: absolute; top: 12px; right: 14px; z-index: 2; width: 116px; height: 86px; display: flex; align-items: flex-start; justify-content: flex-end; pointer-events: none; }
+.case-logo { position: absolute; top: 28px; right: 18px; z-index: 2; width: min(232px, calc(100% - 150px)); height: min(172px, 36%); display: flex; align-items: flex-start; justify-content: flex-end; pointer-events: none; }
 .case-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right top; filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.9)) drop-shadow(0 0 10px rgba(255, 255, 255, 0.55)); }
-.case-logo--todo { width: 96px; height: 58px; align-items: center; justify-content: center; border: 2px dashed rgba(251, 251, 251, 0.45); border-radius: 10px; box-sizing: border-box; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: rgba(251, 251, 251, 0.55); }
+.case-logo--todo { width: min(192px, calc(100% - 150px)); height: min(116px, 30%); align-items: center; justify-content: center; border: 2px dashed rgba(251, 251, 251, 0.45); border-radius: 10px; box-sizing: border-box; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; color: rgba(251, 251, 251, 0.55); }
 
 .case-info { position: absolute; z-index: 2; display: flex; flex-direction: column; }
 .case-type { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; }
 .case-name { margin: 4px 0 0; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
 .case-kpi { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
-.case-kpi-value { font-family: var(--font-mono); font-weight: 700; line-height: 1; letter-spacing: -1px; }
+.case-kpi-value { font-family: var(--font-body); font-weight: 400; line-height: 1; letter-spacing: 0; }
 .case-kpi-label { font-size: 1rem; line-height: 1.3; }
 .case-more { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .case-teaser { margin: 0; font-size: 0.98rem; line-height: 1.45; }
@@ -264,7 +259,7 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
     .cases-net-wrap { height: 104px; }
     .cases-hub { top: 40px; }
     .cases-hub { z-index: 2; }
-    .cases-net-wrap::before, .cases-net-wrap::after { content: ""; position: absolute; left: 50%; top: 40px; bottom: -8px; opacity: 0.4; }
+    .cases-net-wrap::before, .cases-net-wrap::after { content: ""; position: absolute; left: 50%; top: 40px; bottom: -8px; opacity: 0.3; }
     .cases-net-wrap::before { width: 12px; margin-left: -6px; border-radius: 6px; background: #F3E62F; }
     .cases-net-wrap::after { width: 4px; margin-left: -2px; background: repeating-linear-gradient(to bottom, #C9B800 0 5px, transparent 5px 15px); animation: clDashV 1.2s linear infinite; }
 }
@@ -272,7 +267,8 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 
 @media (max-width: 480px) {
     .cases-section { padding: 48px 0 56px; }
-    .case-logo { width: 96px; height: 72px; }
+    .case-logo { top: 24px; right: 14px; height: min(144px, 32%); }
+    .case-logo--todo { width: 150px; height: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

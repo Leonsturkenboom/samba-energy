@@ -26,14 +26,6 @@
         'cases.flip': 'MICROGRID',
         'cases.back': 'TERUG',
         'cases.backTitle': 'ZO LOOPT HET BIJ',
-        'cases.net.grid': 'NET',
-        'cases.net.sun': 'ZON',
-        'cases.net.battery': 'ACCU',
-        'cases.net.forecast': 'PROGNOSE',
-        'cases.net.cooling': 'KOELING',
-        'cases.net.forklifts': 'HEFTRUCKS',
-        'cases.net.chargers': 'LAADPALEN',
-        'cases.net.export': 'TERUGLEVERING',
         'cases.c1.type': 'Brouwerij',
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lagere energiekosten',
@@ -67,14 +59,6 @@
         'cases.flip': 'MICROGRID',
         'cases.back': 'BACK',
         'cases.backTitle': 'HOW IT RUNS AT',
-        'cases.net.grid': 'GRID',
-        'cases.net.sun': 'SUN',
-        'cases.net.battery': 'BATTERY',
-        'cases.net.forecast': 'FORECAST',
-        'cases.net.cooling': 'COOLING',
-        'cases.net.forklifts': 'FORKLIFTS',
-        'cases.net.chargers': 'CHARGERS',
-        'cases.net.export': 'EXPORT',
         'cases.c1.type': 'Brewery',
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lower energy costs',
@@ -153,17 +137,15 @@
 
         // Hoofdlijnen ONZE KLANTEN. Gemeten op de echte posities (zonder de scroll-reveal-
         // verschuiving), opnieuw getekend als de sectie van maat verandert.
-        // Beneden: SAMBA -> drie kaarten. Boven: het spiegelbeeld, net (links) en zon (rechts)
-        // komen van boven en lopen om de titel heen. Net vervaagt naar de sectie erboven.
+        // Beneden: SAMBA -> drie kaarten. Boven: het spiegelbeeld, net (links, met een mast
+        // ernaast) en zon (rechts) komen van boven en lopen om de titel heen; accu links.
+        // Kaart onder de muis: die lijn licht op, zon en accu worden dikker, het net dunner.
         var lines = section && section.querySelector('.cases-lines');
         if (lines) {
             var NS = 'http://www.w3.org/2000/svg';
             var hubEl = section.querySelector('.cases-hub');
             var headEl = section.querySelector('.cases-header');
             var cardEls = section.querySelectorAll('.case-card');
-            var label = function (key, fallback) {
-                try { return translations[currentLang][key] || fallback; } catch (e) { return fallback; }
-            };
             var docPos = function (el) {
                 var x = 0, y = 0;
                 for (var e = el; e; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
@@ -194,12 +176,21 @@
                 return '<g class="cl-node cl-sun"><g class="cl-rays" style="transform-origin:' + r1(x) + 'px ' + r1(y) + 'px"><path d="' + rays + '" style="fill:none;stroke:#F3E62F;stroke-width:5;stroke-linecap:round"/></g>' +
                     '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + SUN_R + '" fill="#F3E62F" stroke="#C9B800" stroke-width="2"/></g>';
             };
-            // de batterij: liggend, pool links, de lijn vertrekt rechts
+            // de batterij: rechtop, pool boven, drie cellen onder elkaar
+            var BATT_W = 15;
             var battery = function (x, y) {
                 return '<g class="cl-node cl-batt" transform="translate(' + r1(x) + ' ' + r1(y) + ')">' +
-                    '<rect x="-30" y="-5" width="6" height="10" rx="2" fill="#085E34"/>' +
-                    '<rect x="-25" y="-15" width="51" height="30" rx="6" fill="#085E34"/>' +
-                    '<rect x="-19" y="-9" width="11" height="18" rx="2" fill="#6FD3A0"/><rect x="-5" y="-9" width="11" height="18" rx="2" fill="#6FD3A0"/><rect x="9" y="-9" width="11" height="18" rx="2" fill="#6FD3A0"/></g>';
+                    '<rect x="-5" y="-31" width="10" height="7" rx="2" fill="#085E34"/>' +
+                    '<rect x="-' + BATT_W + '" y="-26" width="' + 2 * BATT_W + '" height="52" rx="6" fill="#085E34"/>' +
+                    '<rect x="-9" y="-20" width="18" height="11" rx="2" fill="#6FD3A0"/><rect x="-9" y="-5.5" width="18" height="11" rx="2" fill="#6FD3A0"/><rect x="-9" y="9" width="18" height="11" rx="2" fill="#6FD3A0"/></g>';
+            };
+            // de netmast: vakwerk in netblauw, naast de netlijn (zelfde vorm als in het fabriekje)
+            var pylon = function (x, y) {
+                return '<g class="cl-node cl-mast" transform="translate(' + r1(x) + ' ' + r1(y) + ') scale(0.36)">' +
+                    '<g style="fill:none;stroke:#0066FF;stroke-width:7;stroke-linejoin:round;stroke-linecap:round">' +
+                    '<path d="M-26 80 L-8 -82 H8 L26 80"/><path d="M-42 -58 H42 M-32 -26 H32"/>' +
+                    '<path d="M-42 -58 V-46 M42 -58 V-46 M-32 -26 V-14 M32 -26 V-14"/>' +
+                    '<path d="M-22 46 L17 8 M22 46 L-17 8 M-15 -6 L11 -40 M15 -6 L-11 -40"/></g></g>';
             };
             var glowDef = function (col) {
                 return '<radialGradient id="clGlow' + col.slice(1) + '"><stop offset="0" stop-color="' + col + '" stop-opacity="0.55"/>' +
@@ -229,14 +220,14 @@
                     '<defs>' + glowDef('#F3E62F') + glowDef('#085E34') +
                     '</defs>' +
                     '<g class="cl-main">' +
-                    /* net: van boven, buiten beeld, zwaait mee in SAMBA */
+                    /* net: van boven, buiten beeld, zwaait mee in SAMBA; de mast staat ernaast */
                     '<g class="cl-sway" style="transform-origin:' + r1(hx) + 'px ' + r1(hy) + 'px">' +
-                    flow(up(xl, -20), '#0066FF', 0.3, '#0066FF', 0.9) +
-                    '<text class="cl-label" x="' + r1(xl - 16) + '" y="' + r1(hd.y + 34) + '" text-anchor="end" data-i18n="cases.net.grid">' + label('cases.net.grid', 'NET') + '</text></g>' +
-                    /* zon: grote knoop bovenaan */
-                    flow(up(xr, sunY + SUN_R + 16), '#F3E62F', 0.6, '#C9B800', 0.95) +
+                    flow(up(xl, -20), '#0066FF', 0.3, '#0066FF', 0.9, ' data-src="net"') +
+                    pylon(xl - 44, sunY + 2) + '</g>' +
+                    /* zon: grote knoop bovenaan; de lijn begint onder de stralen, ook als hij dik is */
+                    flow(up(xr, sunY + SUN_R + 26), '#F3E62F', 0.6, '#C9B800', 0.95, ' data-src="zon"') +
                     /* accu */
-                    flow('M' + r1(ax + 26) + ',' + r1(hy) + ' L' + r1(hx) + ',' + r1(hy), '#085E34', 0.3, '#085E34', 0.85) +
+                    flow('M' + r1(ax + BATT_W + 12) + ',' + r1(hy) + ' L' + r1(hx) + ',' + r1(hy), '#085E34', 0.3, '#085E34', 0.85, ' data-src="accu"') +
                     /* SAMBA naar de klanten */
                     cards.map(function (c, i) { return flow(down(c.x), '#F3E62F', 0.6, '#C9B800', 0.95, ' data-card="' + i + '"'); }).join('') +
                     sun(xr, sunY) +
@@ -245,9 +236,12 @@
                     '</g>';
                 applyHot();
             };
-            // Kaart onder de muis (of met focus): de lijn ernaartoe naar 80% dekking
+            // Kaart onder de muis (of met focus): de lijn ernaartoe naar 80% dekking,
+            // zon en accu dikker, net dunner (via .has-hot op de groep)
             var hot = -1;
             var applyHot = function () {
+                var main = lines.querySelector('.cl-main');
+                if (main) main.classList.toggle('has-hot', hot >= 0);
                 Array.prototype.forEach.call(lines.querySelectorAll('[data-card]'), function (g) {
                     g.classList.toggle('is-hot', +g.getAttribute('data-card') === hot);
                 });
