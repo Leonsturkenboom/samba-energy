@@ -4,14 +4,14 @@
    en wisselt per stap: een foto, het fabriekje (plant.js) of de grafiek.
 
    <section class="slide" data-state="krap" data-title="...">          het fabriekje in een stand
-   <section class="slide" data-state="namiddag" data-title="...">      een grafiek (namiddag of piek)
+   <section class="slide" data-state="piek" data-title="...">          de piekgrafiek
    <section class="slide" data-cycle="sturing limiet" data-title="..."> wisselt om de paar seconden
    <section class="slide" data-photo="hlt" data-title="...">           een foto
    ======================================== */
 (function () {
     var P = window.SambaPlant;
     var Plant = P.Plant, STATES = P.STATES;
-    var GRAPHS = { piek: [P.graphSVG, P.playGraph], namiddag: [P.peakSVG, P.playPeak] };
+    var GRAPHS = { piek: [P.graphSVG, P.playGraph] };
 
     /* ---------- De slider ---------- */
     function init() {

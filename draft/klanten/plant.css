@@ -86,38 +86,21 @@
 .gx .g-note { font-size: 20px; fill: #9E9E9E; }
 
 
-/* ---- Rood: de aansluiting is te krap ---- */
-.fx-cable.is-red { stroke: #E53935; }
-.fx-cable-hot.is-red { stroke: #E53935; }
-.fx-cable-hot.is-red.is-on { animation-duration: 1.1s; }
-.pill-red .pill { fill: #E53935; }
+/* ---- Oranje: de aansluiting komt dicht bij de grens (niet erover) ---- */
+.fx-cable.is-warn { stroke: #F97316; }
+.fx-cable-hot.is-warn { stroke: #F97316; }
+.pill-warn .pill { fill: #F97316; }
+.pill-warn text { fill: #212121 !important; }
 .fx-q.q-big { font-size: 170px; fill: #5A5A5A; }
-.pill-red text { fill: #FBFBFB !important; }
-.fx-gauge.is-red .g-fill { fill: #E53935; }
-.fx-gauge.is-red .m-net { fill: #E53935; }
-.fx-gauge.is-red.is-on .g-fill { animation: fxOver 2.6s ease-in-out infinite; }
-@keyframes fxOver { 0%, 100% { transform: scaleX(0.86); } 50% { transform: scaleX(1); } }
-
-/* ---- Grafiek: verbruik piekt in de namiddag ---- */
-.gx .p-ttl { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 2px; fill: #EEFF41; }
-.g-leg .p-sunL, .p-sun { fill: #EEFF41; fill-opacity: 0.22; stroke: #EEFF41; stroke-width: 2; }
-.p-limL, .p-lim { fill: none; stroke: #E53935; stroke-width: 4; stroke-dasharray: 12 9; }
-.p-use { fill: none; stroke: #00BCD4; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
-.p-band { fill: #E53935; fill-opacity: 0; }
-.gx .p-blbl { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 2px; fill: #E53935; opacity: 0; }
-.gx-peak .p-sun, .gx-peak .p-lim { opacity: 0; }
-.is-play .gx-peak .p-sun { opacity: 1; transition: opacity 0.8s ease 0.1s; }
-.is-play .gx-peak .p-lim { opacity: 1; transition: opacity 0.6s ease 0.5s; }
-.is-play .gx-peak .p-use { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s ease-in-out 0.6s; }
-.is-play .gx-peak .p-band { animation: pBand 2.2s ease-in-out 2.5s infinite; }
-.is-play .gx-peak .p-blbl { opacity: 1; transition: opacity 0.5s ease 2.4s; }
-@keyframes pBand { 0%, 100% { fill-opacity: 0.1; } 50% { fill-opacity: 0.28; } }
+.fx-gauge.is-warn .g-fill { fill: #F97316; }
+.fx-gauge.is-warn .m-net { fill: #F97316; }
+.fx-gauge.is-warn.is-on .g-fill { animation: fxNear 3s ease-in-out infinite; }
+@keyframes fxNear { 0%, 100% { transform: scaleX(0.8); } 50% { transform: scaleX(0.92); } }
+.fx-gauge.is-top { transform: translateY(-14px); }
+.fx-meter.is-low { transform: translateY(44px); }
 
 @media (prefers-reduced-motion: reduce) {
     .fx * { transition: none !important; }
-    .flow path, .fx-cable-hot.is-on, .fx-dev .ico.is-flex, .fx-dev .ico.is-hot, .fx-gauge.is-on .g-fill, .is-play .gx-peak .p-band { animation: none !important; }
-    .p-use { stroke-dasharray: none; }
-    .gx-peak .p-sun, .gx-peak .p-lim, .gx .p-blbl { opacity: 1; transition: none !important; }
-    .p-band { fill-opacity: 0.16; }
+    .flow path, .fx-cable-hot.is-on, .fx-dev .ico.is-flex, .fx-dev .ico.is-hot, .fx-gauge.is-on .g-fill { animation: none !important; }
     .flow path { stroke-dasharray: none; }
 }
