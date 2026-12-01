@@ -64,20 +64,39 @@ body.sl { background: #212121; }
 .sl-hero { max-width: 900px; padding-right: 5vw; }
 .sl-hero h1 { margin: 12px 0 14px; font-weight: 300; font-size: clamp(2.2rem, 5.2vw, 4.3rem); line-height: 1.04; letter-spacing: 1px; }
 .sl-hero .lead { max-width: 720px; margin: 0 0 22px; font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.55; }
-.sl-hero .kpis { max-width: 620px; }
+.sl-hero .kpis { max-width: 300px; }
 .sl-meta { display: flex; gap: 14px; align-items: center; margin-top: 18px; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; }
 .sl-meta img { width: 44px; height: 44px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px; }
 .slide.is-end { justify-content: center; padding-left: 0; }
 .sl-end { text-align: center; padding: 0 24px; }
 .sl-end h2 { margin: 0 0 22px; font-weight: 300; font-size: clamp(1.9rem, 4vw, 3.2rem); }
 .sl-end .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-.sl-end footer { margin-top: 40px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1.5px; }
+/* ons advies: genummerd */
+.sl-adv { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.sl-adv h3 { margin: 0; }
+.sl-num { flex: 0 0 auto; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #EEFF41; font-size: 1.35rem; font-weight: 500; line-height: 1; }
+.sl-adv + p { margin-top: 12px; }
+/* het fabriekje wisselt: het onderschrift wisselt mee */
+.sl-card .cap { display: none; }
+.slide[data-now="sturing"] .cap[data-cap="sturing"], .slide[data-now="limiet"] .cap[data-cap="limiet"], .slide:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
+/* resultaat: gewoon op wit */
+.slide.on-plain { background: #FBFBFB; padding-right: 5vw; }
+.sl-result { width: min(1040px, 100%); box-shadow: none; background: transparent; padding: 0; }
+.sl-result h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.sl-result .kpis { gap: 14px; margin-top: 22px; }
+.sl-result .kpi { flex: 1 1 170px; padding: 20px 18px; border: 1px solid #E6DFD7; border-top: 6px solid #EEFF41; background: #FFFFFF; color: #212121; }
+.sl-result .kpi b { font-family: var(--body); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2.05rem); letter-spacing: 0; color: #212121; white-space: nowrap; }
+.sl-result .kpi span { color: #5C5C5C; }
+/* footer na de laatste slide: klikt vast aan de onderkant */
+body.sl .footer { position: relative; z-index: 1; scroll-snap-align: end; }
 
 /* ---- Bediening ---- */
 .sl-dots { position: fixed; right: 14px; top: 50%; transform: translateY(-50%); z-index: 20; display: flex; flex-direction: column; gap: 7px; }
 .sl-dots button { width: 10px; height: 10px; padding: 0; border: 2px solid #FBFBFB; border-radius: 50%; background: transparent; cursor: pointer; opacity: 0.75; }
 .sl-dots button.is-on { background: #EEFF41; border-color: #EEFF41; opacity: 1; transform: scale(1.25); }
 .sl-dots button:focus-visible { outline: 2px solid #EEFF41; outline-offset: 3px; }
+body.sl-light .sl-dots button { border-color: #212121; }
+body.sl-light .sl-dots button.is-on { border-color: #212121; }
 .sl-next {
     position: fixed; left: 5vw; bottom: 16px; z-index: 20;
     display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 0; border-radius: 999px;
@@ -93,6 +112,11 @@ body.sl { background: #212121; }
     .slide { align-items: flex-end; padding: 0 12px 64px; }
     .sl-card { width: 100%; max-height: calc(100svh - 64px - min(96vw, 44svh) - 84px); padding: 20px 20px; }
     .slide.on-photo .sl-card { max-height: calc(100svh - 64px - 96px); }
+    .slide.on-plain { align-items: center; padding: 20px 16px 64px; }
+    .sl-result { max-height: none; }
+    .sl-result .kpis { gap: 10px; margin-top: 16px; }
+    .sl-result .kpi { flex: 1 1 140px; padding: 14px 14px; }
+    .sl-result .kpi b { font-size: 1.4rem; }
     .sl-card p { font-size: 0.98rem; }
     .sl-dots { display: none; }
     .sl-next { left: 50%; transform: translateX(-50%); }

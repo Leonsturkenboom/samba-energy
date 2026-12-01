@@ -3,11 +3,15 @@
    Elke slide vult het scherm en klikt vast; het beeld erachter blijft staan
    en wisselt per stap: een foto, het fabriekje (plant.js) of de grafiek.
 
-   <section class="slide" data-state="aansluiting" data-photo="gevel" data-title="...">
+   <section class="slide" data-state="krap" data-title="...">          het fabriekje in een stand
+   <section class="slide" data-state="namiddag" data-title="...">      een grafiek (namiddag of piek)
+   <section class="slide" data-cycle="sturing limiet" data-title="..."> wisselt om de paar seconden
+   <section class="slide" data-photo="hlt" data-title="...">           een foto
    ======================================== */
 (function () {
     var P = window.SambaPlant;
-    var Plant = P.Plant, STATES = P.STATES, graphSVG = P.graphSVG, playGraph = P.playGraph;
+    var Plant = P.Plant, STATES = P.STATES;
+    var GRAPHS = { piek: [P.graphSVG, P.playGraph], namiddag: [P.peakSVG, P.playPeak] };
 
     /* ---------- De slider ---------- */
     function init() {
@@ -16,7 +20,7 @@
         if (!stage || !slides.length) return;
         var art = stage.querySelector('.stage-art'), graph = stage.querySelector('.stage-graph');
         var plant = new Plant(art);
-        graph.innerHTML = graphSVG();
+        var graphType = '', cyc = null;
         var photos = {};
         Array.prototype.forEach.call(stage.querySelectorAll('.stage-photo'), function (p) { photos[p.getAttribute('data-photo')] = p; });
         function loadPhoto(key) {
@@ -47,20 +51,30 @@
         function activate(i) {
             if (i === cur) return;
             cur = i;
-            var s = slides[i], st = s.getAttribute('data-state') || '', ph = s.getAttribute('data-photo') || '';
+            var s = slides[i], ph = s.getAttribute('data-photo') || '';
+            var cy = (s.getAttribute('data-cycle') || '').split(/\s+/).filter(Boolean);
+            var st = s.getAttribute('data-state') || cy[0] || '';
             slides.forEach(function (x, j) { x.classList.toggle('is-active', j === i); });
+            document.body.classList.toggle('sl-light', s.classList.contains('on-plain'));
             dotEls.forEach(function (d, j) { d.classList.toggle('is-on', j === i); if (j === i) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current'); });
             if (bar) bar.style.width = (slides.length > 1 ? i / (slides.length - 1) * 100 : 100) + '%';
             if (nextBtn) nextBtn.classList.toggle('is-hidden', i === slides.length - 1);
             /* foto, fabriek of grafiek */
             for (var j = i; j < Math.min(slides.length, i + 3); j++) loadPhoto(slides[j].getAttribute('data-photo'));
             Object.keys(photos).forEach(function (k) { photos[k].classList.toggle('is-on', k === ph); });
-            var isGraph = st === 'piek', isPlant = !!STATES[st];
+            var isGraph = !!GRAPHS[st], isPlant = !!STATES[st];
             stage.classList.toggle('show-art', isPlant);
             stage.classList.toggle('show-graph', isGraph);
             stage.classList.toggle('show-photo', !!ph);
-            if (isPlant) plant.set(st);
-            if (isGraph) playGraph(graph);
+            if (cyc) { cyc.stop(); cyc = null; }
+            if (isPlant && cy.length > 1) {
+                cyc = P.cycle(plant, cy, function (now) { s.setAttribute('data-now', now); });
+                cyc.start();
+            } else if (isPlant) plant.set(st);
+            if (isGraph) {
+                if (graphType !== st) { graph.innerHTML = GRAPHS[st][0](); graphType = st; }
+                GRAPHS[st][1](graph);
+            }
         }
         function current() {
             var y = window.scrollY + NAV, best = 0, bd = Infinity;
