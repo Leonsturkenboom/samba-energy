@@ -10,72 +10,89 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/draft/klanten/oedipus.css?v=20261130e">
+<link rel="stylesheet" href="/draft/klanten/oedipus.css?v=20261201a">
+<link rel="stylesheet" href="/draft/klanten/plant.css?v=20261201a">
 <style>
-/* ---- Optie A: verhaallijn met foto's ---- */
+/* ---- Optie A: klantverhaal als krantenartikel ---- */
 .a-hero { position: relative; min-height: 100vh; display: flex; align-items: flex-end; padding: 120px 0 64px; color: var(--white); background: #2B2B2B; overflow: hidden; }
 .a-hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .a-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(33,33,33,0.6) 0%, rgba(33,33,33,0.15) 70%), linear-gradient(to bottom, rgba(33,33,33,0.2) 0%, rgba(33,33,33,0.1) 35%, rgba(33,33,33,0.85) 100%); }
 .a-hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
 .a-hero h1 { margin: 14px 0 16px; max-width: 900px; font-weight: 300; font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: 1px; }
 .a-hero .lead { max-width: 760px; margin: 0 0 30px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
-.a-hero .kpis { max-width: 900px; }
+.a-hero .kpis { max-width: 620px; }
 .a-meta { display: flex; gap: 18px; align-items: center; margin-top: 22px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
 .a-meta img { width: 44px; height: 44px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px; }
 
-.a-body { max-width: 760px; margin: 0 auto; padding: 0 24px; }
-.a-section { padding: 72px 0 8px; }
-.a-section h2 { margin: 14px 0 18px; font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.5rem); line-height: 1.15; }
-.a-section h3 { margin: 30px 0 8px; font-size: 1.25rem; font-weight: 600; }
-.a-section p { margin: 0 0 16px; font-size: 1.12rem; line-height: 1.7; }
-.a-wide { width: min(1120px, calc(100vw - 32px)); margin: 30px 0; position: relative; left: 50%; transform: translateX(-50%); }
-.a-wide figcaption, .a-photo figcaption { margin-top: 10px; font-size: 0.92rem; color: var(--grey); }
-.a-photo { margin: 26px 0; }
-.a-photo img { width: 100%; border-radius: 16px; }
-.a-figure { padding: 18px; border-radius: 20px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: 0 16px 40px rgba(33,33,33,0.08); }
+/* krant: brede kolom, beelden naast de tekst */
+.a-body { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.a-section { display: flow-root; padding: 76px 0 8px; border-bottom: 1px solid var(--line); }
+.a-section:last-child { border-bottom: 0; }
+.a-section > .chapter + h2 { margin: 14px 0 22px; }
+.a-section h2 { font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.7rem); line-height: 1.12; max-width: 820px; }
+.a-section h3 { margin: 6px 0 10px; font-size: 1.3rem; font-weight: 600; line-height: 1.25; }
+.a-section p { margin: 0 0 16px; font-size: 1.1rem; line-height: 1.7; }
+.a-intro { font-size: 1.24rem !important; line-height: 1.6 !important; font-weight: 500; }
+.solo { max-width: 720px; }
 
-.a-assets { width: 100%; border-collapse: collapse; margin: 18px 0 6px; font-size: 1.02rem; }
-.a-assets th, .a-assets td { padding: 11px 6px; border-bottom: 1px solid var(--line); text-align: left; }
+.fl-r, .fl-l { width: min(46%, 520px); margin-top: 6px; margin-bottom: 22px; }
+.fl-r { float: right; margin-left: 40px; }
+.fl-l { float: left; margin-right: 40px; }
+figure { margin: 0; }
+figure img { width: 100%; border-radius: 14px; }
+figcaption { margin-top: 8px; font-size: 0.88rem; line-height: 1.45; color: var(--grey); }
+figcaption b { color: var(--dark); }
+
+.spread { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: center; margin: 44px 0; }
+.spread.flip > :first-child { order: 2; }
+.fig-row { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; margin: 34px 0; }
+
+.factbox { padding: 22px 24px; border-radius: 16px; background: var(--dark); color: var(--white); }
+.factbox h4 { margin: 0 0 12px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 2px; color: var(--logo-yellow); }
+.factbox dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 9px 16px; font-size: 0.98rem; line-height: 1.4; }
+.factbox dt { color: #BDBDBD; }
+.factbox dd { margin: 0; }
+
+.a-assets { width: 100%; border-collapse: collapse; margin: 6px 0 14px; font-size: 1rem; }
+.a-assets th, .a-assets td { padding: 10px 6px; border-bottom: 1px solid var(--line); text-align: left; }
 .a-assets th { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--grey); }
-.a-assets td:last-child, .a-assets th:last-child { text-align: right; font-family: var(--mono); font-weight: 700; }
+.a-assets td:last-child, .a-assets th:last-child { text-align: right; font-family: var(--mono); font-weight: 700; white-space: nowrap; }
 .a-assets tfoot td { border-bottom: 0; background: var(--dark); color: var(--white); }
-.a-assets tfoot td:last-child { color: var(--logo-yellow); }
+.a-assets tfoot td:last-child { color: var(--logo-yellow); border-radius: 0 10px 10px 0; padding-right: 14px; }
 .a-assets tfoot td:first-child { border-radius: 10px 0 0 10px; padding-left: 14px; }
-.a-assets tfoot td:last-child { border-radius: 0 10px 10px 0; padding-right: 14px; }
 
-.a-device { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 28px; align-items: center; width: min(1040px, calc(100vw - 32px)); margin: 42px 0; position: relative; left: 50%; transform: translateX(-50%); }
-.a-device:nth-of-type(even) .a-device-photo { order: 2; }
-.a-device-photo { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: #2B2B2B; }
-.a-device-photo img { width: 100%; height: 100%; object-fit: cover; }
-.a-device-photo .factory { height: 100%; display: flex; align-items: center; background: #FFFFFF; }
-.a-device h3 { margin: 12px 0 8px; font-size: 1.4rem; }
-.a-device p { font-size: 1.06rem; line-height: 1.65; margin: 0 0 10px; }
-.a-device .kw { font-family: var(--mono); font-weight: 700; font-size: 0.85rem; color: var(--grey); letter-spacing: 1px; }
+.advice { clear: both; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 26px 0 40px; }
+.advice article { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #FFFFFF; }
+.advice .plant { border-radius: 0; }
+.advice article > div:last-child { padding: 18px 20px 20px; }
+.advice h3 { margin: 0 0 8px; }
+.advice p { font-size: 1rem !important; line-height: 1.6 !important; margin: 0 !important; }
 
-.a-quote { position: relative; margin-top: 80px; min-height: 80vh; display: flex; align-items: center; color: var(--white); overflow: hidden; background: #2B2B2B; }
+.dev-photo { margin: 0 0 16px; }
+.dev-photo img { aspect-ratio: 16 / 9; object-fit: cover; }
+.dev .kw { display: inline-block; margin-top: 2px; padding: 4px 10px; border-radius: 8px; background: var(--yellow); font-family: var(--mono); font-weight: 700; font-size: 0.9rem; }
+.dev h3 { margin-top: 14px; font-size: 1.45rem; }
+
+.a-quote { position: relative; margin-top: 70px; min-height: 80vh; display: flex; align-items: center; color: var(--white); overflow: hidden; background: #2B2B2B; }
 .a-quote > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .a-quote::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(33,33,33,0.88) 0%, rgba(33,33,33,0.55) 60%, rgba(33,33,33,0.25) 100%); }
-.a-quote blockquote { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; padding: 0 32px; }
+.a-quote blockquote { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+.a-quote .chapter { margin-bottom: 18px; }
 .a-quote p { max-width: 720px; margin: 0 0 18px; font-weight: 300; font-size: clamp(1.6rem, 3.2vw, 2.4rem); line-height: 1.3; }
 .a-quote cite { font-style: normal; font-family: var(--mono); font-size: 0.85rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--logo-yellow); }
 
 .a-result { position: relative; padding: 90px 0; color: var(--white); background: var(--dark); overflow: hidden; }
-.a-result > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.32; }
+.a-result > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.3; }
 .a-result-inner { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
-.a-result h2 { margin: 14px 0 10px; font-weight: 400; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
-.a-result p { max-width: 640px; font-size: 1.12rem; line-height: 1.6; margin: 0 0 28px; }
-.a-result .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.a-result h2 { margin: 14px 0 10px; font-weight: 400; font-size: clamp(1.9rem, 3.4vw, 2.7rem); }
+.a-result > .a-result-inner > p { max-width: 640px; font-size: 1.12rem; line-height: 1.6; margin: 0 0 28px; }
+.res { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.res article { padding: 20px 18px; border-radius: 16px; background: rgba(33, 33, 33, 0.86); border: 1px solid rgba(251, 251, 251, 0.12); }
+.res h4 { margin: 0 0 10px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: #BDBDBD; }
+.res b { display: block; font-family: var(--mono); font-size: clamp(1.4rem, 2.2vw, 2rem); line-height: 1.05; color: var(--logo-yellow); letter-spacing: -0.5px; }
+.res p { margin: 10px 0 0; font-size: 0.95rem; line-height: 1.45; }
 
-.a-next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: min(1040px, calc(100vw - 32px)); margin: 26px 0; position: relative; left: 50%; transform: translateX(-50%); }
-.a-next article { border-radius: 18px; overflow: hidden; background: #FFFFFF; border: 1px solid var(--line); }
-.a-next article img { aspect-ratio: 16 / 9; width: 100%; object-fit: cover; }
-.a-next article div { padding: 20px 22px 22px; }
-.a-next h3 { margin: 0 0 8px; }
-.a-next p { font-size: 1.02rem; line-height: 1.6; margin: 0; }
-.a-battery-visual { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: #EAF3EE; }
-.a-battery-visual svg { width: 34%; height: auto; }
-
-.a-cta { position: relative; margin: 80px 0 0; min-height: 90vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 70px 24px; text-align: center; color: var(--white); background: #2B2B2B; overflow: hidden; }
+.a-cta { position: relative; min-height: 90vh; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 70px 24px; text-align: center; color: var(--white); background: #2B2B2B; overflow: hidden; }
 .a-cta > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .a-cta::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(33,33,33,0.1) 0%, rgba(33,33,33,0.25) 45%, rgba(33,33,33,0.88) 100%); }
 .a-cta h2, .a-cta .btns { position: relative; z-index: 1; }
@@ -83,11 +100,16 @@
 .a-cta .btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .a-foot { padding: 28px 24px; text-align: center; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 1.5px; color: var(--white); background: var(--dark); }
 
+@media (max-width: 1000px) {
+    .res { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .advice { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+}
 @media (max-width: 820px) {
-    .a-device { grid-template-columns: minmax(0, 1fr); }
-    .a-device:nth-of-type(even) .a-device-photo { order: 0; }
-    .a-next { grid-template-columns: minmax(0, 1fr); }
-    .a-result .kpis { grid-template-columns: minmax(0, 1fr); }
+    .a-body { padding: 0 20px; }
+    .fl-r, .fl-l { float: none; width: 100%; margin: 18px 0 22px; }
+    .spread, .fig-row { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .spread.flip > :first-child { order: 0; }
+    .res { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 </head>
@@ -106,7 +128,7 @@
     <div class="a-hero-inner">
         <span class="kicker">Klantverhaal · Brouwerij · Food</span>
         <h1>Oedipus brouwt op het goedkoopste moment</h1>
-        <p class="lead">Stroom die een derde goedkoper wordt. Bij de kleurrijke brouwerij in Amsterdam-Noord sturen we de grootste verbruikers slim aan, met apparaten die er al stonden.</p>
+        <p class="lead">Stroom die een derde goedkoper wordt. Bij de kleurrijke brouwerij in Amsterdam-Noord sturen we sinds het najaar van 2026 de grootste verbruikers slim aan, met apparaten die er al stonden.</p>
         <div class="kpis">
             <div class="kpi"><b>31–38%</b><span>lagere energiekosten</span></div>
             <div class="kpi"><b>&lt; 1 jaar</b><span>terugverdiend</span></div>
@@ -117,146 +139,190 @@
 
 <main class="a-body">
 
+    <!-- WIE: korte beschrijving bedrijf -->
     <section class="a-section" id="wie">
         <span class="chapter">WIE</span>
-        <h2>Over Oedipus</h2>
-        <p>Oedipus staat bekend om ambacht en creativiteit: spetterende designs en gedurfde, funky smaken. Naast de brouwerij huizen er een restaurant, bar, winkel en evenementenlocatie. Een plek om samen te komen en jezelf te uiten.</p>
-        <figure class="a-photo"><img src="/images/cases/oedipus/brouwerij.jpg" alt="De brouwerij van Oedipus met gisttanks en de groene bar" loading="lazy"><figcaption>Brouwerij en bar onder één dak.</figcaption></figure>
+        <h2>Oedipus Brewing</h2>
+        <figure class="fl-r"><img src="/images/cases/oedipus/brouwerij.jpg" alt="De brouwerij van Oedipus met gisttanks en de groene bar" loading="lazy"><figcaption>Brouwerij en bar onder één dak.</figcaption></figure>
+        <p class="a-intro">Het Amsterdamse Oedipus staat bekend om ambacht en creativiteit, met spetterende designs en gedurfde, funky smaken.</p>
+        <p>Binnen de muren van Oedipus in Amsterdam-Noord huizen naast de brouwerij een restaurant, een bar, een winkel en een evenementenlocatie. Een plek om samen te komen, op avontuur te gaan en jezelf te uiten.</p>
+        <p>Brouwen kost veel energie: water verwarmen, vloeistoffen koelen, perslucht en stikstof, laden van de heftrucks. Precies daar zat de ruimte om slimmer met stroom om te gaan.</p>
     </section>
 
+    <!-- PROBLEEM: korte beschrijving probleem en klantprofiel -->
     <section class="a-section" id="probleem">
         <span class="chapter">PROBLEEM</span>
-        <h2>Een te volle aansluiting</h2>
-        <p>Op het dak liggen al zonnepanelen (50 kWp). Het terrein draaide op twee kleinverbruikaansluitingen van 3 × 80 A, die op drukke momenten tegen de grens aanliepen. Nu is het één grootverbruikaansluiting van 3 × 210 A. Meer ruimte, maar de piek blijft tellen: die betaal je de netbeheerder elke maand.</p>
-        <figure class="a-wide"><div class="a-figure"><div class="factory" data-state="probleem"></div></div><figcaption>Vooraf: zonnepanelen, een krappe aansluiting en een spits aan het eind van de dag.</figcaption></figure>
-        <h3>Spits aan het eind van de dag</h3>
-        <p>De brouwers zetten bij vertrek de ketels aan voor de volgende brouwdag, precies toen de taproom en de keuken begonnen.</p>
+        <h2>Een te volle aansluiting en een spits aan het eind van de dag</h2>
+        <aside class="factbox fl-r" aria-label="Klantprofiel">
+            <h4>KLANTPROFIEL</h4>
+            <dl>
+                <dt>Bedrijf</dt><dd>Brouwerij met restaurant, bar, winkel en evenementenlocatie</dd>
+                <dt>Locatie</dt><dd>Amsterdam-Noord</dd>
+                <dt>Zonnepanelen</dt><dd>50 kWp</dd>
+                <dt>Aansluiting</dt><dd>Voorheen twee kleinverbruik­aansluitingen (3 × 80 A), nu één grootverbruik­aansluiting (3 × 210 A)</dd>
+                <dt>Netbeheerder</dt><dd>Liander</dd>
+                <dt>Grootste verbruikers</dt><dd>Boilervaten, proceskoeling, heftruckladers, aircompressor, koelcellen</dd>
+            </dl>
+        </aside>
+        <p class="a-intro">Op het dak van de brouwerij liggen al zonnepanelen. Toch liep het verbruik op drukke momenten tegen de grens van de aansluiting aan.</p>
+        <p>Het terrein draaide op twee aparte kleinverbruikaansluitingen. Inmiddels zijn die samengevoegd tot één grootverbruikaansluiting. Meer ruimte dus, maar het piekverbruik blijft belangrijk: als grootverbruiker betaal je de netbeheerder elke maand voor je hoogste piek.</p>
+        <p>En die piek viel steeds aan het einde van de werkdag. Bij het verlaten van de brouwerij zetten de brouwers de ketels aan voor de volgende brouwdag, precies op het moment dat de taproom de deuren opende en de restaurantkeuken begon te draaien.</p>
+        <div class="fig-row">
+            <figure><div class="plant" data-state="aansluiting"></div><figcaption><b>Voorheen.</b> Zonnepanelen op het dak en twee kleine aansluitingen die op drukke momenten vol zaten.</figcaption></figure>
+            <figure><div class="plant" data-state="spits"></div><figcaption><b>De spits.</b> Ketels, keuken en taproom tegelijk aan, aan het eind van de werkdag.</figcaption></figure>
+        </div>
+        <figure class="fl-l"><div class="plant" data-state="vraag"></div><figcaption><b>De vraag.</b> Een dikkere kabel, een batterij of meer panelen?</figcaption></figure>
         <h3>Grotere aansluiting of batterij?</h3>
-        <p>Een grotere aansluiting zat er door de wachttijd bij Liander voorlopig niet in. Een batterij dan, en welk formaat? En wat leveren extra zonnepanelen op?</p>
+        <p>Oedipus overwoog een grotere aansluiting, maar door de lange wachttijd bij Liander zat die er voorlopig niet in. Een andere optie was misschien een batterij. Maar welk formaat? En kunnen zonnepanelen iets opleveren?</p>
+        <p>En welke manieren zijn er nog meer om te verduurzamen en tegelijk de energiekosten te verlagen? Om dat te beantwoorden, gingen we eerst meten.</p>
     </section>
 
+    <!-- EERST METEN: Slim met Energie Deep Dive, wat het is en het resultaat -->
     <section class="a-section" id="meten">
         <span class="chapter">EERST METEN</span>
-        <h2>Eerst kijken hoe het bier gemaakt wordt</h2>
-        <p>In het najaar van 2026 deden we de Slim met Energie Deep Dive: een energiescan die de situatie uitgebreid in kaart brengt, met een adviesrapport. Samen met het team liepen we het brouwproces door en maten we de grootste verbruikers apart door.</p>
-        <figure class="a-photo"><img src="/images/cases/oedipus/meten.jpg" alt="Meetkasten aan de muur in de brouwerij" loading="lazy"><figcaption>Doormeten in de brouwerij.</figcaption></figure>
-        <figure class="a-wide"><div class="a-figure"><div class="factory" data-state="meten"></div></div><figcaption>De apparaten die kunnen schuiven, met hun vermogen.</figcaption></figure>
-        <table class="a-assets">
-            <thead><tr><th>Apparaat</th><th>Vermogen</th></tr></thead>
-            <tbody>
-                <tr><td>Boilervaten (hot liquor tanks)</td><td>2 × 14 kW + 14 kW</td></tr>
-                <tr><td>Proceskoeling (chiller)</td><td>62 kW</td></tr>
-                <tr><td>Heftruckladers</td><td>25 kW</td></tr>
-                <tr><td>Aircompressor</td><td>5–9 kW</td></tr>
-                <tr><td>Koelcellen</td><td>3–4 kW</td></tr>
-            </tbody>
-            <tfoot><tr><td>Flexibel vermogen samen</td><td>45 tot 71 kW</td></tr></tfoot>
-        </table>
-        <h3>Meer ruimte dan gedacht</h3>
-        <p>Er bleek veel ruimte om het verbruik te spreiden. Ons advies: de apparaten flexibel aansturen op zon en prijs, en overstappen op een dynamisch contract dat past bij het verbruiksprofiel. Zo brouwt Oedipus op voordelige stroom, zonder pieken over de netlimiet.</p>
+        <h2>De Slim met Energie Deep Dive</h2>
+        <figure class="fl-r"><img src="/images/cases/oedipus/meten.jpg" alt="Meetkasten aan de muur in de brouwerij" loading="lazy"><figcaption>Doormeten in de brouwerij.</figcaption></figure>
+        <p class="a-intro">De Slim met Energie Deep Dive is onze energiescan: we brengen de huidige situatie uitgebreid in kaart en adviseren met een rapport over bespaarmogelijkheden.</p>
+        <p>In het najaar van 2026 deden we de Deep Dive bij Oedipus. Samen met het team keken we naar het brouwproces: wat is er allemaal voor nodig om een biertje te maken? De apparaten die het meeste verbruiken, hebben we uitvoerig doorgemeten.</p>
+
+        <div class="spread">
+            <figure><div class="plant" data-state="meten"></div><figcaption><b>Wat we vonden.</b> De aansluiting, de zonnepanelen, per apparaat het flexibel vermogen en een batterij als optie voor back-up en kostenoptimalisatie.</figcaption></figure>
+            <div>
+                <h3>Meer ruimte dan gedacht</h3>
+                <table class="a-assets">
+                    <thead><tr><th>Apparaat</th><th>Flexibel vermogen</th></tr></thead>
+                    <tbody>
+                        <tr><td>Boilervaten (hot liquor tanks)</td><td>2 × 14 kW + 14 kW</td></tr>
+                        <tr><td>Proceskoeling (chiller)</td><td>62 kW</td></tr>
+                        <tr><td>Heftruckladers</td><td>25 kW</td></tr>
+                        <tr><td>Aircompressor</td><td>5–9 kW</td></tr>
+                        <tr><td>Koelcellen</td><td>3–4 kW</td></tr>
+                    </tbody>
+                    <tfoot><tr><td>Flexibel vermogen samen</td><td>45 tot 71 kW</td></tr></tfoot>
+                </table>
+                <p>Er bleek nog veel ruimte om het verbruik te spreiden, zodat Oedipus binnen de netlimiet blijft en stroom gebruikt als die het goedkoopst is.</p>
+            </div>
+        </div>
+
+        <h3>Ons advies</h3>
+        <div class="advice">
+            <article>
+                <div class="plant" data-state="ruimte"></div>
+                <div><h3>Flexibel aansturen, dynamisch contract</h3><p>De apparaten flexibel aansturen, zodat Oedipus meer eigen zonnestroom gebruikt. En het vaste contract omzetten naar een dynamisch contract, de beste match voor het verbruiksprofiel. Zo wordt er altijd gebrouwen op voordelige stroom, zonder pieken over de netlimiet.</p></div>
+            </article>
+            <article>
+                <div class="plant" data-state="zonplus"></div>
+                <div><h3>Extra zonnepanelen: ja</h3><p>Het verbruik ligt hoger dan de productie, en met de slimme sturing gebruikt Oedipus vrijwel alle extra zonnestroom zelf. 27 tot 74 kWp levert 10 tot 15 ton extra CO₂-reductie op en is binnen 4 tot 5 jaar terugverdiend. De panelen komen er, via onze installatiepartner Factor 50.</p></div>
+            </article>
+            <article>
+                <div class="plant" data-state="batterij"></div>
+                <div><h3>Een batterij: nog even niet</h3><p>Een batterij houdt de brouwerij draaiende als de stroom uitvalt, maar is met negen tot twaalf jaar terugverdientijd nu nog te duur. Op weg naar volledige energieonafhankelijkheid is die later eenvoudig toe te voegen.</p></div>
+            </article>
+        </div>
     </section>
 
+    <!-- IMPLEMENTATIE: algemene uitleg en werking aansturing, dan per apparaat -->
     <section class="a-section" id="implementatie">
         <span class="chapter">IMPLEMENTATIE</span>
         <h2>Slim aansturen wat er al stond</h2>
-        <p>Het Energie- en Asset Management Systeem van SAMBA.Energy zet de apparaten aan als stroom goedkoop is of de zon volop schijnt; de rest van de tijd wachten ze even. SIMBA, ons forecast-algoritme, kiest per apparaat het beste moment.</p>
-        <figure class="a-wide"><div class="a-figure"><div class="factory" data-state="totaal"></div></div><figcaption>De totale situatie: SAMBA stuurt elk apparaat op zon en prijs.</figcaption></figure>
-
-        <div class="a-device">
-            <div class="a-device-photo"><img src="/images/cases/oedipus/hlt.jpg" alt="Hot liquor tank in de brouwerij" loading="lazy"></div>
+        <div class="spread">
             <div>
-                <span class="rule-chip">Slim plannen, vooral in het weekend</span>
+                <p class="a-intro">De winst zit in apparaten die er al stonden. Dankzij het Energie- en Asset Management Systeem van SAMBA.Energy gaan die nu aan wanneer stroom goedkoop is of de zon volop schijnt. De rest van de tijd wachten ze even.</p>
+                <p>Elk apparaat krijgt zijn eigen regel: draaien op zon, aan in het goedkoopste interval, uit in het duurste, of slim plannen naar het weekend. SIMBA, het forecast-algoritme van SAMBA.Energy, zoekt per apparaat het beste moment.</p>
+            </div>
+            <figure><div class="plant" data-state="sturing"></div><figcaption><b>De totale situatie.</b> SAMBA.Energy stuurt elk apparaat op zon en prijs.</figcaption></figure>
+        </div>
+        <div class="spread flip">
+            <div>
+                <h3>Binnen de netlimiet, met een lagere piek</h3>
+                <p>De grid limiter houdt de aansluiting continu in de gaten. Komt het verbruik in de buurt van de grens, dan schakelt hij eerst af wat kan wachten, zoals het laden van de heftrucks. Pas als dat niet genoeg is, gaan er meer apparaten tijdelijk uit.</p>
+                <p>Zo blijft de brouwerij onder de limiet, ook als keuken en ketels tegelijk voluit draaien. En hoe lager de piek, hoe lager de rekening van de netbeheerder.</p>
+            </div>
+            <figure><div class="plant" data-state="limiet"></div><figcaption><b>Grid limiter.</b> Eerst wachten de heftrucks, dan de koelcellen.</figcaption></figure>
+        </div>
+
+        <article class="spread dev">
+            <div>
+                <figure class="dev-photo"><img src="/images/cases/oedipus/hlt.jpg" alt="Hot liquor tank in de brouwerij" loading="lazy"></figure>
+                <span class="rule-chip">Slim plannen, met name in het weekend</span>
                 <h3>Boilervaten: opwarmen op zonnestroom</h3>
-                <p>De hot liquor tanks gebruiken samen 24% van alle stroom. Zolang het water op tijd warm is, mag het opwarmen wanneer het uitkomt: bij voorkeur in het weekend, op zonnestroom. Tot 74% per jaar.</p>
+                <p>De hot liquor tanks verwarmen het water voor het brouwen en gebruiken samen 24% van alle stroom. Zolang de vloeistoffen op tijd warm zijn, maakt het niet uit wanneer ze opwarmen. SIMBA zoekt het beste moment, bijvoorbeeld in het weekend als er zonnestroom over is. Naar verwachting scheelt dat tot 74% per jaar.</p>
                 <span class="kw">2 × 14 kW + 14 kW</span>
             </div>
-        </div>
+            <figure><div class="plant" data-state="d-hlt"></div></figure>
+        </article>
 
-        <div class="a-device">
-            <div class="a-device-photo"><img src="/images/cases/oedipus/chiller.jpg" alt="De chiller op het dak van de brouwerij" loading="lazy"></div>
+        <article class="spread dev flip">
             <div>
+                <figure class="dev-photo"><img src="/images/cases/oedipus/chiller.jpg" alt="De chiller op het dak van de brouwerij" loading="lazy"></figure>
                 <span class="rule-chip">Delta T 1 of 2 graden</span>
                 <h3>Proceskoeling: niet koelen voor niks</h3>
-                <p>De chiller neemt 20% van het verbruik en stond vaak onnodig aan. De doeltemperatuur mag 1 of 2 graden schuiven, zodat hij goedkope of gratis stroom volgt. Dat scheelt 34% per jaar.</p>
+                <p>De chiller op het dak koelt de vloeistoffen uit het brouwproces en neemt 20% van het verbruik voor zijn rekening. Hij bleek vaak onnodig aan te staan; dat voorkomen we nu. De doeltemperatuur mag 1 of 2 graden schuiven, zodat de chiller de goedkope (of zelfs gratis) stroom volgt. Dat zal 34% per jaar schelen.</p>
                 <span class="kw">62 kW</span>
             </div>
-        </div>
+            <figure><div class="plant" data-state="d-chiller"></div></figure>
+        </article>
 
-        <div class="a-device">
-            <div class="a-device-photo"><img src="/images/cases/oedipus/compressor.jpg" alt="De aircompressor van Oedipus" loading="lazy" style="object-position: center 35%"></div>
+        <article class="spread dev">
             <div>
+                <figure class="dev-photo"><img src="/images/cases/oedipus/compressor.jpg" alt="De aircompressor van Oedipus" loading="lazy" style="object-position: center 35%"></figure>
                 <span class="rule-chip">Alleen op zon</span>
-                <h3>Aircompressor: stikstof in het weekend</h3>
-                <p>Vult de stikstoftank, en dat hoeft maar een keer per week. Voortaan als de zon schijnt en de prijzen laag zijn. Tot 80% per jaar.</p>
+                <h3>Compressor: stikstof in het weekend</h3>
+                <p>De aircompressor vult de stikstoftank, en dat hoeft maar een keer per week. Hij draait voortaan als de zon schijnt en de energieprijzen laag zijn. Goed voor naar schatting tot 80% per jaar.</p>
                 <span class="kw">5–9 kW</span>
             </div>
-        </div>
+            <figure><div class="plant" data-state="d-pers"></div></figure>
+        </article>
 
-        <div class="a-device">
-            <div class="a-device-photo"><img src="/images/cases/oedipus/heftrucks.jpg" alt="Laders voor de heftrucks in het magazijn" loading="lazy"></div>
+        <article class="spread dev flip">
             <div>
+                <figure class="dev-photo"><img src="/images/cases/oedipus/heftrucks.jpg" alt="Laders voor de heftrucks in het magazijn" loading="lazy"></figure>
                 <span class="rule-chip">Goedkoopste interval aan</span>
-                <h3>Heftrucks: laden op het voordeligste moment</h3>
-                <p>Laden op de goedkoopste momenten en in het weekend. Dreigt de aansluiting vol te raken, dan wachten ze als eerste.</p>
+                <h3>Heftruckladers: laden op het voordeligste moment</h3>
+                <p>De heftrucks laden voortaan gecontroleerd op de goedkoopste momenten en in het weekend. Dreigt de aansluiting vol te raken, dan wachten ze als eerste.</p>
                 <span class="kw">25 kW</span>
             </div>
-        </div>
+            <figure><div class="plant" data-state="d-laad"></div></figure>
+        </article>
 
-        <div class="a-device">
-            <div class="a-device-photo"><div class="factory" data-state="impl-cold"></div></div>
+        <article class="spread dev">
             <div>
                 <span class="rule-chip">Duurste interval uit</span>
                 <h3>Koelcellen: even uit in de duurste uren</h3>
-                <p>Gaan tijdens de duurste uren eventjes uit. Kleine bedragen, maar zo worden ook 'domme' apparaten slim.</p>
+                <p>De koelcellen gaan tijdens de duurste uren eventjes uit. Kleine bedragen, maar het laat zien dat ook 'domme' apparaten slim te maken zijn. En automatisering maakt het werk ook makkelijker.</p>
                 <span class="kw">3–4 kW</span>
             </div>
-        </div>
-
-        <h3>Binnen de netlimiet, lagere netbeheerkosten</h3>
-        <p>De grid limiter bewaakt de aansluiting en schakelt eerst af wat kan wachten, zoals de heftrucks. Een lagere piek betekent lagere netbeheerkosten.</p>
+            <figure><div class="plant" data-state="d-koel"></div></figure>
+        </article>
     </section>
 </main>
 
+<!-- QUOTE CEO met foto van het bedrijf -->
 <section class="a-quote" aria-label="Quote">
     <img src="/images/cases/oedipus/brouwhal.jpg" alt="De brouwhal van Oedipus met fusten en tanks" loading="lazy">
     <blockquote>
+        <span class="chapter">QUOTE CEO</span>
         <p class="quote-ph">“[Hier komt de quote van de CEO van Oedipus.]”</p>
         <cite>[Naam] · CEO Oedipus Brewing</cite>
     </blockquote>
 </section>
 
+<!-- RESULTAAT met foto en kpi-boxen -->
 <section class="a-result" id="resultaat">
     <img src="/images/cases/oedipus/dak.jpg" alt="" loading="lazy">
     <div class="a-result-inner">
         <span class="chapter">RESULTAAT</span>
         <h2>Wat het oplevert</h2>
         <p>De sturing draait sinds het najaar van 2026. Dit verwachten we het komende jaar te besparen:</p>
-        <div class="kpis">
-            <div class="kpi"><b>10</b><span>slim gestuurde apparaten</span></div>
-            <div class="kpi"><b>70 kW</b><span>flexibel vermogen</span></div>
-            <div class="kpi"><b>31–38%</b><span>lagere energiekosten</span></div>
-            <div class="kpi"><b>20 ton</b><span>CO₂ vermeden per jaar</span></div>
-            <div class="kpi"><b>&lt; 1 jaar</b><span>terugverdiend</span></div>
+        <div class="res">
+            <article><h4>Flexibel vermogen</h4><b>70 kW</b><p>verdeeld over 10 slim gestuurde apparaten</p></article>
+            <article><h4>Meer zon benut</h4><b>Eigen zon</b><p>de apparaten draaien zoveel mogelijk als de zon schijnt</p></article>
+            <article><h4>Kostenbesparing</h4><b>31–38%</b><p>lagere energiekosten</p></article>
+            <article><h4>CO₂-reductie</h4><b>20 ton</b><p>per jaar vermeden, [XX%] van de uitstoot</p></article>
+            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>binnen een jaar terugverdiend</p></article>
         </div>
     </div>
 </section>
-
-<main class="a-body">
-    <section class="a-section" id="volgende-stap">
-        <span class="chapter">VOLGENDE STAP</span>
-        <h2>Extra zon, en later een batterij</h2>
-        <div class="a-next">
-            <article>
-                <img src="/images/cases/oedipus/panelen.jpg" alt="Zonnepanelen op het dak van Oedipus" loading="lazy">
-                <div><h3>Extra zonnepanelen: ja</h3><p>Dankzij de slimme sturing gebruikt Oedipus vrijwel alle extra zonnestroom zelf. 27 tot 74 kWp extra levert 10 tot 15 ton extra CO₂-reductie op en is in 4 tot 5 jaar terugverdiend. Plaatsing via onze partner Factor 50.</p></div>
-            </article>
-            <article>
-                <div class="a-battery-visual" aria-hidden="true"><svg viewBox="0 0 90 110"><rect x="6" y="12" width="78" height="92" rx="10" fill="none" stroke="#085E34" stroke-width="4" stroke-dasharray="9 7"/><rect x="30" y="2" width="30" height="12" rx="3" fill="#085E34"/><path d="M50 30 L32 62 H46 L38 90 L60 52 H46 Z" fill="#085E34"/></svg></div>
-                <div><h3>Een batterij: nog even niet</h3><p>Een batterij houdt de brouwerij draaiend bij stroomuitval, maar is met negen tot twaalf jaar terugverdientijd nu nog te duur. Op weg naar energieonafhankelijkheid volgt die later, eenvoudig toe te voegen.</p></div>
-            </article>
-        </div>
-    </section>
-</main>
 
 <section class="a-cta">
     <img src="/images/cases/oedipus/hero.jpg" alt="De kleurrijke bar van Oedipus" loading="lazy">
@@ -265,9 +331,8 @@
 </section>
 <footer class="a-foot">SAMBA.Energy · Ritme in je assets, grip op de zaak</footer>
 
-<script src="/draft/klanten/factory.js?v=20261130a"></script>
+<script src="/draft/klanten/plant.js?v=20261201a"></script>
 <script>
-    SambaFactory.init();
     (function () {
         var bar = document.querySelector('.st-progress');
         function upd() {
