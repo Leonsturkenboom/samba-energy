@@ -92,8 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/klanten/plant.css?v=20261201b">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261201a">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261201b">
 </head>
 <body>
 
@@ -533,6 +532,7 @@
             <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg"><source src="/videos/klanten-lijnen-intro.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-intro.mp4" type="video/mp4"></video>
             <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg"><source src="/videos/klanten-lijnen-loop.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-loop.mp4" type="video/mp4"></video>
         </div>
+        <div class="case-variants" role="group" aria-label="Kies een kaartontwerp (draft)"><span>KAART</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div>
         <!-- Hoofdlijnen: getekend door draft.js op de echte posities van titel, SAMBA en kaarten -->
         <svg class="cases-lines" aria-hidden="true" data-grid="NET" data-sun="ZON" data-battery="ACCU"></svg>
         <div class="container">
@@ -545,127 +545,59 @@
             <div class="cases-hub" aria-hidden="true">
                 <img class="cases-hub-logo" src="/images/cases/samba-logo.png" alt="">
             </div>
-            <span class="cases-hub-label">SAMBA.Energy</span>
             </div>
 
             <div class="cases-carousel">
             <button type="button" class="car-arrow car-prev" aria-label="Vorig verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="car-arrow car-next" aria-label="Volgend verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="cases-grid scroll-reveal">
+            <div class="cases-grid scroll-reveal" data-variant="1">
 
                 <!-- Case 1: Oedipus Brewing -->
-                <article class="case-flip" style="--case-color: #F97316">
-                    <div class="case-flip-inner">
-                        <div class="case-face case-front">
-                            <header class="case-head">
-                                <div class="case-id">
-                                    <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
-                                    <h3 class="case-name">Oedipus Brewing</h3>
-                                </div>
-                                <span class="case-sector" data-i18n="cases.c1.sector">Food</span>
-                            </header>
-                            <div class="case-photo">
-                                <img src="/images/cases/oedipus-brewing-1658.jpg" alt="Gisttanks in de brouwerij van Oedipus Brewing" loading="lazy">
-                                <div class="case-kpi">
-                                    <span class="case-kpi-value">31&ndash;38%</span>
-                                    <span class="case-kpi-label" data-i18n="cases.c1.result">lagere energiekosten</span>
-                                </div>
-                                <span class="case-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
-                                <button type="button" class="case-flip-btn" aria-label="Draai om: microgrid van Oedipus Brewing"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg><span data-i18n="cases.flip">MICROGRID</span></button>
-                                <a class="case-link" href="/draft/klanten/oedipus-a/"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
+                <article class="case-card">
+                    <a class="case-card-link" href="/draft/klanten/oedipus-a/">
+                        <div class="case-media"><img class="case-img" src="/images/cases/oedipus-brewing-1658.jpg" alt="Gisttanks in de brouwerij van Oedipus Brewing" loading="lazy"><img class="case-img2" src="/images/cases/oedipus/hero.jpg" alt="" loading="lazy"></div>
+                        <span class="case-sector" data-sector="food" data-i18n="cases.c1.sector">Food</span>
+                        <span class="case-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
+                        <div class="case-info">
+                            <div class="case-kpi"><span class="case-kpi-value">35%</span><span class="case-kpi-label" data-i18n="cases.c1.result">lagere energiekosten</span></div>
+                            <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
+                            <h3 class="case-name">Oedipus Brewing</h3>
+                            <div class="case-more">
+                                <p class="case-teaser" data-i18n="cases.c1.teaser">Brouwt op het goedkoopste moment</p>
+                                <span class="case-link"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></span>
                             </div>
                         </div>
-                        <div class="case-face case-back">
-                            <div class="case-back-head">
-                                <span class="case-back-logo"><img src="/images/cases/oedipus-logo.png" alt=""></span>
-                                <div class="case-id">
-                                    <span class="case-back-kicker" data-i18n="cases.backTitle">ZO LOOPT HET BIJ</span>
-                                    <span class="case-back-name">Oedipus Brewing</span>
-                                </div>
-                                <span class="case-sector" data-i18n="cases.c1.sector">Food</span>
-                            </div>
-                            <div class="plant case-plant" data-state="kaart" data-preset="oedipus" data-defer aria-hidden="true"></div>
-                            <div class="case-back-foot">
-                                <button type="button" class="case-flip-btn case-flip-back" data-i18n="cases.back">TERUG</button>
-                                <a class="case-link case-link-static" href="/draft/klanten/oedipus-a/"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
-                            </div>
-                        </div>
-                    </div>
+                    </a>
                 </article>
-
                 <!-- Case 2: Factor 50 -->
-                <article class="case-flip" style="--case-color: #3B82F6">
-                    <div class="case-flip-inner">
-                        <div class="case-face case-front">
-                            <header class="case-head">
-                                <div class="case-id">
-                                    <span class="case-type" data-i18n="cases.c2.type">Installateur</span>
-                                    <h3 class="case-name">Factor 50</h3>
-                                </div>
-                                <span class="case-sector" data-i18n="cases.c2.sector">Energie</span>
-                            </header>
-                            <div class="case-photo case-photo--placeholder">
-                                <span class="case-photo-todo" data-i18n="cases.photo">Foto volgt</span>
-                                <div class="case-kpi">
-                                    <span class="case-kpi-value">&minus;XX%</span>
-                                    <span class="case-kpi-label" data-i18n="cases.c2.result">piekvermogen op de aansluiting</span>
-                                </div>
-                                <span class="case-logo"><img src="/images/cases/factor50-logo.svg" alt="Logo Factor 50"></span>
-                                <button type="button" class="case-flip-btn" aria-label="Draai om: microgrid van Factor 50"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg><span data-i18n="cases.flip">MICROGRID</span></button>
-                                <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
-                            </div>
-                        </div>
-                        <div class="case-face case-back">
-                            <div class="case-back-head">
-                                <span class="case-back-logo"><img src="/images/cases/factor50-logo.svg" alt=""></span>
-                                <div class="case-id">
-                                    <span class="case-back-kicker" data-i18n="cases.backTitle">ZO LOOPT HET BIJ</span>
-                                    <span class="case-back-name">Factor 50</span>
-                                </div>
-                                <span class="case-sector" data-i18n="cases.c2.sector">Energie</span>
-                            </div>
-                            <div class="plant case-plant" data-state="kaart" data-preset="factor50" data-defer aria-hidden="true"></div>
-                            <div class="case-back-foot">
-                                <button type="button" class="case-flip-btn case-flip-back" data-i18n="cases.back">TERUG</button>
-                                <a class="case-link case-link-static" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
+                <article class="case-card">
+                    <div class="case-card-link">
+                        <div class="case-media case-media--todo"><span class="case-todo" data-i18n="cases.photo">Foto volgt</span></div>
+                        <span class="case-sector" data-sector="energie" data-i18n="cases.c2.sector">Energie</span>
+                        <span class="case-logo"><img src="/images/cases/factor50-logo.svg" alt="Logo Factor 50"></span>
+                        <div class="case-info">
+                            <div class="case-kpi"><span class="case-kpi-value">&minus;XX%</span><span class="case-kpi-label" data-i18n="cases.c2.result">piekvermogen op de aansluiting</span></div>
+                            <span class="case-type" data-i18n="cases.c2.type">Installateur</span>
+                            <h3 class="case-name">Factor 50</h3>
+                            <div class="case-more">
+                                <p class="case-teaser" data-i18n="cases.todo">Verhaal volgt</p>
+                                <span class="case-link case-link--todo" data-i18n="cases.todo">Verhaal volgt</span>
                             </div>
                         </div>
                     </div>
                 </article>
-
-                <!-- Case 3: nog te kiezen -->
-                <article class="case-flip" style="--case-color: #0D9488">
-                    <div class="case-flip-inner">
-                        <div class="case-face case-front">
-                            <header class="case-head">
-                                <div class="case-id">
-                                    <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
-                                    <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
-                                </div>
-                                <span class="case-sector" data-i18n="cases.c3.sector">Agro</span>
-                            </header>
-                            <div class="case-photo case-photo--placeholder">
-                                <span class="case-photo-todo" data-i18n="cases.photo">Foto volgt</span>
-                                <div class="case-kpi">
-                                    <span class="case-kpi-value">XX%</span>
-                                    <span class="case-kpi-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span>
-                                </div>
-                                <span class="case-logo case-logo--todo">LOGO</span>
-                                <button type="button" class="case-flip-btn" aria-label="Draai om: microgrid van deze klant"><svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15"><path d="M20 12a8 8 0 1 1-2.34-5.66"></path><path d="M20 4v5h-5"></path></svg><span data-i18n="cases.flip">MICROGRID</span></button>
-                                <a class="case-link" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
-                            </div>
-                        </div>
-                        <div class="case-face case-back">
-                            <div class="case-back-head">
-                                <div class="case-id">
-                                    <span class="case-back-kicker" data-i18n="cases.backTitle">ZO LOOPT HET BIJ</span>
-                                    <span class="case-back-name" data-i18n="cases.c3.name">Bedrijfsnaam</span>
-                                </div>
-                                <span class="case-sector" data-i18n="cases.c3.sector">Agro</span>
-                            </div>
-                            <div class="plant case-plant" data-state="kaart" data-preset="case3" data-defer aria-hidden="true"></div>
-                            <div class="case-back-foot">
-                                <button type="button" class="case-flip-btn case-flip-back" data-i18n="cases.back">TERUG</button>
-                                <a class="case-link case-link-static" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
+                <!-- Case 3: Bedrijfsnaam -->
+                <article class="case-card">
+                    <div class="case-card-link">
+                        <div class="case-media case-media--todo"><span class="case-todo" data-i18n="cases.photo">Foto volgt</span></div>
+                        <span class="case-sector" data-sector="agro" data-i18n="cases.c3.sector">Agro</span>
+                        <span class="case-logo case-logo--todo">LOGO</span>
+                        <div class="case-info">
+                            <div class="case-kpi"><span class="case-kpi-value">XX%</span><span class="case-kpi-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span></div>
+                            <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
+                            <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
+                            <div class="case-more">
+                                <p class="case-teaser" data-i18n="cases.todo">Verhaal volgt</p>
+                                <span class="case-link case-link--todo" data-i18n="cases.todo">Verhaal volgt</span>
                             </div>
                         </div>
                     </div>
@@ -775,8 +707,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/klanten/plant.js?v=20261201b"></script>
-    <script src="/draft/draft.js?v=20261201a"></script>
+    <script src="/draft/draft.js?v=20261201b"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">

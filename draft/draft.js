@@ -37,6 +37,8 @@
         'cases.c1.type': 'Brouwerij',
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lagere energiekosten',
+        'cases.c1.teaser': 'Brouwt op het goedkoopste moment',
+        'cases.todo': 'Verhaal volgt',
         'cases.c2.type': 'Installateur',
         'cases.c2.sector': 'Energie',
         'cases.c2.result': 'piekvermogen op de aansluiting',
@@ -76,6 +78,8 @@
         'cases.c1.type': 'Brewery',
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lower energy costs',
+        'cases.c1.teaser': 'Brews at the cheapest moment',
+        'cases.todo': 'Story coming soon',
         'cases.c2.type': 'Installer',
         'cases.c2.sector': 'Energy',
         'cases.c2.result': 'peak power on the grid connection',
@@ -156,7 +160,7 @@
             var NS = 'http://www.w3.org/2000/svg';
             var hubEl = section.querySelector('.cases-hub');
             var headEl = section.querySelector('.cases-header');
-            var cardEls = section.querySelectorAll('.case-flip');
+            var cardEls = section.querySelectorAll('.case-card');
             var label = function (key, fallback) {
                 try { return translations[currentLang][key] || fallback; } catch (e) { return fallback; }
             };
@@ -178,6 +182,24 @@
             var node = function (x, y, r, col, ring, t, d, extra) {
                 return '<g class="cl-node"' + (extra || '') + '><circle class="cl-halo" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + (r * 3) + '" fill="url(#clGlow' + col.slice(1) + ')" style="--t:' + t + 's;--d:' + d + 's"/>' +
                     '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r + '" fill="' + col + '" fill-opacity="0.9"' + (ring ? ' stroke="' + ring + '" stroke-width="1.5"' : '') + '/></g>';
+            };
+            // de zon: kern met stralen (draaien langzaam); de lijn begint onder de stralen
+            var SUN_R = 18;
+            var sun = function (x, y) {
+                var rays = '';
+                for (var k = 0; k < 12; k++) {
+                    var a = k * Math.PI / 6, c = Math.cos(a), sn = Math.sin(a);
+                    rays += 'M' + r1(x + c * (SUN_R + 6)) + ',' + r1(y + sn * (SUN_R + 6)) + ' L' + r1(x + c * (SUN_R + 15)) + ',' + r1(y + sn * (SUN_R + 15)) + ' ';
+                }
+                return '<g class="cl-node cl-sun"><g class="cl-rays" style="transform-origin:' + r1(x) + 'px ' + r1(y) + 'px"><path d="' + rays + '" style="fill:none;stroke:#F3E62F;stroke-width:5;stroke-linecap:round"/></g>' +
+                    '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + SUN_R + '" fill="#F3E62F" stroke="#C9B800" stroke-width="2"/></g>';
+            };
+            // de batterij: liggend, pool links, de lijn vertrekt rechts
+            var battery = function (x, y) {
+                return '<g class="cl-node cl-batt" transform="translate(' + r1(x) + ' ' + r1(y) + ')">' +
+                    '<rect x="-30" y="-5" width="6" height="10" rx="2" fill="#085E34"/>' +
+                    '<rect x="-25" y="-15" width="51" height="30" rx="6" fill="#085E34"/>' +
+                    '<rect x="-19" y="-9" width="11" height="18" rx="2" fill="#6FD3A0"/><rect x="-5" y="-9" width="11" height="18" rx="2" fill="#6FD3A0"/><rect x="9" y="-9" width="11" height="18" rx="2" fill="#6FD3A0"/></g>';
             };
             var glowDef = function (col) {
                 return '<radialGradient id="clGlow' + col.slice(1) + '"><stop offset="0" stop-color="' + col + '" stop-opacity="0.55"/>' +
@@ -205,26 +227,20 @@
                 lines.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
                 lines.innerHTML =
                     '<defs>' + glowDef('#F3E62F') + glowDef('#085E34') +
-                    '<linearGradient id="clNetBase" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + r1(hy) + '">' +
-                    '<stop offset="0" stop-color="#0066FF" stop-opacity="0"/><stop offset="1" stop-color="#0066FF" stop-opacity="0.3"/></linearGradient>' +
-                    '<linearGradient id="clNetDash" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + r1(hy) + '">' +
-                    '<stop offset="0" stop-color="#0066FF" stop-opacity="0"/><stop offset="1" stop-color="#0066FF" stop-opacity="0.9"/></linearGradient>' +
                     '</defs>' +
                     '<g class="cl-main">' +
                     /* net: van boven, buiten beeld, zwaait mee in SAMBA */
                     '<g class="cl-sway" style="transform-origin:' + r1(hx) + 'px ' + r1(hy) + 'px">' +
-                    flow(up(xl, -20), 'url(#clNetBase)', 1, 'url(#clNetDash)', 1) +
+                    flow(up(xl, -20), '#0066FF', 0.3, '#0066FF', 0.9) +
                     '<text class="cl-label" x="' + r1(xl - 16) + '" y="' + r1(hd.y + 34) + '" text-anchor="end" data-i18n="cases.net.grid">' + label('cases.net.grid', 'NET') + '</text></g>' +
                     /* zon: grote knoop bovenaan */
-                    flow(up(xr, sunY), '#F3E62F', 0.6, '#C9B800', 0.95) +
+                    flow(up(xr, sunY + SUN_R + 16), '#F3E62F', 0.6, '#C9B800', 0.95) +
                     /* accu */
-                    flow('M' + r1(ax) + ',' + r1(hy) + ' L' + r1(hx) + ',' + r1(hy), '#085E34', 0.3, '#085E34', 0.85) +
+                    flow('M' + r1(ax + 26) + ',' + r1(hy) + ' L' + r1(hx) + ',' + r1(hy), '#085E34', 0.3, '#085E34', 0.85) +
                     /* SAMBA naar de klanten */
                     cards.map(function (c, i) { return flow(down(c.x), '#F3E62F', 0.6, '#C9B800', 0.95, ' data-card="' + i + '"'); }).join('') +
-                    node(xr, sunY, 20, '#F3E62F', '#C9B800', 2.8, 0) +
-                    '<text class="cl-label" x="' + r1(xr + 32) + '" y="' + r1(sunY + 4) + '" data-i18n="cases.net.sun">' + label('cases.net.sun', 'ZON') + '</text>' +
-                    node(ax, hy, 8, '#085E34', null, 3.4, -1) +
-                    '<text class="cl-label" x="' + r1(ax) + '" y="' + r1(hy + 30) + '" text-anchor="middle" data-i18n="cases.net.battery">' + label('cases.net.battery', 'ACCU') + '</text>' +
+                    sun(xr, sunY) +
+                    battery(ax, hy) +
                     cards.map(function (c, i) { return node(c.x, c.y - 2, 6, '#F3E62F', '#C9B800', 2.2, -0.7 * i, ' data-card="' + i + '"'); }).join('') +
                     '</g>';
                 applyHot();
@@ -264,7 +280,7 @@
         if (cgrid) {
             var cprev = document.querySelector('.cases-carousel .car-prev'), cnext = document.querySelector('.cases-carousel .car-next');
             var step = function () {
-                var c = cgrid.querySelector('.case-flip');
+                var c = cgrid.querySelector('.case-card');
                 return c ? c.offsetWidth + (parseFloat(getComputedStyle(cgrid).columnGap) || 20) : cgrid.clientWidth;
             };
             var upd = function () {
@@ -312,30 +328,16 @@
             ashell.querySelector('.car-next').addEventListener('click', function () { slide(1); });
         }
 
-        // Kaart omdraaien naar het microgrid van de klant (en terug)
-        document.querySelectorAll('.case-flip').forEach(function (card) {
-            var front = card.querySelector('.case-front');
-            var back = card.querySelector('.case-back');
-            var plantEl = back && back.querySelector('.case-plant');
-            function setFlipped(on, moveFocus) {
-                card.classList.toggle('is-flipped', on);
-                // achterkant: het fabriekje bouwt op zodra je de kaart omdraait
-                if (on && plantEl && plantEl._plant) {
-                    plantEl._plant.set('leeg');
-                    setTimeout(function () { plantEl._plant.set('kaart'); }, 120);
-                }
-                if (front) { front.inert = on; front.setAttribute('aria-hidden', on ? 'true' : 'false'); }
-                if (back) { back.inert = !on; back.setAttribute('aria-hidden', on ? 'false' : 'true'); }
-                if (!moveFocus) return;
-                var target = on ? card.querySelector('.case-flip-back') : card.querySelector('.case-front .case-flip-btn');
-                if (target) setTimeout(function () { target.focus({ preventScroll: true }); }, 50);
-            }
-            setFlipped(false, false);
-            card.querySelectorAll('.case-flip-btn').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    setFlipped(!card.classList.contains('is-flipped'), true);
-                });
-            });
-        });
+        // Kaartontwerp kiezen (alleen draft): 1 Poster, 2 Witte plaat, 3 Zwart-wit naar kleur
+        var vgrid = document.querySelector('.cases-grid[data-variant]');
+        var vbtns = document.querySelectorAll('.case-variants button');
+        var setVariant = function (v) {
+            if (!vgrid) return;
+            vgrid.setAttribute('data-variant', v);
+            Array.prototype.forEach.call(vbtns, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+            try { sessionStorage.setItem('samba-kaart', v); } catch (e) { /* geen opslag: standaard 1 */ }
+        };
+        Array.prototype.forEach.call(vbtns, function (b) { b.addEventListener('click', function () { setVariant(b.getAttribute('data-v')); }); });
+        try { var saved = sessionStorage.getItem('samba-kaart'); if (saved) setVariant(saved); } catch (e) { /* standaard 1 */ }
     });
 })();
