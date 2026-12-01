@@ -121,6 +121,8 @@
             if (intro) intro.classList.remove('is-on');
             if (play) { var p = loop.play(); if (p && p.catch) p.catch(function () {}); }
         }
+        var lite = (navigator.connection && navigator.connection.saveData) || (window.matchMedia && window.matchMedia('(max-width: 820px)').matches);
+        if (lite) reduce = true;
         if (intro && loop) {
             if (reduce) {
                 showLoop(false); // stilstaand beeld van de eindstand
@@ -173,9 +175,9 @@
                     '<path class="cl-base" d="' + d + '" style="stroke:' + base + ';stroke-opacity:' + baseOp + '"/>' +
                     '<path class="cl-dash" d="' + d + '" style="stroke:' + dash + ';stroke-opacity:' + dashOp + '"/></g>';
             };
-            var node = function (x, y, r, col, ring, t, d) {
-                return '<circle class="cl-halo" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + (r * 3) + '" fill="url(#clGlow' + col.slice(1) + ')" style="--t:' + t + 's;--d:' + d + 's"/>' +
-                    '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r + '" fill="' + col + '" fill-opacity="0.9"' + (ring ? ' stroke="' + ring + '" stroke-width="1.5"' : '') + '/>';
+            var node = function (x, y, r, col, ring, t, d, extra) {
+                return '<g class="cl-node"' + (extra || '') + '><circle class="cl-halo" cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + (r * 3) + '" fill="url(#clGlow' + col.slice(1) + ')" style="--t:' + t + 's;--d:' + d + 's"/>' +
+                    '<circle cx="' + r1(x) + '" cy="' + r1(y) + '" r="' + r + '" fill="' + col + '" fill-opacity="0.9"' + (ring ? ' stroke="' + ring + '" stroke-width="1.5"' : '') + '/></g>';
             };
             var glowDef = function (col) {
                 return '<radialGradient id="clGlow' + col.slice(1) + '"><stop offset="0" stop-color="' + col + '" stop-opacity="0.55"/>' +
@@ -218,14 +220,28 @@
                     /* accu */
                     flow('M' + r1(ax) + ',' + r1(hy) + ' L' + r1(hx) + ',' + r1(hy), '#085E34', 0.3, '#085E34', 0.85) +
                     /* SAMBA naar de klanten */
-                    cards.map(function (c) { return flow(down(c.x), '#F3E62F', 0.6, '#C9B800', 0.95); }).join('') +
+                    cards.map(function (c, i) { return flow(down(c.x), '#F3E62F', 0.6, '#C9B800', 0.95, ' data-card="' + i + '"'); }).join('') +
                     node(xr, sunY, 20, '#F3E62F', '#C9B800', 2.8, 0) +
                     '<text class="cl-label" x="' + r1(xr + 32) + '" y="' + r1(sunY + 4) + '" data-i18n="cases.net.sun">' + label('cases.net.sun', 'ZON') + '</text>' +
                     node(ax, hy, 8, '#085E34', null, 3.4, -1) +
                     '<text class="cl-label" x="' + r1(ax) + '" y="' + r1(hy + 30) + '" text-anchor="middle" data-i18n="cases.net.battery">' + label('cases.net.battery', 'ACCU') + '</text>' +
-                    cards.map(function (c, i) { return node(c.x, c.y - 2, 6, '#F3E62F', '#C9B800', 2.2, -0.7 * i); }).join('') +
+                    cards.map(function (c, i) { return node(c.x, c.y - 2, 6, '#F3E62F', '#C9B800', 2.2, -0.7 * i, ' data-card="' + i + '"'); }).join('') +
                     '</g>';
+                applyHot();
             };
+            // Kaart onder de muis (of met focus): de lijn ernaartoe naar 80% dekking
+            var hot = -1;
+            var applyHot = function () {
+                Array.prototype.forEach.call(lines.querySelectorAll('[data-card]'), function (g) {
+                    g.classList.toggle('is-hot', +g.getAttribute('data-card') === hot);
+                });
+            };
+            Array.prototype.forEach.call(cardEls, function (c, i) {
+                c.addEventListener('mouseenter', function () { hot = i; applyHot(); });
+                c.addEventListener('mouseleave', function () { hot = -1; applyHot(); });
+                c.addEventListener('focusin', function () { hot = i; applyHot(); });
+                c.addEventListener('focusout', function () { hot = -1; applyHot(); });
+            });
             var queued = false;
             var redraw = function () {
                 if (queued) return;
@@ -243,12 +259,71 @@
             }
         }
 
+        // Klantverhalen als carrousel (als ze niet naast elkaar passen): pijlen links en rechts
+        var cgrid = document.querySelector('.cases-carousel .cases-grid');
+        if (cgrid) {
+            var cprev = document.querySelector('.cases-carousel .car-prev'), cnext = document.querySelector('.cases-carousel .car-next');
+            var step = function () {
+                var c = cgrid.querySelector('.case-flip');
+                return c ? c.offsetWidth + (parseFloat(getComputedStyle(cgrid).columnGap) || 20) : cgrid.clientWidth;
+            };
+            var upd = function () {
+                var max = cgrid.scrollWidth - cgrid.clientWidth - 2;
+                cprev.disabled = cgrid.scrollLeft <= 2;
+                cnext.disabled = cgrid.scrollLeft >= max;
+            };
+            cprev.addEventListener('click', function () { cgrid.scrollBy({ left: -step(), behavior: 'smooth' }); });
+            cnext.addEventListener('click', function () { cgrid.scrollBy({ left: step(), behavior: 'smooth' }); });
+            cgrid.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+            window.addEventListener('resize', upd);
+            upd();
+        }
+
+        // JOUW ASSETS: pijlen links en rechts van de lopende carrousel. script.js beweegt de
+        // carrousel zelf; we geven hem een korte, vloeiende sleepbeweging van precies een kaart.
+        var acar = document.getElementById('assetsCarousel');
+        var ashell = document.querySelector('.assets-carousel-shell');
+        if (acar && ashell) {
+            var awrap = acar.parentElement, busy = false;
+            var slide = function (dir) {
+                if (busy) return;
+                busy = true;
+                var card = acar.querySelector('.asset-card');
+                var dist = (card ? card.offsetWidth : 390) + (parseFloat(getComputedStyle(acar).columnGap) || 24);
+                var x0 = window.innerWidth / 2, t0 = performance.now(), dur = 520;
+                awrap.dispatchEvent(new MouseEvent('mousedown', { clientX: x0, bubbles: true, cancelable: true }));
+                var stepFrame = function (now) {
+                    var k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+                    window.dispatchEvent(new MouseEvent('mousemove', { clientX: x0 - dir * dist * e }));
+                    if (k < 1) { requestAnimationFrame(stepFrame); return; }
+                    // stil laten staan zodat er geen naloop is, dan loslaten
+                    setTimeout(function () {
+                        window.dispatchEvent(new MouseEvent('mousemove', { clientX: x0 - dir * dist }));
+                        setTimeout(function () {
+                            window.dispatchEvent(new MouseEvent('mousemove', { clientX: x0 - dir * dist }));
+                            window.dispatchEvent(new MouseEvent('mouseup', {}));
+                            busy = false;
+                        }, 40);
+                    }, 40);
+                };
+                requestAnimationFrame(stepFrame);
+            };
+            ashell.querySelector('.car-prev').addEventListener('click', function () { slide(-1); });
+            ashell.querySelector('.car-next').addEventListener('click', function () { slide(1); });
+        }
+
         // Kaart omdraaien naar het microgrid van de klant (en terug)
         document.querySelectorAll('.case-flip').forEach(function (card) {
             var front = card.querySelector('.case-front');
             var back = card.querySelector('.case-back');
+            var plantEl = back && back.querySelector('.case-plant');
             function setFlipped(on, moveFocus) {
                 card.classList.toggle('is-flipped', on);
+                // achterkant: het fabriekje bouwt op zodra je de kaart omdraait
+                if (on && plantEl && plantEl._plant) {
+                    plantEl._plant.set('leeg');
+                    setTimeout(function () { plantEl._plant.set('kaart'); }, 120);
+                }
                 if (front) { front.inert = on; front.setAttribute('aria-hidden', on ? 'true' : 'false'); }
                 if (back) { back.inert = !on; back.setAttribute('aria-hidden', on ? 'false' : 'true'); }
                 if (!moveFocus) return;

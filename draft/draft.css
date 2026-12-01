@@ -71,7 +71,10 @@
     overflow: visible;
 }
 
-.cl-main { opacity: 0.8; }
+/* Hoofdlijnen 40% dekking; de lijn naar de kaart onder de muis 80%, zonder gloed */
+.cl-main .cl-flow, .cl-main .cl-node { opacity: 0.4; transition: opacity 0.35s ease; }
+.cl-main .is-hot { opacity: 0.8; }
+.cl-main .is-hot .cl-dash { animation-duration: 0.6s; }
 .cl-flow { fill: none; stroke-linecap: round; }
 .cl-base { stroke-width: 12; }
 .cl-dash { stroke-width: 4; stroke-dasharray: 5 10; animation: clDash 1.2s linear infinite; }
@@ -136,15 +139,6 @@
     white-space: nowrap;
     text-shadow: 0 0 4px var(--white), 0 0 8px var(--white);
 }
-
-.mg-lines, .mg-lines g { fill: none; stroke-linecap: round; }
-
-/* Beweging op de kaartachterkant: energiepakketjes, gloed */
-.mg-mpkt { stroke-dasharray: 1 59; animation: mgMpkt var(--t, 1.8s) linear infinite; animation-delay: var(--d, 0s); }
-.mg-glow { transform-box: fill-box; transform-origin: center; animation: mgGlow var(--t, 3s) ease-in-out infinite; animation-delay: var(--d, 0s); }
-
-@keyframes mgMpkt { to { stroke-dashoffset: -60; } }
-@keyframes mgGlow { 0%, 100% { transform: scale(1); opacity: 0.35; } 50% { transform: scale(1.8); opacity: 0.05; } }
 
 /* ---- Kaarten ---- */
 .cases-grid {
@@ -448,19 +442,8 @@
     font-weight: 500;
 }
 
-.case-mini {
-    flex: 1;
-    width: 100%;
-    min-height: 0;
-}
-
-.mg-mini-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    fill: rgba(251, 251, 251, 0.8);
-}
+.case-plant { flex: 1; min-height: 0; aspect-ratio: auto; padding: 0 10px; border-radius: 0; background: none; }
+.case-flip:not(.is-flipped) .case-plant * { animation-play-state: paused !important; }
 
 .case-back-foot {
     display: flex;
@@ -484,15 +467,37 @@
 .cases-section .cases-grid.revealed .case-flip:nth-child(3) { transition-delay: 0.4s; }
 
 /* ---- Responsive ---- */
+/* Passen de kaarten niet naast elkaar: een carrousel met pijlen aan de zijkanten */
+.cases-carousel { position: relative; }
+.cases-carousel .car-arrow { display: none; }
+
 @media (max-width: 1024px) {
     .cases-grid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 480px;
-        margin: 0 auto;
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        /* tot aan de schermrand, zodat de buurkaarten aan de rand verdwijnen */
+        margin-inline: calc(50% - 50vw);
+        padding: 6px calc((100vw - min(440px, 78vw)) / 2) 26px;
     }
-    .cases-net-wrap, .cases-lines { display: none; }
-    .cases-header { max-width: 820px; margin-bottom: 32px; }
+    .cases-grid::-webkit-scrollbar { display: none; }
+    .cases-grid > .case-flip { flex: 0 0 min(440px, 78vw); scroll-snap-align: center; }
+    .cases-carousel .car-arrow { display: flex; top: 46%; width: 44px; height: 44px; }
+    .cases-carousel .car-prev { left: calc((100% - 100vw) / 2 + 6px); }
+    .cases-carousel .car-next { right: calc((100% - 100vw) / 2 + 6px); }
+    .cases-lines { display: none; }
+    .cases-header { max-width: 820px; margin-bottom: 12px; }
+    /* microgrid in het klein: een verticale lijn van SAMBA naar de kaart in het midden */
+    .cases-net-wrap { height: 104px; }
+    .cases-hub, .cases-hub-label { top: 40px; }
+    .cases-hub { z-index: 2; }
+    .cases-net-wrap::before, .cases-net-wrap::after { content: ""; position: absolute; left: 50%; top: 40px; bottom: -8px; opacity: 0.4; }
+    .cases-net-wrap::before { width: 12px; margin-left: -6px; border-radius: 6px; background: #F3E62F; }
+    .cases-net-wrap::after { width: 4px; margin-left: -2px; background: repeating-linear-gradient(to bottom, #C9B800 0 5px, transparent 5px 15px); animation: clDashV 1.2s linear infinite; }
 }
+@keyframes clDashV { to { background-position: 0 15px; } }
 
 @media (max-width: 480px) {
     .cases-section { padding: 48px 0 56px; }
@@ -504,7 +509,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mg-mpkt, .mg-glow, .cl-dash, .cl-sway, .cl-halo { animation: none !important; }
+    .cl-dash, .cl-sway, .cl-halo, .cases-net-wrap::after, .sec-next svg { animation: none !important; }
     .case-flip-inner { transition: none; }
 }
 
@@ -523,3 +528,35 @@
     position: relative;
     z-index: 2;
 }
+
+/* ---- Pijlen: dezelfde chevron als op het beginscherm ---- */
+/* onder elke sectie: naar de volgende sectie */
+#problem, #smart, #flexible, #assets { position: relative; }
+.sec-next {
+    position: absolute; left: 50%; bottom: 18px; z-index: 6; transform: translateX(-50%);
+    display: flex; padding: 6px; color: #EEFF41; text-decoration: none;
+}
+.sec-next svg { width: 32px; height: 32px; animation: bounceDown 2s ease-in-out infinite; }
+.sec-next--dark { color: #212121; }
+.sec-next:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 50%; }
+
+/* links en rechts van een carrousel */
+.car-arrow {
+    position: absolute; z-index: 5; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    background: #EEFF41; color: #212121; box-shadow: 0 8px 22px rgba(33, 33, 33, 0.3);
+    transform: translateY(-50%); transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+.car-arrow svg { width: 26px; height: 26px; }
+.car-prev { left: 14px; } .car-prev svg { transform: rotate(90deg); }
+.car-next { right: 14px; } .car-next svg { transform: rotate(-90deg); }
+.car-arrow:hover { background: #212121; color: #EEFF41; }
+.car-arrow:focus-visible { outline: 3px solid #212121; outline-offset: 3px; }
+.car-arrow[disabled] { opacity: 0.3; cursor: default; }
+/* op het wit van de klanten: donker met gele pijl */
+.cases-carousel .car-arrow { background: #212121; color: #EEFF41; }
+.cases-carousel .car-arrow:hover { background: #EEFF41; color: #212121; }
+.cases-carousel .car-arrow:focus-visible { outline-color: #2563EB; }
+/* JOUW ASSETS: op de hoogte van het midden van de kaarten */
+.assets-carousel-shell { position: relative; z-index: 2; }
+.assets-carousel-shell .car-arrow { top: 135px; }

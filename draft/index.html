@@ -92,7 +92,8 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261130n">
+    <link rel="stylesheet" href="/draft/klanten/plant.css?v=20261201b">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261201a">
 </head>
 <body>
 
@@ -246,6 +247,7 @@
                 </div>
             </div>
         </div>
+        <a href="#smart" class="sec-next" aria-label="Naar de volgende sectie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- Section 3: SMART / KPIs -->
@@ -319,6 +321,7 @@
                 </div>
             </div>
         </div>
+        <a href="#flexible" class="sec-next" aria-label="Naar de volgende sectie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- Section 4: FLEXIBLE -->
@@ -390,6 +393,7 @@
                 </div>
             </div>
         </div>
+        <a href="#assets" class="sec-next sec-next--dark" aria-label="Naar de volgende sectie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- Section 5: ASSETS -->
@@ -401,6 +405,8 @@
             <h2 class="section-title yellow" data-i18n="assets.title">Jouw assets, slim aangestuurd</h2>
             <p class="section-subtitle yellow" data-i18n="assets.subtitle">Van laadpaal tot verlichting: Elke asset bespaart en versimpelt onder SAMBA's regie</p>
         </div>
+        <div class="assets-carousel-shell">
+        <button type="button" class="car-arrow car-prev" aria-label="Vorige asset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="car-arrow car-next" aria-label="Volgende asset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
         <div class="assets-carousel-wrapper">
             <div class="assets-carousel" id="assetsCarousel">
                 <!-- Card 1: Laadpark -->
@@ -517,13 +523,15 @@
                 </div>
             </div>
         </div>
+        </div>
+        <a href="#success" class="sec-next" aria-label="Naar de volgende sectie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- Section 6: ONZE KLANTEN (succesverhalen) -->
     <section class="cases-section" id="success">
         <div class="cases-bg" aria-hidden="true">
-            <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg" src="/videos/klanten-lijnen-intro.mp4"></video>
-            <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg" src="/videos/klanten-lijnen-loop.mp4"></video>
+            <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg"><source src="/videos/klanten-lijnen-intro.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-intro.mp4" type="video/mp4"></video>
+            <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg"><source src="/videos/klanten-lijnen-loop.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-loop.mp4" type="video/mp4"></video>
         </div>
         <!-- Hoofdlijnen: getekend door draft.js op de echte posities van titel, SAMBA en kaarten -->
         <svg class="cases-lines" aria-hidden="true" data-grid="NET" data-sun="ZON" data-battery="ACCU"></svg>
@@ -540,6 +548,8 @@
             <span class="cases-hub-label">SAMBA.Energy</span>
             </div>
 
+            <div class="cases-carousel">
+            <button type="button" class="car-arrow car-prev" aria-label="Vorig verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="car-arrow car-next" aria-label="Volgend verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
             <div class="cases-grid scroll-reveal">
 
                 <!-- Case 1: Oedipus Brewing -->
@@ -573,34 +583,7 @@
                                 </div>
                                 <span class="case-sector" data-i18n="cases.c1.sector">Food</span>
                             </div>
-                            <svg class="case-mini" aria-hidden="true" viewBox="0 0 320 250">
-                                <g class="mg-lines">
-                                    <path d="M160,36 L160,112" style="stroke: #F2E62E; stroke-width: 6; stroke-opacity: 0.25"></path>
-                                    <path class="mg-mpkt" d="M160,36 L160,112" style="stroke: #F2E62E; stroke-width: 6; --t: 1.4s"></path>
-                                    <path d="M46,84 C100,84 110,124 146,124" style="stroke: #7F11E0; stroke-width: 3; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M46,84 C100,84 110,124 146,124" style="stroke: #C084FC; stroke-width: 5; --t: 2.4s"></path>
-                                    <path d="M174,124 C210,124 220,84 274,84" style="stroke: #00BCD4; stroke-width: 5; stroke-opacity: 0.3"></path>
-                                    <path class="mg-mpkt" d="M174,124 C210,124 220,84 274,84" style="stroke: #00BCD4; stroke-width: 5; --t: 1.6s"></path>
-                                    <path d="M152,136 C130,170 90,200 64,206" style="stroke: #42A5F5; stroke-width: 5; stroke-opacity: 0.3"></path>
-                                    <path class="mg-mpkt" d="M152,136 C130,170 90,200 64,206" style="stroke: #42A5F5; stroke-width: 5; --t: 1.8s; --d: -0.6s"></path>
-                                    <path d="M168,136 C190,170 230,200 256,206" style="stroke: #FFA726; stroke-width: 5; stroke-opacity: 0.3"></path>
-                                    <path class="mg-mpkt" d="M168,136 C190,170 230,200 256,206" style="stroke: #FFA726; stroke-width: 5; --t: 2s; --d: -1s"></path>
-                                </g>
-                                <circle class="mg-glow" cx="160" cy="124" r="26" style="fill: #F3E62F; --t: 2.4s"></circle>
-                                <circle cx="160" cy="124" r="14" style="fill: #F3E62F"></circle>
-                                <circle cx="160" cy="124" r="5" style="fill: #212121"></circle>
-                                <circle class="mg-glow" cx="160" cy="30" r="14" style="fill: #F2E62E; --t: 2.8s"></circle><circle cx="160" cy="30" r="7" style="fill: #F2E62E"></circle>
-                                <circle class="mg-glow" cx="40" cy="84" r="12" style="fill: #7F11E0; --t: 3s"></circle><circle cx="40" cy="84" r="6" style="fill: #C084FC"></circle>
-                                <circle class="mg-glow" cx="280" cy="84" r="12" style="fill: #00BCD4; --t: 2.6s"></circle><circle cx="280" cy="84" r="6" style="fill: #00BCD4"></circle>
-                                <circle class="mg-glow" cx="58" cy="208" r="12" style="fill: #42A5F5; --t: 2.9s"></circle><circle cx="58" cy="208" r="6" style="fill: #42A5F5"></circle>
-                                <circle class="mg-glow" cx="262" cy="208" r="12" style="fill: #FFA726; --t: 2.5s"></circle><circle cx="262" cy="208" r="6" style="fill: #FFA726"></circle>
-                                <text class="mg-mini-label" x="174" y="26" data-i18n="cases.net.sun">ZON</text>
-                                <text class="mg-mini-label" x="22" y="66" data-i18n="cases.net.grid">NET</text>
-                                <text class="mg-mini-label" x="244" y="66" data-i18n="cases.net.cooling">KOELING</text>
-                                <text class="mg-mini-label" x="22" y="234" data-i18n="cases.net.forklifts">HEFTRUCKS</text>
-                                <text class="mg-mini-label" x="226" y="234">COMPRESSOR</text>
-                                <text class="mg-mini-label" x="180" y="152">SAMBA</text>
-                            </svg>
+                            <div class="plant case-plant" data-state="kaart" data-preset="oedipus" data-defer aria-hidden="true"></div>
                             <div class="case-back-foot">
                                 <button type="button" class="case-flip-btn case-flip-back" data-i18n="cases.back">TERUG</button>
                                 <a class="case-link case-link-static" href="/draft/klanten/oedipus-a/"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
@@ -640,34 +623,7 @@
                                 </div>
                                 <span class="case-sector" data-i18n="cases.c2.sector">Energie</span>
                             </div>
-                            <svg class="case-mini" aria-hidden="true" viewBox="0 0 320 250">
-                                <g class="mg-lines">
-                                    <path d="M160,36 L160,112" style="stroke: #F2E62E; stroke-width: 5; stroke-opacity: 0.25"></path>
-                                    <path class="mg-mpkt" d="M160,36 L160,112" style="stroke: #F2E62E; stroke-width: 5; --t: 1.6s"></path>
-                                    <path d="M46,84 C100,84 110,124 146,124" style="stroke: #7F11E0; stroke-width: 3; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M46,84 C100,84 110,124 146,124" style="stroke: #C084FC; stroke-width: 5; --t: 2.4s"></path>
-                                    <path d="M174,124 C210,124 220,84 274,84" style="stroke: #0D9488; stroke-width: 5; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M174,124 C210,124 220,84 274,84" style="stroke: #0D9488; stroke-width: 5; --t: 1.9s"></path>
-                                    <path d="M152,136 C130,170 90,200 64,206" style="stroke: #42A5F5; stroke-width: 6; stroke-opacity: 0.3"></path>
-                                    <path class="mg-mpkt" d="M152,136 C130,170 90,200 64,206" style="stroke: #42A5F5; stroke-width: 6; --t: 1.4s"></path>
-                                    <path d="M168,136 C190,170 230,200 256,206" style="stroke: #9CA3AF; stroke-width: 4; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M168,136 C190,170 230,200 256,206" style="stroke: #9CA3AF; stroke-width: 4; --t: 2.2s"></path>
-                                </g>
-                                <circle class="mg-glow" cx="160" cy="124" r="26" style="fill: #F3E62F; --t: 2.4s"></circle>
-                                <circle cx="160" cy="124" r="14" style="fill: #F3E62F"></circle>
-                                <circle cx="160" cy="124" r="5" style="fill: #212121"></circle>
-                                <circle class="mg-glow" cx="160" cy="30" r="14" style="fill: #F2E62E; --t: 2.8s"></circle><circle cx="160" cy="30" r="7" style="fill: #F2E62E"></circle>
-                                <circle class="mg-glow" cx="40" cy="84" r="12" style="fill: #7F11E0; --t: 3s"></circle><circle cx="40" cy="84" r="6" style="fill: #C084FC"></circle>
-                                <circle class="mg-glow" cx="280" cy="84" r="12" style="fill: #0D9488; --t: 2.6s"></circle><circle cx="280" cy="84" r="6" style="fill: #0D9488"></circle>
-                                <circle class="mg-glow" cx="58" cy="208" r="12" style="fill: #42A5F5; --t: 2.9s"></circle><circle cx="58" cy="208" r="6" style="fill: #42A5F5"></circle>
-                                <circle cx="262" cy="208" r="6" style="fill: #9CA3AF"></circle>
-                                <text class="mg-mini-label" x="174" y="26" data-i18n="cases.net.sun">ZON</text>
-                                <text class="mg-mini-label" x="22" y="66" data-i18n="cases.net.grid">NET</text>
-                                <text class="mg-mini-label" x="262" y="66" data-i18n="cases.net.battery">ACCU</text>
-                                <text class="mg-mini-label" x="22" y="234" data-i18n="cases.net.chargers">LAADPALEN</text>
-                                <text class="mg-mini-label" x="240" y="234">ASSET</text>
-                                <text class="mg-mini-label" x="180" y="152">SAMBA</text>
-                            </svg>
+                            <div class="plant case-plant" data-state="kaart" data-preset="factor50" data-defer aria-hidden="true"></div>
                             <div class="case-back-foot">
                                 <button type="button" class="case-flip-btn case-flip-back" data-i18n="cases.back">TERUG</button>
                                 <a class="case-link case-link-static" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
@@ -706,30 +662,7 @@
                                 </div>
                                 <span class="case-sector" data-i18n="cases.c3.sector">Agro</span>
                             </div>
-                            <svg class="case-mini" aria-hidden="true" viewBox="0 0 320 250">
-                                <g class="mg-lines">
-                                    <path d="M160,36 L160,112" style="stroke: #F2E62E; stroke-width: 8; stroke-opacity: 0.25"></path>
-                                    <path class="mg-mpkt" d="M160,36 L160,112" style="stroke: #F2E62E; stroke-width: 7; --t: 1.2s"></path>
-                                    <path d="M46,84 C100,84 110,124 146,124" style="stroke: #C084FC; stroke-width: 3; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M146,124 C110,124 100,84 46,84" style="stroke: #C084FC; stroke-width: 5; --t: 2.4s"></path>
-                                    <path d="M174,124 C210,124 220,84 274,84" style="stroke: #9CA3AF; stroke-width: 4; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M174,124 C210,124 220,84 274,84" style="stroke: #9CA3AF; stroke-width: 4; --t: 1.9s"></path>
-                                    <path d="M152,136 C130,170 90,200 64,206" style="stroke: #9CA3AF; stroke-width: 4; stroke-opacity: 0.35"></path>
-                                    <path class="mg-mpkt" d="M152,136 C130,170 90,200 64,206" style="stroke: #9CA3AF; stroke-width: 4; --t: 2.1s"></path>
-                                </g>
-                                <circle class="mg-glow" cx="160" cy="124" r="26" style="fill: #F3E62F; --t: 2.4s"></circle>
-                                <circle cx="160" cy="124" r="14" style="fill: #F3E62F"></circle>
-                                <circle cx="160" cy="124" r="5" style="fill: #212121"></circle>
-                                <circle class="mg-glow" cx="160" cy="30" r="16" style="fill: #F2E62E; --t: 2.4s"></circle><circle cx="160" cy="30" r="8" style="fill: #F2E62E"></circle>
-                                <circle class="mg-glow" cx="40" cy="84" r="12" style="fill: #C084FC; --t: 3s"></circle><circle cx="40" cy="84" r="6" style="fill: #C084FC"></circle>
-                                <circle cx="280" cy="84" r="6" style="fill: #9CA3AF"></circle>
-                                <circle cx="58" cy="208" r="6" style="fill: #9CA3AF"></circle>
-                                <text class="mg-mini-label" x="174" y="26" data-i18n="cases.net.sun">ZON</text>
-                                <text class="mg-mini-label" x="22" y="66" data-i18n="cases.net.export">TERUGLEVERING</text>
-                                <text class="mg-mini-label" x="258" y="66">ASSET</text>
-                                <text class="mg-mini-label" x="22" y="234">ASSET</text>
-                                <text class="mg-mini-label" x="180" y="152">SAMBA</text>
-                            </svg>
+                            <div class="plant case-plant" data-state="kaart" data-preset="case3" data-defer aria-hidden="true"></div>
                             <div class="case-back-foot">
                                 <button type="button" class="case-flip-btn case-flip-back" data-i18n="cases.back">TERUG</button>
                                 <a class="case-link case-link-static" href="#success"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></a>
@@ -739,7 +672,9 @@
                 </article>
 
             </div>
+            </div>
         </div>
+        <a href="#request" class="sec-next sec-next--dark" aria-label="Naar de volgende sectie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- Section 7: REQUEST -->
@@ -840,7 +775,8 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261130n"></script>
+    <script src="/draft/klanten/plant.js?v=20261201b"></script>
+    <script src="/draft/draft.js?v=20261201a"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
