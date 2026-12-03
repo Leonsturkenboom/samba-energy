@@ -1,0 +1,106 @@
+/* ========================================
+   Het fabriekje uit "Meer autonomie" en de piekgrafiek (plant.js).
+   Gedeeld door optie A en optie B.
+   ======================================== */
+.stage-art svg, .stage-graph svg, .plant svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.plant { position: relative; aspect-ratio: 1 / 1; padding: 3%; border-radius: 18px; background: #212121; }
+.plant.is-off * { animation-play-state: paused !important; }
+/* klein fabriekje op de achterkant van de klantkaarten: grotere letters */
+.plant-mini .fx-name { font-size: 40px; }
+.plant-mini .fx-chip text { font-size: 30px; }
+
+/* ---- Fabriekje ---- */
+.fx * { transition: opacity 0.7s ease, stroke 0.9s ease, stroke-width 0.9s ease, transform 0.9s ease, fill 0.9s ease; }
+.fx-hall { fill: #2A2A2A; stroke: #5A5A5A; stroke-width: 3; stroke-linejoin: round; }
+.panel { fill: #D4E23A; stroke: #212121; stroke-width: 3; stroke-linejoin: round; }
+.fx-xpanels.is-ghost .panel { fill: none; stroke: #EEFF41; stroke-dasharray: 6 6; stroke-width: 2.5; }
+.wire { fill: none; stroke: #474747; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.cable, .fx-cable { fill: none; stroke: #1E5F68; stroke-linecap: round; stroke-linejoin: round; }
+.fx-cable2 .cable { stroke-width: 10px; }
+.fx-cable-ghost { fill: none; stroke: #00BCD4; stroke-width: 56; stroke-opacity: 0.18; stroke-dasharray: 10 10; stroke-linecap: round; }
+.fx-cable-hot { fill: none; stroke: #00BCD4; stroke-width: 46; stroke-linecap: round; opacity: 0; }
+.fx-cable-hot.is-on { animation: fxHot 1.4s ease-in-out infinite; }
+@keyframes fxHot { 0%, 100% { opacity: 0.05; } 50% { opacity: 0.4; } }
+.flow path { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0 24; opacity: 0; animation: fxFlow 2.2s linear infinite; }
+.flow { stroke-width: 9px; }
+.f-net path { stroke: #00BCD4; }
+.f-zon path { stroke: #EEFF41; }
+.f-accu path { stroke: #6FD3A0; }
+@keyframes fxFlow { to { stroke-dashoffset: -240; } }
+.ico { fill: none; stroke: #FBFBFB; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.ico .fill { fill: #3A3A3A; }
+.fx-dev .ico, .fx-mast, .fx-batt, .fx-hall, .fx-beer, .fx-chip, .fx-name, .fx-kw, .fx-tag, .fx-note, .fx-q, .fx-meter, .fx-gauge, .fx-chart, .panel, .fx-wires, .fx-wz, .fx-wa, .fx-cable, .fx-cable2, .fx-cable-ghost { opacity: 0; }
+.fx-dev .ico { transform-box: fill-box; transform-origin: center; }
+.fx-dev .ico.is-flex { animation: fxFlex 2.4s ease-in-out infinite; }
+@keyframes fxFlex { 0%, 100% { stroke: #FBFBFB; } 50% { stroke: #EEFF41; } }
+.fx-dev .ico.is-hot { animation: fxPulse 1.4s ease-in-out infinite; }
+@keyframes fxPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+.fx-batt.is-ghost .ico { stroke: #6FD3A0; stroke-dasharray: 8 7; }
+.fx-batt.is-ghost .ico .fill { fill: none; }
+.fx-name { font-family: 'IBM Plex Sans', sans-serif; font-size: 22px; fill: #D9D9D9; }
+.fx-kw { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; fill: #EEFF41; }
+.fx-note { font-family: 'IBM Plex Sans', sans-serif; font-size: 20px; fill: #D9D9D9; }
+.note-net { fill: #00BCD4; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+.note-sun { fill: #EEFF41; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 22px; }
+.fx-q { font-family: 'JetBrains Mono', monospace; font-size: 54px; font-weight: 700; fill: #EEFF41; }
+.fx-tag .pill { fill: #EEFF41; }
+.fx-tag text { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 2px; fill: #212121; }
+.pill-wait .pill { fill: #FBFBFB; }
+.fx-chip circle { fill: #FBFBFB; }
+.fx-chip text { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; fill: #FBFBFB; }
+.fx-beer { font-size: 190px; }
+.fx-meter text, .fx-gauge text { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 2px; }
+.m-net { fill: #00BCD4; } .m-sun { fill: #EEFF41; }
+.m-own { fill: #EEFF41; }
+.m-fill { fill: #00BCD4; transition: transform 1.2s ease 0.4s !important; }
+.g-bg { fill: #3A3A3A; }
+.g-fill { fill: #00BCD4; transform-box: fill-box; transform-origin: left center; transform: scaleX(0.4); }
+.fx-gauge.is-on .g-fill { animation: fxGauge 3.2s ease-in-out infinite; }
+@keyframes fxGauge { 0%, 100% { transform: scaleX(0.8); } 50% { transform: scaleX(0.9); } }
+.g-limit { stroke: #FBFBFB; stroke-width: 3; stroke-dasharray: 6 5; }
+.g-lbl { fill: #FBFBFB; font-size: 16px !important; }
+.c-ttl { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 2px; fill: #EEFF41; }
+.c-word { font-family: 'IBM Plex Sans', sans-serif; font-size: 18px; fill: #BDBDBD; }
+.c-price { fill: none; stroke: #00BCD4; stroke-width: 4; stroke-linecap: round; }
+.c-on { fill: #EEFF41; fill-opacity: 0.85; }
+.c-off { fill: none; stroke: #FBFBFB; stroke-width: 2; stroke-dasharray: 6 5; }
+.c-blk { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; letter-spacing: 1px; fill: #212121; }
+.c-off + .c-blk { fill: #FBFBFB; }
+.c-sun { fill: #EEFF41; fill-opacity: 0.22; }
+.c-sunA { fill: #EEFF41; fill-opacity: 0.22; stroke: #EEFF41; stroke-width: 2; }
+.c-band { fill: #00BCD4; fill-opacity: 0.12; }
+.c-target { stroke: #FBFBFB; stroke-width: 2; stroke-dasharray: 8 6; }
+.c-temp { fill: none; stroke: #EEFF41; stroke-width: 5; stroke-linecap: round; }
+
+/* ---- Grafiek: de piek ---- */
+.gx text { font-family: 'IBM Plex Sans', sans-serif; font-size: 24px; fill: #FBFBFB; }
+.g-leg rect { fill: #212121; stroke: #474747; stroke-width: 2; }
+.g-voorL { stroke: #00BCD4; stroke-width: 6; stroke-linecap: round; }
+.g-slimL { stroke: #EEFF41; stroke-width: 8; stroke-linecap: round; }
+.g-axis { stroke: #474747; stroke-width: 3; }
+.g-aline { fill: none; stroke: #FBFBFB; stroke-width: 3; stroke-dasharray: 10 9; }
+.gx .g-alabel { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 2px; }
+.g-voor { fill: none; stroke: #00BCD4; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+.g-slim { fill: none; stroke: #EEFF41; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.gx .g-word { font-size: 20px; fill: #BDBDBD; }
+.gx .g-note { font-size: 20px; fill: #9E9E9E; }
+
+
+/* ---- Oranje: de aansluiting komt dicht bij de grens (niet erover) ---- */
+.fx-cable.is-warn { stroke: #F97316; }
+.fx-cable-hot.is-warn { stroke: #F97316; }
+.pill-warn .pill { fill: #F97316; }
+.pill-warn text { fill: #212121 !important; }
+.fx-q.q-big { font-size: 170px; fill: #5A5A5A; }
+.fx-gauge.is-warn .g-fill { fill: #F97316; }
+.fx-gauge.is-warn .m-net { fill: #F97316; }
+.fx-gauge.is-warn.is-on .g-fill { animation: fxNear 3s ease-in-out infinite; }
+@keyframes fxNear { 0%, 100% { transform: scaleX(0.8); } 50% { transform: scaleX(0.92); } }
+.fx-gauge.is-top { transform: translateY(-14px); }
+.fx-meter.is-low { transform: translateY(44px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .fx * { transition: none !important; }
+    .flow path, .fx-cable-hot.is-on, .fx-dev .ico.is-flex, .fx-dev .ico.is-hot, .fx-gauge.is-on .g-fill { animation: none !important; }
+    .flow path { stroke-dasharray: none; }
+}

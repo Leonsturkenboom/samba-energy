@@ -1,0 +1,30 @@
+/* ========================================
+   De footer van de hoofdpagina (style.css, sectie 8), los voor de
+   klantpagina's: die laden style.css niet. Zelfde opmaak en maten.
+   ======================================== */
+.footer { background: #212121; border-top: 1px solid rgba(255, 255, 255, 0.08); padding: 60px 0; }
+.footer-inner { max-width: 1400px; margin: 0 auto; padding: 0 40px; display: flex; justify-content: space-between; align-items: flex-start; box-sizing: border-box; }
+.footer-links-grid { display: flex; gap: 80px; }
+.footer-col { display: flex; flex-direction: column; gap: 14px; }
+.footer-link {
+    display: inline-block; font-family: 'Roboto Mono', monospace; font-size: 0.95rem; font-weight: 600; letter-spacing: 1px;
+    color: #FBFBFB; text-decoration: none; transition: color 0.3s ease;
+}
+.footer-link:hover { color: #EEFF41; }
+.footer-brand { text-align: right; }
+.footer-logo { display: flex; align-items: center; gap: 12px; justify-content: flex-end; margin-bottom: 8px; text-decoration: none; }
+.logo-icon-footer { width: auto; height: 60px; object-fit: contain; }
+.footer-slogan { margin: 0 0 16px; font-family: 'Roboto Mono', monospace; font-size: 0.8rem; line-height: 1.5; color: #FBFBFB; }
+.linkedin-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; background: rgba(255, 255, 255, 0.1); transition: background 0.3s ease; }
+.linkedin-icon:hover { background: #EEFF41; }
+.linkedin-icon:hover svg { fill: #212121; }
+
+@media (max-width: 1024px) {
+    .footer-links-grid { gap: 40px; }
+}
+@media (max-width: 768px) {
+    .footer-inner { flex-direction: column; gap: 40px; padding: 0 24px; }
+    .footer-links-grid { flex-wrap: wrap; gap: 28px 40px; }
+    .footer-brand { text-align: left; }
+    .footer-logo { justify-content: flex-start; }
+}
