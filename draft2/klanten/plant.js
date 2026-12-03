@@ -122,6 +122,8 @@
             var ny = l.row === 0 ? l.y - 72 : l.y + 72, ky = l.row === 0 ? l.y - 46 : l.y + 96;
             s += '<text class="fx-name" data-id="' + l.id + '" x="' + l.x + '" y="' + ny + '" text-anchor="middle">' + esc(l.name) + '</text>';
             if (l.kw) s += '<text class="fx-kw" data-id="' + l.id + '" x="' + l.x + '" y="' + ky + '" text-anchor="middle">' + esc(l.kw) + '</text>';
+            /* vraagteken op de plek van het apparaat (stand krap: de apparaten kennen we nog niet) */
+            s += '<g class="fx-qd" transform="translate(' + l.x + ' ' + l.y + ')"><text class="qd" y="24" text-anchor="middle">?</text></g>';
             s += pill('wacht-' + l.id, l.x, l.y - (l.row === 0 ? 56 : 66), 'WACHT', 'pill-wait');
         });
         /* meetapparatuur naast elk flexibel apparaat (alleen in stand meten), met een korte meetdraad */
@@ -285,12 +287,12 @@
         groot: S({ zon: 0.55, exp: 0.6, meter: 0.72, tags: ['conn1', 'kwp'] }),
         spits: S({ panels: 0.25, hot: 1, netW: 12, focusNet: ['hlt', 'keuken'], meter: 1, tags: ['conn1', 'spits'] }),
         vraag: S({ zon: 0.55, exp: 0.6, meter: 0.72, ghostCable: 1, batt: 'ghost', xpanels: 'ghost', tags: ['conn1', 'kwp', 'q-cable', 'q-batt', 'q-panels'] }),
-        /* het vraagstuk: de aansluiting komt dicht bij de grens (oranje, nooit eroverheen). Alle apparaten
-           grijs; als de piek omhoog gaat kleuren ze oranje (ze gaan aan) en wordt het gele deel van de balk
-           (eigen opwek) kleiner. Zie .is-peak en .is-sync in plant.css: hetzelfde ritme (5 s) als de oranje balk. */
-        krap: S({ devs: 1, names: 0, wires: 1, net: 0, tint: 'grey', peak: 1, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap'] }),
+        /* het vraagstuk: de aansluiting komt dicht bij de grens (oranje, nooit eroverheen). Op de plek van de
+           apparaten grijze vraagtekens; als de piek omhoog gaat poppen ze oranje op en wordt het gele deel van
+           de balk (eigen opwek) kleiner. Zie .is-peak en .is-sync in plant.css: hetzelfde ritme (5 s) als de oranje balk. */
+        krap: S({ devs: 0, names: 0, wires: 1, net: 0, qdevs: 1, peak: 1, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap'] }),
         /* meten is weten: alleen de apparaten en hun vermogen */
-        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', measure: 1, tags: ['inkaart', 'zonsys'], stagger: true }),
+        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', tags: ['inkaart', 'zonsys'], stagger: true }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
         sturing: sturing({ tags: ['kwp', 'sturing'], stagger: true }),
         /* apparaat aangewezen (data-hover): gelijk aan sturing, alleen dat apparaat uitgelicht (geen grafiekje) */
@@ -337,7 +339,7 @@
             r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (parseFloat(t.getAttribute('x')) - w / 2).toFixed(1));
         });
         var el = {
-            root: q('.fx-root'), probes: qa('.fx-probe'),
+            root: q('.fx-root'), probes: qa('.fx-probe'), qds: qa('.fx-qd .qd'),
             hall: q('.fx-hall'), mast: q('.fx-mast'), panels: qa('.fx-panels .panel'), xpanels: qa('.fx-xpanels .panel'), xg: q('.fx-xpanels'),
             cable: q('.fx-cable'), cable2: q('.fx-cable2'), ghost: q('.fx-cable-ghost'), hot: q('.fx-cable-hot'),
             wires: q('.fx-wires'), wz: q('.fx-wz'), wa: q('.fx-wa'), batt: q('.fx-batt'), chip: q('.fx-chip'), beer: q('.fx-beer'),
@@ -376,13 +378,19 @@
             svg.classList.toggle('is-peak', !!c.peak); el.meter.classList.toggle('is-sync', !!c.peak);
             /* meten: klokjes poppen net na elkaar op en blijven dansen */
             svg.classList.toggle('is-measure', !!c.measure);
+            /* vraagtekens: net na elkaar oppoppen bij de piek, om en om een andere dans */
+            svg.classList.toggle('is-qdevs', !!c.qdevs);
+            el.qds.forEach(function (t, i) {
+                t.style.animationDelay = c.qdevs && c.peak ? (i * 0.15 - 0.4).toFixed(2) + 's' : '';
+                t.style.animationName = c.qdevs && c.peak ? (i % 2 ? 'fxQPopB' : 'fxQPopA') : '';
+            });
             el.probes.forEach(function (g, i) {
                 var b = g.querySelector('.pr-body'), d = 0.9 + i * 0.25;
                 b.style.animationDelay = c.measure ? d + 's, ' + (d + 0.7) + 's' : '';
             });
             /* verticaal centreren: zonder balken of grafiekje onderin zakt de tekening wat */
             var bottom = c.chart ? 1100 : (c.gauge && c.meter != null) ? 1082 : (c.gauge || c.meter != null) ? 1052 : 930;
-            el.root.style.transform = 'translateY(' + (c.devs ? Math.round(617 - (134 + bottom) / 2) : 0) + 'px)';
+            el.root.style.transform = 'translateY(' + (c.devs || c.qdevs ? Math.round(617 - (134 + bottom) / 2) : 0) + 'px)';
             /* aansluiting en balk tegelijk: de aansluiting iets omhoog, de balk eronder */
             var both = !!c.gauge && c.meter != null;
             el.gauge.classList.toggle('is-top', both); el.meter.classList.toggle('is-low', both);
