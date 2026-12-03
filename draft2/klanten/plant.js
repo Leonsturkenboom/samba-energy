@@ -9,6 +9,7 @@
    ======================================== */
 (function () {
     var BUS = 430, BUS2 = 692, RISER = 260;
+    var PX = 566; /* midden van het beeld: daar staan de pillen bovenaan */
     var OEDIPUS = [
         { id: 'hlt', name: 'Boilervaten', kw: '28 kW', x: 385, y: 560, row: 1 },
         { id: 'koel', name: 'Koelcellen', kw: '10 kW', x: 620, y: 560, row: 1 },
@@ -18,7 +19,7 @@
         { id: 'chiller', name: 'Proceskoeling', kw: '62 kW', x: 950, y: 318, row: 0 }
     ];
     var FLEX = ['hlt', 'koel', 'pers', 'laad', 'chiller'];
-    var SRC = { net: [[120, 412], [120, BUS]], zon: [[615, 334], [615, BUS]], accu: [[120, 682], [120, BUS]] };
+    var SRC = { net: [[165, 422], [165, BUS]], zon: [[615, 334], [615, BUS]], accu: [[120, 682], [120, BUS]] };
     var ICON = {
         laad: '<rect class="fill" x="-30" y="-46" width="40" height="92" rx="8"/><rect x="-22" y="-34" width="24" height="18" rx="3"/><path d="M-8 -2 L-14 12 H-6 L-12 26"/><path d="M10 -8 C36 -8 38 16 26 28 V36"/><rect class="fill" x="19" y="36" width="14" height="10" rx="2"/>',
         koel: '<rect class="fill" x="-28" y="-46" width="56" height="92" rx="6"/><path d="M-28 -14 H28"/><path d="M-17 -36 V-24 M-17 -4 V14"/><path d="M12 14 V38 M2 20 L22 32 M2 32 L22 20"/>',
@@ -28,6 +29,34 @@
         asset: '<rect class="fill" x="-40" y="-36" width="80" height="72" rx="8"/><circle cx="0" cy="0" r="15"/><path d="M0 -15 V-25 M0 15 V25 M-15 0 H-25 M15 0 H25"/>',
         keuken: '<path class="fill" d="M-40 -4 H40 V26 Q40 42 24 42 H-24 Q-40 42 -40 26 Z"/><path d="M-50 -4 H50"/><path d="M-20 -18 q7 -9 0 -18 M0 -18 q7 -9 0 -18 M20 -18 q7 -9 0 -18"/>'
     };
+    /* meetapparatuur per apparaat (stand meten), elk net anders: klokjes, een seismograaf, een grafiekje en een
+       klokje met grafiekje. Illustratie, geen echte meetdata. Opmaak: .fx-probe in plant.css */
+    var PROBE = { hlt: 'combo', chiller: 'seis', pers: 'dial', laad: 'bars', koel: 'dial2' };
+    /* alle instrumenten in hetzelfde kastje van 64 x 40 */
+    var CASE = '<rect class="pr-case" x="-32" y="-20" width="64" height="40" rx="7"/>';
+    function trace(vals, x0, step) { return 'M' + vals.map(function (v, i) { return (x0 + i * step) + ' ' + v; }).join(' L'); }
+    function probeSVG(type) {
+        if (type === 'dial') return CASE + '<circle class="pr-face" r="15"/><path class="pr-ticks" d="M-10 -4 L-7 -3 M0 -11 V-8 M10 -4 L7 -3"/>' +
+            '<path class="pr-needle" d="M0 0 V-11"/><circle class="pr-hub" r="2.5"/>';
+        if (type === 'dial2') return CASE + '<path class="pr-ticks" d="M-17 10 A17 17 0 0 1 17 10 M-12 -1 L-10 1 M0 -6 V-3 M12 -1 L10 1"/>' +
+            '<path class="pr-needle n2" d="M0 10 V-3"/><circle class="pr-hub" cy="10" r="3"/>';
+        if (type === 'seis') {
+            var w = 'M-24 0';
+            for (var x = -22; x <= 24; x += 2) w += ' L' + x + ' ' + (7 * Math.sin((x + 24) / 48 * Math.PI * 3)).toFixed(1);
+            return CASE + '<rect class="pr-screen" x="-26" y="-14" width="52" height="28" rx="3"/>' +
+                '<path class="pr-grid" d="M-26 0 H26"/><path class="pr-trace" pathLength="1" d="' + w + '"/>' +
+                '<g class="pr-pen"><path d="M30 -8 V8"/><circle cx="30" cy="0" r="2.6"/></g>';
+        }
+        if (type === 'bars') {
+            var bars = '';
+            for (var i = 0; i < 5; i++) bars += '<rect class="pr-bar b' + (i + 1) + '" x="' + (-24.5 + i * 10.5) + '" y="-10" width="7" height="22" rx="1.5"/>';
+            return CASE + '<rect class="pr-screen" x="-26" y="-14" width="52" height="28" rx="3"/>' + bars;
+        }
+        /* combo: klein klokje links, schermpje met lijn rechts */
+        return CASE + '<circle class="pr-face" cx="-16" cy="0" r="12"/><path class="pr-needle n3" d="M-16 0 V-9"/><circle class="pr-hub" cx="-16" cy="0" r="2.5"/>' +
+            '<rect class="pr-screen" x="-1" y="-14" width="27" height="28" rx="3"/><path class="pr-grid" d="M-1 4 H26"/>' +
+            '<path class="pr-trace" pathLength="1" d="' + trace([4, 4, -7, -7, -7, 4, 4, -7, -7, 4, 4, 4, -7], 2, 1.75) + '"/>';
+    }
     var PYLON = '<path d="M-26 80 L-8 -82 H8 L26 80"/><path d="M-42 -58 H42 M-32 -26 H32"/><path d="M-42 -58 V-46 M42 -58 V-46 M-32 -26 V-14 M32 -26 V-14"/><path d="M-22 46 L17 8 M22 46 L-17 8 M-15 -6 L11 -40 M15 -6 L-11 -40"/>';
     var ACCU = '<rect class="fill" x="-38" y="-60" width="76" height="120" rx="10"/><path d="M-12 -60 V-70 H12 V-60"/><path d="M-26 -16 H26 M-26 16 H26"/>';
 
@@ -60,15 +89,16 @@
     }
 
     function plantSVG(LOADS, vb) {
-        var s = '<svg class="fx" viewBox="' + (vb || '0 0 1080 1080') + '" aria-hidden="true">';
+        /* viewBox: de tekening (mast links tot rechterwand hal, pillen tot balken) staat in het midden */
+        var s = '<svg class="fx" viewBox="' + (vb || '46 97 1040 1040') + '" aria-hidden="true"><g class="fx-root">';
         s += '<path class="fx-hall" d="M230 370 L230 300 L490 370 L490 300 L750 370 L750 300 L1010 370 L1010 930 L230 930 Z"/>';
         s += '<g class="fx-panels">' + panelPolys(0).map(function (p) { return '<polygon class="panel" points="' + p + '"/>'; }).join('') + '</g>';
         s += '<g class="fx-xpanels">' + panelPolys(26).map(function (p) { return '<polygon class="panel" points="' + p + '"/>'; }).join('') + '</g>';
         /* kabels: twee kleine aansluitingen, of een grote; een spookkabel voor "groter?" */
-        s += '<path class="fx-cable-ghost" d="M120 412 L120 430 L232 430"/>';
-        s += '<path class="fx-cable-hot" d="M120 412 L120 430 L232 430"/>';
-        s += '<g class="fx-cable2"><path class="cable" d="M110 412 L110 420 L232 420"/><path class="cable" d="M130 412 L130 440 L232 440"/></g>';
-        s += '<path class="fx-cable cable" d="M120 412 L120 430 L232 430"/>';
+        s += '<path class="fx-cable-ghost" d="M165 422 L165 430 L232 430"/>';
+        s += '<path class="fx-cable-hot" d="M165 422 L165 430 L232 430"/>';
+        s += '<g class="fx-cable2"><path class="cable" d="M155 422 L155 424 L232 424"/><path class="cable" d="M175 422 L175 440 L232 440"/></g>';
+        s += '<path class="fx-cable cable" d="M165 422 L165 430 L232 430"/>';
         var top = Math.max.apply(null, LOADS.filter(function (l) { return l.row < 2; }).map(function (l) { return l.x; }).concat([620]));
         var low = LOADS.filter(function (l) { return l.row === 2; }).map(function (l) { return l.x; });
         var w = ['M232 ' + BUS + ' L' + top + ' ' + BUS];
@@ -84,15 +114,26 @@
             LOADS.forEach(function (l) { s += '<path data-l="' + l.id + '" d="' + pts(route(SRC[f], l)) + '"/>'; });
             s += '</g>';
         });
-        s += '<g class="flow f-zon" data-flow="exp"><path d="' + pts(SRC.zon.concat([[120, BUS], [120, 412], [120, 320]])) + '"/></g>';
+        s += '<g class="flow f-zon" data-flow="exp"><path d="' + pts(SRC.zon.concat([[165, BUS], [165, 422], [165, 350]])) + '"/></g>';
         LOADS.forEach(function (l) {
-            s += '<g class="fx-dev" data-id="' + l.id + '" transform="translate(' + l.x + ' ' + l.y + ')"><g class="ico">' + ICON[l.id] + '</g></g>';
+            /* fx-hit: onzichtbaar vlak over icoon en naam, alleen actief met data-hover */
+            var hit = l.row === 0 ? '<rect class="fx-hit" x="-80" y="-100" width="160" height="150" rx="16"/>' : '<rect class="fx-hit" x="-80" y="-62" width="160" height="176" rx="16"/>';
+            s += '<g class="fx-dev" data-id="' + l.id + '" transform="translate(' + l.x + ' ' + l.y + ')">' + hit + '<g class="ico">' + ICON[l.id] + '</g></g>';
             var ny = l.row === 0 ? l.y - 72 : l.y + 72, ky = l.row === 0 ? l.y - 46 : l.y + 96;
             s += '<text class="fx-name" data-id="' + l.id + '" x="' + l.x + '" y="' + ny + '" text-anchor="middle">' + esc(l.name) + '</text>';
             if (l.kw) s += '<text class="fx-kw" data-id="' + l.id + '" x="' + l.x + '" y="' + ky + '" text-anchor="middle">' + esc(l.kw) + '</text>';
             s += pill('wacht-' + l.id, l.x, l.y - (l.row === 0 ? 56 : 66), 'WACHT', 'pill-wait');
         });
-        s += '<g class="fx-mast" transform="translate(120 330)"><g class="ico">' + PYLON + '</g></g>';
+        /* meetapparatuur naast elk flexibel apparaat (alleen in stand meten), met een korte meetdraad */
+        LOADS.forEach(function (l) {
+            var type = PROBE[l.id];
+            if (!type) return;
+            /* proceskoeling (op het dak): iets verder en lager, vrij van het apparaat en net boven de hoek van de hal */
+            var hw = 32, dx = l.row === 0 ? 60 + hw : 48 + hw, dy = l.row === 0 ? 30 : -34;
+            s += '<g class="fx-probe pr-' + type + '" data-id="' + l.id + '" transform="translate(' + (l.x + dx) + ' ' + (l.y + dy) + ')">' +
+                '<path class="pr-lead" d="M' + (-hw) + ' 6 Q' + (-hw - 5) + ' 14 ' + (-hw - 12) + ' 10"/><g class="pr-body">' + probeSVG(type) + '</g></g>';
+        });
+        s += '<g class="fx-mast" transform="translate(165 340)"><g class="ico">' + PYLON + '</g></g>';
         s += '<g class="fx-batt" transform="translate(120 740)"><g class="ico">' + ACCU + '</g></g>';
         s += '<g class="fx-chip"><circle cx="270" cy="396" r="21"/><image href="/images/cases/samba-logo.png" x="253" y="379" width="34" height="34"/><text x="302" y="404">SAMBA.Energy</text></g>';
         s += '<text class="fx-beer" x="620" y="735" text-anchor="middle">🍺</text>';
@@ -107,21 +148,29 @@
         s += '<text class="fx-q" data-tag="q-panels" x="700" y="246" text-anchor="middle">?</text>';
         s += lines('batt-adv', 120, 838, ['Batterij?', 'back-up en', 'kostenoptimalisatie']);
         s += lines('batt-later', 120, 838, ['Batterij', 'later eenvoudig', 'toe te voegen']);
-        s += pill('spits', 620, 160, 'SPITS AAN HET EIND VAN DE DAG');
-        s += pill('krap', 620, 160, 'AANSLUITING BIJNA VOL', 'pill-warn');
         s += '<text class="fx-q q-big" data-tag="q-devs" x="620" y="700" text-anchor="middle">?</text>';
-        s += pill('inkaart', 620, 160, 'APPARATEN EN VERMOGEN IN KAART');
-        s += pill('flex', 620, 160, 'FLEXIBEL VERMOGEN 45 TOT 71 KW');
-        s += pill('limiter', 620, 160, 'GRID LIMITER BEWAAKT NETAANSLUITING');
-        s += pill('sturing', 620, 160, 'SIMBA STUURT OP ZON EN PRIJS');
-        /* onderin: balk uit het net / eigen opwek */
-        s += '<g class="fx-meter"><text class="m-net" x="64" y="1010">UIT HET NET</text><rect class="m-own" x="262" y="990" width="556" height="26" rx="13"/>' +
-            '<rect class="m-fill" x="262" y="990" width="556" height="26" rx="13"/><text class="m-sun" x="1016" y="1010" text-anchor="end">EIGEN OPWEK</text></g>';
-        /* onderin: de aansluiting met de grens (grid limiter) */
-        s += '<g class="fx-gauge"><text class="m-net" x="64" y="1010">AANSLUITING</text><rect class="g-bg" x="262" y="990" width="680" height="26" rx="13"/>' +
-            '<rect class="g-fill" x="262" y="990" width="680" height="26" rx="13"/><path class="g-limit" d="M908 972 V1034"/><text class="g-lbl" x="908" y="962" text-anchor="middle">GRENS</text></g>';
+        /* pillen bovenaan: buiten fx-root, zodat ze in elke stand op dezelfde hoogte staan */
+        var pills = '';
+        pills += pill('spits', PX, 160, 'SPITS AAN HET EIND VAN DE DAG');
+        /* aansluiting bijna vol: groter, midden tussen bovenrand (y 97) en de mast (in stand krap ~y 267) */
+        pills += pill('krap', PX, 188, 'AANSLUITING BIJNA VOL', 'pill-warn pill-big');
+        /* deep dive: groter, midden tussen bovenrand (y 97) en de tekst 'Zonnesysteem' (in stand meten ~y 281) */
+        pills += pill('inkaart', PX, 195, 'SLIM MET ENERGIE DEEP DIVE', 'pill-big');
+        pills += pill('flex', PX, 160, 'FLEXIBEL VERMOGEN 45 TOT 71 KW');
+        /* sturing en grid limiter (Implementatie): groter, midden tussen bovenrand (brede beeld: y 74) en de
+           bovenkant van de tekening ('50 kWp' en de mast, in stand sturing/limiet ~y 270) */
+        pills += pill('limiter', PX, 178, 'GRID LIMITER BEWAAKT NETAANSLUITING', 'pill-big');
+        pills += pill('sturing', PX, 178, 'SIMBA STUURT OP ZON EN PRIJS', 'pill-big');
+        /* onderin: twee balken even breed als de hal (x 230 tot 1010), labels erboven.
+           Eén balk: midden onder de hal. Twee tegelijk: .is-top en .is-low in plant.css */
+        s += '<g class="fx-meter"><text class="m-net" x="230" y="1016">UIT HET NET</text><text class="m-sun" x="1010" y="1016" text-anchor="end">EIGEN OPWEK</text>' +
+            '<rect class="m-own" x="230" y="1026" width="780" height="26" rx="13"/><rect class="m-fill" x="230" y="1026" width="780" height="26" rx="13"/></g>';
+        /* de aansluiting met de grens (grid limiter); de grens op 95% van de balk */
+        s += '<g class="fx-gauge"><text class="m-net" x="230" y="1016">AANSLUITING</text><text class="g-lbl" x="971" y="1016" text-anchor="middle">GRENS</text>' +
+            '<rect class="g-bg" x="230" y="1026" width="780" height="26" rx="13"/><rect class="g-fill" x="230" y="1026" width="780" height="26" rx="13"/>' +
+            '<path class="g-limit" d="M971 1020 V1058"/></g>';
         s += charts();
-        s += '</svg>';
+        s += '</g>' + pills + '</svg>';
         return s;
     }
 
@@ -134,7 +183,7 @@
         }
         return d;
     }
-    var CX0 = 64, CX1 = 1016, CT = 968, CB = 1042;
+    var CX0 = 230, CX1 = 1010, CT = 968, CB = 1042;
     function cx(h) { return CX0 + h * (CX1 - CX0) / 24; }
     function cy(v) { return CB - v * (CB - CT); }
     var PRICE = [0.42, 0.38, 0.36, 0.36, 0.4, 0.55, 0.8, 0.95, 0.85, 0.6, 0.4, 0.25, 0.15, 0.12, 0.2, 0.35, 0.6, 0.9, 1.0, 0.85, 0.65, 0.55, 0.48, 0.44, 0.42];
@@ -153,11 +202,11 @@
         var sunA = curve(SUN.map(function (v, h) { return [cx(h), cy(v * 0.95)]; })) + ' L' + cx(24) + ' ' + CB + ' L' + cx(0) + ' ' + CB + ' Z';
         var s = '';
         /* dynamische prijs + schuifbaar verbruik */
-        s += '<g class="fx-chart" data-chart="dyn"><text class="c-ttl" x="64" y="948">DYNAMISCHE STROOMPRIJS OVER EEN DAG</text>' +
+        s += '<g class="fx-chart" data-chart="dyn"><text class="c-ttl" x="' + CX0 + '" y="948">DYNAMISCHE STROOMPRIJS OVER EEN DAG</text>' +
             block(10, 15, 'c-on', 'HIER BROUWEN') + '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
         /* boilervaten: een week, vooral in het weekend */
         var days = ['ma', 'di', 'wo', 'do', 'vr', 'za', 'zo'], sun = [0.55, 0.7, 0.45, 0.6, 0.75, 0.9, 0.85], on = [0, 0.3, 0, 0, 0.35, 0.85, 0.8];
-        var cw = (CX1 - CX0) / 7, wk = '<g class="fx-chart" data-chart="week"><text class="c-ttl" x="64" y="948">EEN WEEK: OPWARMEN OP ZONNESTROOM, VOORAL IN HET WEEKEND</text>';
+        var cw = (CX1 - CX0) / 7, wk = '<g class="fx-chart" data-chart="week"><text class="c-ttl" x="' + CX0 + '" y="948">EEN WEEK: OPWARMEN OP ZONNESTROOM, VOORAL IN HET WEEKEND</text>';
         days.forEach(function (d, i) {
             var x = CX0 + i * cw + 10, w = cw - 20;
             wk += '<rect class="c-sun" x="' + x + '" y="' + cy(sun[i]) + '" width="' + w + '" height="' + (CB - cy(sun[i])) + '" rx="6"/>';
@@ -167,22 +216,23 @@
         s += wk + '</g>';
         /* chiller: doeltemperatuur mag 1 of 2 graden schuiven */
         var temp = curve([0, 3, 6, 9, 12, 15, 18, 21, 24].map(function (h, i) { return [cx(h), [1000, 1012, 1018, 990, 984, 990, 1018, 1010, 1000][i]]; }));
-        s += '<g class="fx-chart" data-chart="temp"><text class="c-ttl" x="64" y="948">DOELTEMPERATUUR MAG 1 OF 2 GRADEN SCHUIVEN</text>' +
+        s += '<g class="fx-chart" data-chart="temp"><text class="c-ttl" x="' + CX0 + '" y="948">DOELTEMPERATUUR MAG 1 OF 2 GRADEN SCHUIVEN</text>' +
             '<rect class="c-band" x="' + CX0 + '" y="978" width="' + (CX1 - CX0) + '" height="44" rx="8"/><path class="c-target" d="M' + CX0 + ' 1000 H' + CX1 + '"/>' +
             '<text class="c-word" x="' + (CX1 - 6) + '" y="972" text-anchor="end">bandbreedte</text>' +
             '<path class="c-temp" d="' + temp + '"/>' + '<text class="c-word" x="' + cx(12) + '" y="1068" text-anchor="middle">extra koelen als stroom goedkoop is</text></g>';
         /* aircompressor: alleen op zon */
-        s += '<g class="fx-chart" data-chart="zon"><text class="c-ttl" x="64" y="948">ALLEEN OP ZON</text><path class="c-sunA" d="' + sunA + '"/>' +
+        s += '<g class="fx-chart" data-chart="zon"><text class="c-ttl" x="' + CX0 + '" y="948">ALLEEN OP ZON</text><path class="c-sunA" d="' + sunA + '"/>' +
             block(11, 14, 'c-on', 'AAN') + dayWords() + '</g>';
         /* koelcellen en heftrucks: duurste interval uit, goedkoopste aan */
-        s += '<g class="fx-chart" data-chart="prijs"><text class="c-ttl" x="64" y="948">STROOMPRIJS OVER EEN DAG</text>' +
+        s += '<g class="fx-chart" data-chart="prijs"><text class="c-ttl" x="' + CX0 + '" y="948">STROOMPRIJS OVER EEN DAG</text>' +
             block(11.5, 14.5, 'c-on', 'HEFTRUCKS LADEN') + block(17, 19.5, 'c-off', 'KOELCELLEN UIT') +
             '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
-        s += '<g class="fx-chart" data-chart="laad"><text class="c-ttl" x="64" y="948">GOEDKOOPSTE INTERVAL AAN</text>' +
+        s += '<g class="fx-chart" data-chart="laad"><text class="c-ttl" x="' + CX0 + '" y="948">GOEDKOOPSTE INTERVAL AAN</text>' +
             block(11.5, 14.5, 'c-on', 'HEFTRUCKS LADEN') + block(1, 4.5, 'c-on', 'LADEN') + '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
-        s += '<g class="fx-chart" data-chart="koel"><text class="c-ttl" x="64" y="948">DUURSTE INTERVAL UIT</text>' +
+        s += '<g class="fx-chart" data-chart="koel"><text class="c-ttl" x="' + CX0 + '" y="948">DUURSTE INTERVAL UIT</text>' +
             block(17, 19.5, 'c-off', 'KOELCELLEN UIT') + block(6.5, 8, 'c-off', 'UIT') + '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
-        return s;
+        /* iets lager, zodat er ruimte is tussen de hal en de grafiekjes */
+        return '<g transform="translate(0 24)">' + s + '</g>';
     }
 
     /* ---------- Grafiek: de piek gaat omlaag ---------- */
@@ -235,19 +285,21 @@
         groot: S({ zon: 0.55, exp: 0.6, meter: 0.72, tags: ['conn1', 'kwp'] }),
         spits: S({ panels: 0.25, hot: 1, netW: 12, focusNet: ['hlt', 'keuken'], meter: 1, tags: ['conn1', 'spits'] }),
         vraag: S({ zon: 0.55, exp: 0.6, meter: 0.72, ghostCable: 1, batt: 'ghost', xpanels: 'ghost', tags: ['conn1', 'kwp', 'q-cable', 'q-batt', 'q-panels'] }),
-        /* het probleem: de apparaten kennen we nog niet, de aansluiting komt dicht bij de grens (oranje),
-           met daaronder de balk uit het net / eigen opwek */
-        krap: S({ devs: 0, names: 0, wires: 0, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap', 'q-devs'] }),
+        /* het vraagstuk: de aansluiting komt dicht bij de grens (oranje, nooit eroverheen). Alle apparaten
+           grijs; als de piek omhoog gaat kleuren ze oranje (ze gaan aan) en wordt het gele deel van de balk
+           (eigen opwek) kleiner. Zie .is-peak en .is-sync in plant.css: hetzelfde ritme (5 s) als de oranje balk. */
+        krap: S({ devs: 1, names: 0, wires: 1, net: 0, tint: 'grey', peak: 1, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap'] }),
         /* meten is weten: alleen de apparaten en hun vermogen */
-        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', tags: ['inkaart', 'zonsys'], stagger: true }),
+        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', measure: 1, tags: ['inkaart', 'zonsys'], stagger: true }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
         sturing: sturing({ tags: ['kwp', 'sturing'], stagger: true }),
-        'd-hlt': sturing({ focus: ['hlt'], chart: 'week', meter: null }),
-        'd-chiller': sturing({ focus: ['chiller'], chart: 'temp', meter: null }),
-        'd-pers': sturing({ focus: ['pers'], chart: 'zon', meter: null }),
-        'd-klein': sturing({ focus: ['laad', 'koel'], chart: 'prijs', meter: null }),
-        'd-laad': sturing({ focus: ['laad'], chart: 'laad', meter: null }),
-        'd-koel': sturing({ focus: ['koel'], chart: 'koel', meter: null }),
+        /* apparaat aangewezen (data-hover): gelijk aan sturing, alleen dat apparaat uitgelicht (geen grafiekje) */
+        'd-hlt': sturing({ focus: ['hlt'], tags: ['kwp', 'sturing'] }),
+        'd-chiller': sturing({ focus: ['chiller'], tags: ['kwp', 'sturing'] }),
+        'd-pers': sturing({ focus: ['pers'], tags: ['kwp', 'sturing'] }),
+        'd-klein': sturing({ focus: ['laad', 'koel'], tags: ['kwp', 'sturing'] }),
+        'd-laad': sturing({ focus: ['laad'], tags: ['kwp', 'sturing'] }),
+        'd-koel': sturing({ focus: ['koel'], tags: ['kwp', 'sturing'] }),
         limiet: sturing({ cable: 22, gauge: 1, meter: null, wait: ['laad', 'koel'], tags: ['limiter'] }),
         zonplus: sturing({ xpanels: 1, zonW: 12, net: 0.08, meter: 0.15, tags: ['kwp', 'xkwp'] }),
         batterij: sturing({ xpanels: 1, batt: 'ghost', mastO: 0.5, net: 0.08, meter: 0.15, tags: ['batt-later'] }),
@@ -285,6 +337,7 @@
             r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (parseFloat(t.getAttribute('x')) - w / 2).toFixed(1));
         });
         var el = {
+            root: q('.fx-root'), probes: qa('.fx-probe'),
             hall: q('.fx-hall'), mast: q('.fx-mast'), panels: qa('.fx-panels .panel'), xpanels: qa('.fx-xpanels .panel'), xg: q('.fx-xpanels'),
             cable: q('.fx-cable'), cable2: q('.fx-cable2'), ghost: q('.fx-cable-ghost'), hot: q('.fx-cable-hot'),
             wires: q('.fx-wires'), wz: q('.fx-wz'), wa: q('.fx-wa'), batt: q('.fx-batt'), chip: q('.fx-chip'), beer: q('.fx-beer'),
@@ -299,10 +352,10 @@
             el.waits[l.id] = q('[data-tag="wacht-' + l.id + '"]');
             ['net', 'zon', 'accu'].forEach(function (f) { el.fpath[f][l.id] = el.flows[f].querySelector('[data-l="' + l.id + '"]'); });
         });
-        el.mfill.style.transformOrigin = '262px 1003px';
+        el.mfill.style.transformOrigin = '230px 1039px';
 
         function op(node, v, delay) { if (!node) return; node.style.transitionDelay = (delay || 0) + 's'; node.style.opacity = v; }
-        var COL = { net: '#00BCD4', zon: '#EEFF41', mix: '#FBFBFB' };
+        var COL = { net: '#00BCD4', zon: '#EEFF41', mix: '#FBFBFB', grey: '#6E6E6E' };
 
         this.set = function (name) {
             var c = STATES[name] || {};
@@ -319,6 +372,17 @@
             el.hot.classList.toggle('is-on', !!(c.hot || c.warn));
             el.hot.classList.toggle('is-warn', !!c.warn); el.cable.classList.toggle('is-warn', !!c.warn);
             el.gauge.classList.toggle('is-warn', !!c.warn);
+            /* piek: apparaten kleuren mee met de oranje balk, de balk eigen opwek beweegt tegengesteld */
+            svg.classList.toggle('is-peak', !!c.peak); el.meter.classList.toggle('is-sync', !!c.peak);
+            /* meten: klokjes poppen net na elkaar op en blijven dansen */
+            svg.classList.toggle('is-measure', !!c.measure);
+            el.probes.forEach(function (g, i) {
+                var b = g.querySelector('.pr-body'), d = 0.9 + i * 0.25;
+                b.style.animationDelay = c.measure ? d + 's, ' + (d + 0.7) + 's' : '';
+            });
+            /* verticaal centreren: zonder balken of grafiekje onderin zakt de tekening wat */
+            var bottom = c.chart ? 1100 : (c.gauge && c.meter != null) ? 1082 : (c.gauge || c.meter != null) ? 1052 : 930;
+            el.root.style.transform = 'translateY(' + (c.devs ? Math.round(617 - (134 + bottom) / 2) : 0) + 'px)';
             /* aansluiting en balk tegelijk: de aansluiting iets omhoog, de balk eronder */
             var both = !!c.gauge && c.meter != null;
             el.gauge.classList.toggle('is-top', both); el.meter.classList.toggle('is-low', both);
@@ -335,6 +399,9 @@
                 el.devs[l.id].style.stroke = COL[tint === 'flex' ? 'mix' : tint] || COL.mix;
                 el.devs[l.id].classList.toggle('is-flex', c.tint === 'flex' && flex);
                 el.devs[l.id].classList.toggle('is-hot', !!(c.focusNet && c.focusNet.indexOf(l.id) >= 0));
+                /* piek: net na elkaar opploppen, om en om een andere dans */
+                el.devs[l.id].style.animationDelay = c.peak ? (i * 0.15 - 0.4).toFixed(2) + 's' : '';
+                el.devs[l.id].style.animationName = c.peak ? (i % 2 ? 'fxDevPopB' : 'fxDevPopA') : '';
                 op(el.names[l.id], c.names ? (foc ? 1 : 0.3) : 0, d + 0.1);
                 op(el.kws[l.id], (c.kw || (c.focus && foc)) ? 1 : 0, stag ? d + 0.2 : 0);
                 op(el.waits[l.id], c.wait && c.wait.indexOf(l.id) >= 0 ? 1 : 0, c.wait ? 0.8 + c.wait.indexOf(l.id) * 1.2 : 0);
@@ -382,6 +449,39 @@
         };
     }
 
+    /* ---------- Apparaten aanwijzen: <div class="plant" data-hover="hlt chiller ..."> ----------
+       Muis erover, focus of tik: het fabriekje toont dat apparaat (stand d-<id>) en stuurt
+       het event "plant:dev" met detail.id, zodat de pagina de uitleg kan tonen.
+       Muis eraf: na even wachten gaat het wisselen (data-cycle) verder. */
+    function hover(el) {
+        var ids = el.getAttribute('data-hover').split(/\s+/), fig = el.closest('figure'), cur = null, resume = null;
+        function pick(id) {
+            clearTimeout(resume);
+            if (el._cycle) el._cycle.stop();
+            if (cur !== id) { el._plant.set(STATES['d-' + id] ? 'd-' + id : 'kaart'); cur = id; }
+            if (fig) fig.setAttribute('data-now', 'sturing');
+            el.dispatchEvent(new CustomEvent('plant:dev', { bubbles: true, detail: { id: id } }));
+        }
+        function off() {
+            clearTimeout(resume);
+            resume = setTimeout(function () {
+                cur = null;
+                if (el._cycle) el._cycle.start(); else if (el.hasAttribute('data-state')) el._plant.set(el.getAttribute('data-state'));
+                el.dispatchEvent(new CustomEvent('plant:dev', { bubbles: true, detail: { id: null } }));
+            }, 900);
+        }
+        ids.forEach(function (id) {
+            var g = el.querySelector('.fx-dev[data-id="' + id + '"]'), n = el.querySelector('.fx-name[data-id="' + id + '"]');
+            if (!g) return;
+            g.classList.add('is-hoverable');
+            g.setAttribute('tabindex', '0'); g.setAttribute('role', 'button');
+            g.setAttribute('aria-label', (n ? n.textContent : id) + ': toon uitleg');
+            ['mouseenter', 'focus', 'click'].forEach(function (ev) { g.addEventListener(ev, function () { pick(id); }); });
+            g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(id); } });
+            ['mouseleave', 'blur'].forEach(function (ev) { g.addEventListener(ev, off); });
+        });
+    }
+
     /* ---------- Optie A: losse beelden; bouwen op als ze in beeld komen ---------- */
     function mountAll() {
         var els = Array.prototype.slice.call(document.querySelectorAll('.plant'));
@@ -389,8 +489,14 @@
         var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         els.forEach(function (el) {
             if (el.hasAttribute('data-graph')) { el.innerHTML = graphSVG(); el._graph = true; }
-            else { el._plant = new Plant(el, PRESETS[el.getAttribute('data-preset')]); }
+            else {
+                /* data-viewbox: breder beeld, bijvoorbeeld "0 0 1700 1080" laat rechts ruimte voor tekst */
+                var o = PRESETS[el.getAttribute('data-preset')], vb = el.getAttribute('data-viewbox');
+                if (vb) { var c = {}, k; for (k in (o || {})) c[k] = o[k]; c.viewBox = vb; o = c; }
+                el._plant = new Plant(el, o);
+            }
             el.classList.add('is-off');
+            if (el._plant && el.hasAttribute('data-hover')) hover(el);
         });
         /* data-defer: de pagina zet de stand zelf (bijvoorbeeld bij het omdraaien van een kaart) */
         els = els.filter(function (el) { return !el.hasAttribute('data-defer'); });
