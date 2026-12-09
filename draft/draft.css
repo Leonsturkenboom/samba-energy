@@ -211,7 +211,13 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 [data-variant="a"] .case-name, [data-variant="a"] .case-go-text { white-space: nowrap; }
 [data-variant="a"] .case-id { align-items: flex-end; }
 
-/* B, Licht: alles onder elkaar, een gele tekstlink in plaats van een knop (de basis hierboven) */
+/* B: het cijfer rond het midden van de kaart, daaronder links type en naam, 'Lees het verhaal' helemaal rechtsonder */
+[data-variant="b"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 32%, rgba(33,33,33,0.5) 52%, rgba(33,33,33,0.88) 100%); }
+[data-variant="b"] .case-info { top: 44%; justify-content: space-between; }
+[data-variant="b"] .case-kpi-value { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.35); }
+[data-variant="b"] .case-foot { display: contents; }
+[data-variant="b"] .case-id { margin: 12px 0; }
+[data-variant="b"] .case-go { align-self: flex-end; }
 
 /* C, Glas: alle tekst in een donker, wazig paneel onderin */
 [data-variant="c"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 22%); }
