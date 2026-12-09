@@ -49,8 +49,8 @@
 #meten { padding-top: 48px; }
 #meten > h3 { margin-top: 26px; }
 #meten .advice { margin-bottom: 8px; }
-/* dichte adviesvakken even hoog, net als de KPI-vakken (titels van 1 tot 3 regels) */
-@media (min-width: 1001px) { .advice h3 { min-height: 4.3rem; } }
+/* dichte adviesvakken even hoog, net als de KPI-vakken (titels van 1 of 2 regels) */
+@media (min-width: 1001px) { .advice h3 { min-height: 2.9rem; } }
 
 /* krant: brede kolom, beelden naast de tekst */
 .a-body { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
@@ -101,11 +101,11 @@ figcaption b { color: var(--dark); }
 .advice summary { position: relative; display: block; list-style: none; cursor: pointer; }
 .advice summary::-webkit-details-marker { display: none; }
 .advice summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 6px; border-radius: 8px; }
-.advice .adv-more { position: absolute; top: 9px; right: 0; width: 24px; height: 24px; transition: transform 0.25s; }
+.advice .adv-more { position: absolute; top: 2px; right: 0; width: 24px; height: 24px; transition: transform 0.25s; }
 .advice details[open] .adv-more { transform: rotate(180deg); }
 .advice details p { margin-top: 4px !important; }
-.advice .num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); color: var(--dark); font-size: 1.35rem; font-weight: 500; line-height: 1; }
-.advice h3 { margin: 14px 0 8px; font-size: 1.14rem; }
+.advice .num { display: block; font-size: clamp(1.4rem, 1.75vw, 1.8rem); font-weight: 400; line-height: 1.1; color: var(--logo-yellow); }
+.advice h3 { margin: 10px 0 8px; font-size: 1.14rem; }
 .advice p { font-size: 1rem !important; line-height: 1.6 !important; margin: 0 !important; }
 
 /* het fabriekje dat wisselt tussen sturing en grid limiter: het onderschrift wisselt mee */
@@ -240,6 +240,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                     <div><dt>Bedrijf</dt><dd>Bierbrouwerij met restaurant, bar, winkel en evenementenlocatie</dd></div>
                     <div><dt>Locatie</dt><dd>Amsterdam-Noord</dd></div>
                     <div><dt>Situatie</dt><dd>Grootverbruik<br>50 kWp zonnesysteem</dd></div>
+                    <div><dt>Implementatie</dt><dd>Flex asset aansturing 60% van verbruik<br>27 kWp extra zonnepanelen</dd></div>
                 </dl>
             </aside>
         </div>
@@ -249,7 +250,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     <!-- VRAAGSTUK (was PROBLEEM): korte beschrijving vraagstuk en klantprofiel -->
     <section class="a-section" id="probleem">
         <span class="chapter">VRAAGSTUK</span>
-        <h2>Een krappe aansluiting en pieken uit de maat met de zon</h2>
+        <h2>Veel stroomverbruik als de zon al zakt</h2>
         <div class="spread">
             <div>
                 <p class="a-intro">De zonnepanelen op het dak leveren midden op de dag de meeste energie, terwijl bij Oedipus het verbruik juist piekte in de namiddag, tot vlak tegen de grens van de netaansluiting.</p>
@@ -275,20 +276,20 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <h3>Ons advies in een gepersonaliseerd rapport</h3>
         <div class="advice">
             <details>
-                <summary><span class="num">1</span><h3>Flexibel aangestuurd op een dynamisch energiecontract</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-                <p>Meer eigen zonnestroom zelf gebruiken en slim aansturen op voordelige stroom met een dynamisch energiecontract. Binnen 1 jaar terugverdiend.</p>
+                <summary><span class="num">1</span><h3>Flex asset optimalisatie</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                <p>Meer eigen zonnestroom zelf gebruiken of goedkoop inkopen door 60% van het verbruik slim aan te sturen, met een dynamisch energiecontract. Binnen 1 jaar terugverdiend.</p>
             </details>
             <details>
                 <summary><span class="num">2</span><h3>50 tot 150% extra zonnepanelen</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-                <p>Samen met flexibel aansturen leveren extra zonnepanelen 10 tot 15 ton CO₂-reductie op. Binnen 4 tot 5 jaar terugverdiend.</p>
+                <p>Samen met flexibel aansturen leveren extra zonnepanelen 10 tot 15 ton extra CO₂-reductie op. Binnen 4 tot 5 jaar terugverdiend.</p>
             </details>
             <details>
                 <summary><span class="num">3</span><h3>Batterij: nog even niet</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-                <p>Door flexibel aansturen voorkomt Oedipus de noodzaak voor een dure batterij. Om op termijn volledig energieonafhankelijk te worden, is een batterij wel een logische volgende stap.</p>
+                <p>Door flexibel aansturen voorkomt Oedipus de noodzaak voor een dure batterij. Om op termijn volledig energieonafhankelijk te worden, is een batterij wel een logische volgende stap. Met een simulatie is de batterij al gedimensioneerd voor back-up.</p>
             </details>
             <details>
-                <summary><span class="num">4</span><h3>Een flexcontract bij de netbeheerder</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-                <p>Op vaste uren of op verzoek minder stroom afnemen, tegen een vergoeding per kW. Zo is verdere besparing en ruimte binnen de netaansluiting mogelijk. Voor een later stadium interessant, zodat Oedipus kan blijven doorgroeien.</p>
+                <summary><span class="num">4</span><h3>Extra winst en flexibiliteit</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                <p>Op vaste uren of op verzoek minder stroom afnemen, tegen een vergoeding per kW. Zo is verdere besparing en ruimte binnen de netaansluiting mogelijk.</p>
             </details>
         </div>
         <a href="#quote" class="sec-next sec-next--dark" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
