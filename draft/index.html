@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261201d">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261209a">
 </head>
 <body>
 
@@ -532,7 +532,7 @@
             <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg"><source src="/videos/klanten-lijnen-intro.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-intro.mp4" type="video/mp4"></video>
             <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg"><source src="/videos/klanten-lijnen-loop.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-loop.mp4" type="video/mp4"></video>
         </div>
-        <div class="case-variants" role="group" aria-label="Kies een kaartontwerp (draft)"><span>KAART</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button></div>
+        <div class="case-variants" role="group" aria-label="Kies een kaartontwerp en logoplek (draft)"><span>KAART</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><span class="cv-sep">LOGO</span><button type="button" data-l="1" aria-pressed="true">1</button><button type="button" data-l="2" aria-pressed="false">2</button><button type="button" data-l="3" aria-pressed="false">3</button></div>
         <!-- Hoofdlijnen: getekend door draft.js op de echte posities van titel, SAMBA en kaarten -->
         <svg class="cases-lines" aria-hidden="true" data-grid="NET" data-sun="ZON" data-battery="ACCU"></svg>
         <div class="container">
@@ -543,13 +543,14 @@
 
             <div class="cases-net-wrap">
             <div class="cases-hub" aria-hidden="true">
+                <svg class="cases-hub-pc" viewBox="0 0 100 100"><path class="pc-side" d="M9 12 L2 17 V85 L9 90"/><path class="pc-vents" d="M5.5 30 V70"/><rect class="pc-front" x="9" y="7" width="82" height="84" rx="12"/><rect class="pc-port" x="44" y="91" width="12" height="6" rx="1.5"/></svg>
                 <img class="cases-hub-logo" src="/images/cases/samba-logo.png" alt="">
             </div>
             </div>
 
             <div class="cases-carousel">
             <button type="button" class="car-arrow car-prev" aria-label="Vorig verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="car-arrow car-next" aria-label="Volgend verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="cases-grid scroll-reveal" data-variant="1">
+            <div class="cases-grid scroll-reveal" data-variant="1" data-logo="1">
 
                 <!-- Case 1: Oedipus Brewing -->
                 <article class="case-card">
@@ -558,6 +559,7 @@
                         <span class="case-sector" data-sector="food" data-i18n="cases.c1.sector">Food</span>
                         <span class="case-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
                         <div class="case-info">
+                            <span class="case-logo-inline"><img src="/images/cases/oedipus-logo.png" alt=""></span>
                             <div class="case-kpi"><span class="case-kpi-value">35%</span><span class="case-kpi-label" data-i18n="cases.c1.result">lagere energiekosten</span></div>
                             <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
                             <h3 class="case-name">Oedipus Brewing</h3>
@@ -568,16 +570,17 @@
                         </div>
                     </a>
                 </article>
-                <!-- Case 2: Factor 50 -->
+                <!-- Case 2: Gooiland -->
                 <article class="case-card">
                     <div class="case-card-link">
-                        <div class="case-media case-media--todo"><span class="case-todo" data-i18n="cases.photo">Foto volgt</span></div>
-                        <span class="case-sector" data-sector="energie" data-i18n="cases.c2.sector">Energie</span>
-                        <span class="case-logo"><img src="/images/cases/factor50-logo.svg" alt="Logo Factor 50"></span>
+                        <div class="case-media"><img class="case-img" src="/images/cases/gooiland/gevel.jpg" alt="De gevel van Gooiland met de balkons en de letters GOOILAND" loading="lazy"><img class="case-img2" src="/images/cases/gooiland/theater.jpg" alt="" loading="lazy"></div>
+                        <span class="case-sector" data-sector="horeca" data-i18n="cases.c2.sector">Horeca</span>
+                        <span class="case-logo case-logo--todo">LOGO</span>
                         <div class="case-info">
-                            <div class="case-kpi"><span class="case-kpi-value">&minus;XX%</span><span class="case-kpi-label" data-i18n="cases.c2.result">piekvermogen op de aansluiting</span></div>
-                            <span class="case-type" data-i18n="cases.c2.type">Installateur</span>
-                            <h3 class="case-name">Factor 50</h3>
+                            <span class="case-logo-inline case-logo--todo">LOGO</span>
+                            <div class="case-kpi"><span class="case-kpi-value">3 × 50 A</span><span class="case-kpi-label" data-i18n="cases.c2.result">aansluiting, en Gooiland blijft groeien</span></div>
+                            <span class="case-type" data-i18n="cases.c2.type">Hotel</span>
+                            <h3 class="case-name">Gooiland</h3>
                             <div class="case-more">
                                 <p class="case-teaser" data-i18n="cases.todo">Verhaal volgt</p>
                                 <span class="case-link case-link--todo" data-i18n="cases.todo">Verhaal volgt</span>
@@ -585,16 +588,17 @@
                         </div>
                     </div>
                 </article>
-                <!-- Case 3: Bedrijfsnaam -->
+                <!-- Case 3: LAB111 -->
                 <article class="case-card">
                     <div class="case-card-link">
-                        <div class="case-media case-media--todo"><span class="case-todo" data-i18n="cases.photo">Foto volgt</span></div>
-                        <span class="case-sector" data-sector="agro" data-i18n="cases.c3.sector">Agro</span>
+                        <div class="case-media"><img class="case-img" src="/images/cases/lab111/zaal.jpg" alt="Een bioscoopzaal van LAB111 met rode stoelen" loading="lazy"><img class="case-img2" src="/images/cases/lab111/gebouw.jpg" alt="" loading="lazy"></div>
+                        <span class="case-sector" data-sector="cultuur" data-i18n="cases.c3.sector">Cultuur</span>
                         <span class="case-logo case-logo--todo">LOGO</span>
                         <div class="case-info">
-                            <div class="case-kpi"><span class="case-kpi-value">XX%</span><span class="case-kpi-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span></div>
-                            <span class="case-type" data-i18n="cases.c3.type">Type bedrijf</span>
-                            <h3 class="case-name" data-i18n="cases.c3.name">Bedrijfsnaam</h3>
+                            <span class="case-logo-inline case-logo--todo">LOGO</span>
+                            <div class="case-kpi"><span class="case-kpi-value">+30%</span><span class="case-kpi-label" data-i18n="cases.c3.result">eigen zonnestroom zelf gebruikt</span></div>
+                            <span class="case-type" data-i18n="cases.c3.type">Bioscoop</span>
+                            <h3 class="case-name">LAB111</h3>
                             <div class="case-more">
                                 <p class="case-teaser" data-i18n="cases.todo">Verhaal volgt</p>
                                 <span class="case-link case-link--todo" data-i18n="cases.todo">Verhaal volgt</span>
@@ -707,7 +711,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261201e"></script>
+    <script src="/draft/draft.js?v=20261209a"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
