@@ -42,6 +42,16 @@
 @keyframes secBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .sec-next svg { animation: none; } }
 
+/* Meten is weten: het fabriekje rechts naast kop en tekst, zodat het advies er op één scherm onder past */
+.meten-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 44px; align-items: start; }
+.meten-top h2 { margin: 14px 0 22px; }
+.meten-fig { width: clamp(260px, calc(100svh - 560px), 400px); margin: 0; }
+#meten { padding-top: 48px; }
+#meten > h3 { margin-top: 26px; }
+#meten .advice { margin-bottom: 8px; }
+/* dichte adviesvakken even hoog, net als de KPI-vakken (titels van 1 tot 3 regels) */
+@media (min-width: 1001px) { .advice h3 { min-height: 4.3rem; } }
+
 /* krant: brede kolom, beelden naast de tekst */
 .a-body { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
 .a-section { display: flow-root; padding: 76px 0 8px; border-bottom: 1px solid var(--line); }
@@ -83,16 +93,18 @@ figcaption b { color: var(--dark); }
 /* ons advies: genummerd, zonder beeld */
 .advice { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 22px 0 40px; }
 .advice { align-items: start; }
-.advice details { padding: 22px 20px 22px; border: 1px solid var(--line); border-radius: 18px; background: #FFFFFF; transition: border-color 0.2s; }
-.advice details:hover, .advice details[open] { border-color: var(--dark); }
+/* adviesvakken zoals de KPI-vakken: donker, witte tekst */
+.advice details { padding: 20px 18px; border-radius: 16px; background: var(--dark); color: var(--white); transition: background 0.2s; }
+.advice details:hover, .advice details[open] { background: #2E2E2E; }
+.advice details p { color: #D9D9D9; }
 /* uitklapbaar: eerst alleen nummer en titel, klik voor de uitleg */
 .advice summary { position: relative; display: block; list-style: none; cursor: pointer; }
 .advice summary::-webkit-details-marker { display: none; }
-.advice summary:focus-visible { outline: 2px solid var(--dark); outline-offset: 6px; border-radius: 8px; }
+.advice summary:focus-visible { outline: 2px solid var(--yellow); outline-offset: 6px; border-radius: 8px; }
 .advice .adv-more { position: absolute; top: 9px; right: 0; width: 24px; height: 24px; transition: transform 0.25s; }
 .advice details[open] .adv-more { transform: rotate(180deg); }
 .advice details p { margin-top: 4px !important; }
-.advice .num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); font-size: 1.35rem; font-weight: 500; line-height: 1; }
+.advice .num { width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--yellow); color: var(--dark); font-size: 1.35rem; font-weight: 500; line-height: 1; }
 .advice h3 { margin: 14px 0 8px; font-size: 1.14rem; }
 .advice p { font-size: 1rem !important; line-height: 1.6 !important; margin: 0 !important; }
 
@@ -159,6 +171,8 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .impl-head { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
     .wie-row .factbox { grid-column: 1; grid-row: 3; margin-top: 18px; }
     .spread { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .meten-top { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
+    .meten-fig { width: 100%; }
     .plant.plant-wide { aspect-ratio: 1007 / 1062; }
     .impl-info { position: static; min-height: 170px; justify-content: flex-start; padding: 0 22px 24px; }
     .factbox dl { grid-template-columns: minmax(0, 1fr); }
@@ -213,7 +227,6 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <div class="wie-row">
             <figure class="wie-photo">
                 <div class="wie-media"><img class="wie-img" src="/images/cases/oedipus/brouwerij.jpg" alt="De brouwerij van Oedipus Brewing met gisttanks en de groene bar" loading="lazy"></div>
-                <figcaption>Bar en brouwerij onder één dak</figcaption>
             </figure>
             <aside class="factbox" aria-label="Klantprofiel">
                 <h4>KLANTPROFIEL</h4>
@@ -236,21 +249,21 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 <p class="a-intro">De zonnepanelen op het dak leveren midden op de dag de meeste energie, terwijl bij Oedipus het verbruik juist piekte in de namiddag, tot vlak tegen de grens van de netaansluiting.</p>
                 <p>Bovendien werkte Oedipus met een vast energiecontract: elk uur dezelfde prijs, ook wanneer stroom het goedkoopst was.</p>
             </div>
-            <figure><div class="plant" data-state="krap"></div><figcaption>De aansluiting. Op de piekmomenten kwam het verbruik dicht bij de grens.</figcaption></figure>
+            <figure><div class="plant" data-state="krap"></div></figure>
         </div>
         <a href="#meten" class="sec-next sec-next--dark" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- EERST METEN: Slim met Energie Deep Dive, wat het is en het resultaat -->
     <section class="a-section" id="meten">
-        <span class="chapter">ENERGIESCAN</span>
-        <h2>Meten is weten</h2>
-        <div class="spread">
+        <div class="meten-top">
             <div>
-                <p class="a-intro">In het voorjaar van 2026 deden we bij Oedipus de Slim met Energie Deep Dive, onze uitgebreide energiescan. Samen met het team keken we naar het brouwproces: alles wat ervoor nodig is om een biertje te maken.</p>
-                <p>De grootste verbruikers hebben we uitvoerig doorgemeten. En wat bleek? Er was veel ruimte om het verbruik te spreiden, zodat Oedipus stroom kan gebruiken op de goedkoopste momenten, altijd binnen de netlimiet.</p>
+                <span class="chapter">ENERGIESCAN</span>
+                <h2>Meten is weten</h2>
+                <p class="a-intro">Samen met het team van Oedipus keken we naar het brouwproces: alles wat ervoor nodig is om een biertje te maken.</p>
+                <p>De grootste verbruikers hebben we uitvoerig doorgemeten. Er bleek veel ruimte om het verbruik te spreiden, zodat Oedipus binnen de netlimiet blijft en stroom gebruikt als die het goedkoopst is.</p>
             </div>
-            <figure><div class="plant" data-state="meten"></div><figcaption>Apparaten en vermogen in kaart</figcaption></figure>
+            <figure class="meten-fig"><div class="plant" data-state="meten"></div></figure>
         </div>
 
         <h3>Ons advies in een gepersonaliseerd rapport</h3>
