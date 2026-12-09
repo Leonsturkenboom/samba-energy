@@ -29,7 +29,6 @@
         'cases.c1.type': 'Brouwerij',
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lagere energiekosten',
-        'cases.c1.teaser': 'Brouwt nu op het goedkoopste moment',
         'cases.todo': 'Verhaal volgt',
         'cases.c2.type': 'Hotel',
         'cases.c2.sector': 'Horeca',
@@ -61,7 +60,6 @@
         'cases.c1.type': 'Brewery',
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lower energy costs',
-        'cases.c1.teaser': 'Now brews at the cheapest moment',
         'cases.todo': 'Story coming soon',
         'cases.c2.type': 'Hotel',
         'cases.c2.sector': 'Hospitality',
@@ -321,8 +319,8 @@
         }
 
         // Kaartontwerp en logoplek kiezen (alleen draft).
-        // KAART: 1 Poster, 2 Witte plaat, 3 Zwart-wit naar kleur.
-        // LOGO: 1 witte tegel rechtsboven, 2 wit bij de naam, 3 groot op de foto (weg bij hover).
+        // KAART: A Strak, B Licht, C Glas (alle drie uitwerkingen van de Poster).
+        // LOGO: 1 wit rechtsboven, 2 witte tegel rechtsboven, 3 wit rechts tussen midden en boven.
         var vgrid = document.querySelector('.cases-grid[data-variant]');
         var chooser = function (attr, btnAttr, key) {
             var btns = document.querySelectorAll('.case-variants button[' + btnAttr + ']');
@@ -335,7 +333,7 @@
             Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { set(b.getAttribute(btnAttr)); }); });
             try { var saved = sessionStorage.getItem(key); if (saved) set(saved); } catch (e) { /* standaard 1 */ }
         };
-        chooser('data-variant', 'data-v', 'samba-kaart');
-        chooser('data-logo', 'data-l', 'samba-logo');
+        chooser('data-variant', 'data-v', 'samba-kaart-abc');
+        chooser('data-logo', 'data-l', 'samba-logo-rechts');
     });
 })();
