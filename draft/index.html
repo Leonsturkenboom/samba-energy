@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261209d">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261209e">
 </head>
 <body>
 
@@ -532,6 +532,7 @@
             <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg"><source src="/videos/klanten-lijnen-intro.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-intro.mp4" type="video/mp4"></video>
             <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg"><source src="/videos/klanten-lijnen-loop.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-loop.mp4" type="video/mp4"></video>
         </div>
+        <div class="case-variants" role="group" aria-label="Kies een kaartontwerp en logoplek (draft)"><span>KAART</span><button type="button" data-v="a" aria-pressed="true">A</button><button type="button" data-v="b" aria-pressed="false">B</button><button type="button" data-v="c" aria-pressed="false">C</button><span class="cv-sep">LOGO</span><button type="button" data-l="1" aria-pressed="true">1</button><button type="button" data-l="2" aria-pressed="false">2</button><button type="button" data-l="3" aria-pressed="false">3</button></div>
         <!-- Hoofdlijnen: getekend door draft.js op de echte posities van titel, SAMBA en kaarten -->
         <svg class="cases-lines" aria-hidden="true" data-grid="NET" data-sun="ZON" data-battery="ACCU"></svg>
         <div class="container">
@@ -542,14 +543,14 @@
 
             <div class="cases-net-wrap">
             <div class="cases-hub" aria-hidden="true">
-                <svg class="cases-hub-pc" viewBox="0 0 100 100"><path class="pc-side" d="M9 12 L2 17 V85 L9 90"/><path class="pc-vents" d="M5.5 30 V70"/><rect class="pc-front" x="9" y="7" width="82" height="84" rx="12"/><rect class="pc-port" x="44" y="91" width="12" height="6" rx="1.5"/></svg>
+                <svg class="cases-hub-pc" viewBox="0 0 100 100"><rect class="pc-under" x="1" y="6" width="91" height="92" rx="12"/><g class="pc-art"><path class="pc-side" d="M9 12 L2 17 V85 L9 90"/><path class="pc-vents" d="M5.5 30 V70"/><rect class="pc-front" x="9" y="7" width="82" height="84" rx="12"/><rect class="pc-port" x="44" y="91" width="12" height="6" rx="1.5"/></g></svg>
                 <img class="cases-hub-logo" src="/images/cases/samba-logo.png" alt="">
             </div>
             </div>
 
             <div class="cases-carousel">
             <button type="button" class="car-arrow car-prev" aria-label="Vorig verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="car-arrow car-next" aria-label="Volgend verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="cases-grid scroll-reveal">
+            <div class="cases-grid scroll-reveal" data-variant="a" data-logo="1">
 
                 <!-- Case 1: Oedipus Brewing -->
                 <article class="case-card">
@@ -701,7 +702,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261209d"></script>
+    <script src="/draft/draft.js?v=20261209e"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
