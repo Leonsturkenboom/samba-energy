@@ -318,22 +318,5 @@
             ashell.querySelector('.car-next').addEventListener('click', function () { slide(1); });
         }
 
-        // Kaartontwerp en logoplek kiezen (alleen draft).
-        // KAART: A Groot cijfer, B Rustig, C Glas (uitwerkingen van de Poster).
-        // LOGO (alle even groot): 1 wit rechtsboven, 2 witte tegel rechtsboven, 3 wit rechts tussen midden en boven.
-        var vgrid = document.querySelector('.cases-grid[data-variant]');
-        var chooser = function (attr, btnAttr, key) {
-            var btns = document.querySelectorAll('.case-variants button[' + btnAttr + ']');
-            var set = function (v) {
-                if (!vgrid) return;
-                vgrid.setAttribute(attr, v);
-                Array.prototype.forEach.call(btns, function (b) { b.setAttribute('aria-pressed', b.getAttribute(btnAttr) === v ? 'true' : 'false'); });
-                try { sessionStorage.setItem(key, v); } catch (e) { /* geen opslag: standaard 1 */ }
-            };
-            Array.prototype.forEach.call(btns, function (b) { b.addEventListener('click', function () { set(b.getAttribute(btnAttr)); }); });
-            try { var saved = sessionStorage.getItem(key); if (saved) set(saved); } catch (e) { /* standaard 1 */ }
-        };
-        chooser('data-variant', 'data-v', 'samba-kaart-abc2');
-        chooser('data-logo', 'data-l', 'samba-logo-groot');
     });
 })();
