@@ -319,7 +319,7 @@
         }
 
         // Kaartontwerp en logoplek kiezen (alleen draft).
-        // KAART: A Twee kolommen, B Licht, C Glas (uitwerkingen van de Poster).
+        // KAART: A Groot cijfer, B Rustig (afstanden als C), C Glas (uitwerkingen van de Poster).
         // LOGO (alle even groot): 1 wit rechtsboven, 2 witte tegel rechtsboven, 3 wit rechts tussen midden en boven.
         var vgrid = document.querySelector('.cases-grid[data-variant]');
         var chooser = function (attr, btnAttr, key) {
