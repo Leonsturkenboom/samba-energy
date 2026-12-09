@@ -33,10 +33,10 @@
         'cases.todo': 'Verhaal volgt',
         'cases.c2.type': 'Hotel',
         'cases.c2.sector': 'Horeca',
-        'cases.c2.result': 'aansluiting, en Gooiland blijft groeien',
+        'cases.c2.result': 'limiet, en Gooiland blijft toch groeien',
         'cases.c3.type': 'Bioscoop',
         'cases.c3.sector': 'Cultuur',
-        'cases.c3.result': 'eigen zonnestroom zelf gebruikt'
+        'cases.c3.result': 'meer eigen zonnestroom'
     });
 
     Object.assign(translations.en, {
@@ -65,10 +65,10 @@
         'cases.todo': 'Story coming soon',
         'cases.c2.type': 'Hotel',
         'cases.c2.sector': 'Hospitality',
-        'cases.c2.result': 'grid connection, and Gooiland keeps growing',
+        'cases.c2.result': 'limit, and Gooiland keeps growing anyway',
         'cases.c3.type': 'Cinema',
         'cases.c3.sector': 'Culture',
-        'cases.c3.result': 'more own solar power used on site'
+        'cases.c3.result': 'more own solar power'
     });
 
     document.addEventListener('DOMContentLoaded', function () {
