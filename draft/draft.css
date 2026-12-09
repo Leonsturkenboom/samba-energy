@@ -195,34 +195,39 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 /* het type (brouwerij, hotel) staat boven de bedrijfsnaam */
 .case-type { order: -1; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
 /* 'Lees het verhaal' in een kader; 'Verhaal volgt' in een rustiger kader */
-.case-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1.5px solid #EEFF41; border-radius: 10px; transition: background 0.2s ease; }
+.case-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 38px; padding: 0 13px; border: 1.5px solid #EEFF41; border-radius: 10px; transition: background 0.2s ease; }
 .case-go-text { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #EEFF41; transition: color 0.2s ease; }
-.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; transition: transform 0.25s ease, color 0.2s ease; }
+.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; line-height: 1; transition: transform 0.25s ease, color 0.2s ease; }
 .case-go--todo { border-color: rgba(251, 251, 251, 0.35); }
 .case-go--todo .case-go-text { color: rgba(251, 251, 251, 0.65); }
 .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 50%, rgba(33,33,33,0.85) 100%); }
 
-/* naam links en de link rechts op dezelfde regel; past het niet, dan schuift de link rechts naar de regel eronder */
-[data-variant="a"] .case-foot, [data-variant="b"] .case-foot, [data-variant="a"] .case-name, [data-variant="b"] .case-name { white-space: nowrap; }
-[data-variant="a"] .case-go, [data-variant="b"] .case-go { margin-left: auto; }
+/* A en B: de link staat altijd op een eigen regel helemaal rechtsonder, op elke kaart op dezelfde plek */
+[data-variant="a"] .case-name, [data-variant="b"] .case-name, [data-variant="c"] .case-name { white-space: nowrap; }
+[data-variant="a"] .case-go, [data-variant="b"] .case-go { align-self: flex-end; }
 
-/* A, Groot cijfer: het cijfer en de tekst groot en vet, daaronder naam en link */
+/* A, Groot cijfer: het cijfer even groot als de sectietitel, vet; meer lucht boven de link */
 [data-variant="a"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 36%, rgba(33,33,33,0.6) 62%, rgba(33,33,33,0.92) 100%); }
 [data-variant="a"] .case-kpi { gap: 8px; }
-[data-variant="a"] .case-kpi-value { font-size: 4.4rem; font-weight: 500; letter-spacing: -1.5px; white-space: nowrap; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+[data-variant="a"] .case-kpi-value { font-size: clamp(2.6rem, 3.6vw, 3rem); font-weight: 500; letter-spacing: -0.5px; white-space: nowrap; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
 [data-variant="a"] .case-kpi-label { font-size: 1.2rem; font-weight: 500; line-height: 1.25; }
-[data-variant="a"] .case-foot { margin-top: 18px; }
+[data-variant="a"] .case-foot { margin-top: 18px; gap: 22px; }
 
-/* B: zelfde opbouw en afstanden als C, maar zonder glaspaneel */
-[data-variant="b"] .case-info { left: 30px; right: 30px; bottom: 28px; }
+/* B, Rustig: alles op 20px van de rand (ook label en logo), vaste regelafstanden:
+   cijfer + tekst, 16px, type + naam, 16px, de link rechtsonder */
+[data-variant="b"] .case-sector { top: 20px; left: 20px; }
+[data-variant="b"][data-logo="1"] .case-logo, [data-variant="b"][data-logo="2"] .case-logo { top: 20px; right: 20px; }
+[data-variant="b"][data-logo="3"] .case-logo { right: 20px; }
+[data-variant="b"] .case-info { left: 20px; right: 20px; bottom: 20px; }
 [data-variant="b"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 40%, rgba(33,33,33,0.55) 62%, rgba(33,33,33,0.9) 100%); }
 [data-variant="b"] .case-kpi-value { font-size: 2.3rem; }
+[data-variant="b"] .case-foot { margin-top: 16px; gap: 16px; }
 
-/* C, Glas: alle tekst in een donker, wazig paneel onderin */
+/* C, Glas: alle tekst in een donker, wazig paneel onderin; naam en link op een regel (link eronder als het niet past) */
 [data-variant="c"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 22%); }
 [data-variant="c"] .case-info { left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(33, 33, 33, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border: 1px solid rgba(251, 251, 251, 0.14); }
 [data-variant="c"] .case-kpi-value { font-size: 2.3rem; }
-[data-variant="c"] .case-name { white-space: nowrap; }
+[data-variant="c"] .case-foot { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; row-gap: 12px; }
 
 /* Alleen met een muis: tweede foto, zoom en de pijl schuift op. Op een telefoon staat alles meteen goed. */
 @media (hover: hover) {
@@ -289,7 +294,6 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
 
 @media (max-width: 480px) {
     .cases-section { padding: 48px 0 56px; }
-    [data-variant="a"] .case-kpi-value { font-size: 3.6rem; }
     [data-variant="a"] .case-kpi-label { font-size: 1.1rem; }
     .case-kpi-value { font-size: 2.4rem; }
 }
