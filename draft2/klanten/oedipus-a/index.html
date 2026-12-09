@@ -169,7 +169,13 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .wie-row { grid-template-columns: minmax(0, 1fr); }
     .wie-text { max-width: none; }
     .impl-head { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
-    .wie-row .factbox { grid-column: 1; grid-row: 3; margin-top: 18px; }
+    /* WIE op een smal scherm: eerst het klantprofiel, dan de tekst, dan de foto */
+    #wie { display: flex; flex-direction: column; }
+    #wie > .chapter { align-self: flex-start; }
+    #wie .wie-row { display: contents; }
+    #wie .wie-row .factbox { order: 2; margin: 0 0 22px; }
+    #wie .wie-text { order: 3; }
+    #wie .wie-media { order: 4; }
     .spread { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .meten-top { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
     .meten-fig { width: 100%; }
@@ -206,7 +212,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <div class="res hero-res" aria-label="Resultaat">
             <article><h4>Kostenbesparing</h4><b>35%</b><p>lagere energiekosten</p></article>
             <article><h4>CO₂-reductie</h4><b>35 ton</b><p>per jaar vermeden</p></article>
-            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Slimme aansturing binnen een jaar terugverdiend</p></article>
+            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Met flex asset optimalisatie</p></article>
         </div>
         <div class="a-meta"><span>4 min lezen</span></div>
     </div>
@@ -305,7 +311,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     <section class="a-section" id="implementatie">
         <span class="chapter">IMPLEMENTATIE</span>
         <h2>Slimme aansturing</h2>
-        <!-- tekst links, de twee resultaten onder elkaar rechts (zelfde verdeling als bij WIE) -->
+        <!-- tekst links, de vier resultaten onder elkaar rechts (zelfde verdeling als bij WIE) -->
         <div class="impl-head">
             <div class="impl-text">
                 <p class="a-intro">Dankzij ons Energie- en Assetmanagementsysteem gaan de grootste verbruikers nu aan wanneer stroom goedkoop is of de zon volop schijnt. De rest van de tijd wachten ze even.</p>
@@ -313,7 +319,9 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 <p>Ondertussen houdt de grid limiter de aansluiting continu in de gaten. Komt het verbruik in de buurt van de grens, dan schuift eerst op wat geen haast heeft, zoals het laden van de heftrucks. Door binnen de netlimiet te blijven, houdt de brouwerij de rekening van de netbeheerder zo laag mogelijk.</p>
             </div>
             <div class="res impl-kpis">
+                <article><h4>Flex asset aansturing</h4><b>60%</b><p>van het verbruik</p></article>
                 <article><h4>Flexibel vermogen</h4><b>tot 70 kW</b><p>verdeeld over 10 slim gestuurde apparaten</p></article>
+                <article><h4>Zonnepanelen</h4><b>+27 kWp</b><p>extra zonnepanelen</p></article>
                 <article><h4>Meer zon benut</h4><b>61% &rarr; 90%</b><p>zelfconsumptie met 27 kWp extra, zonder en met SAMBA.Energy</p></article>
             </div>
         </div>
