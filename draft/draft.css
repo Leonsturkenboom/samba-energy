@@ -151,12 +151,9 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-media { position: absolute; inset: 0; z-index: 0; }
 .case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.7s ease, transform 1.4s ease, filter 0.7s ease; }
 .case-img2 { opacity: 0; }
-.case-card:hover .case-img2, .case-card:focus-within .case-img2 { opacity: 1; }
-.case-card:hover .case-media img, .case-card:focus-within .case-media img { transform: scale(1.05); }
 .case-media::after { content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity 0.7s ease, background 0.7s ease; }
 .case-media--todo { display: block; background: repeating-linear-gradient(135deg, #2B2B2B 0 14px, #262626 14px 28px); }
 .case-media--todo::after { background: #EEFF41; opacity: 0; }
-.case-card:hover .case-media--todo::after { opacity: 0.07; }
 /* 'Foto volgt' klein onder het sectorlabel, zodat het grote logo vrij staat */
 .case-todo { position: absolute; top: 54px; left: 16px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(251, 251, 251, 0.45); }
 
@@ -171,81 +168,62 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-sector[data-sector="horeca"] { --sector: #60A5FA; }
 .case-sector[data-sector="cultuur"] { --sector: #C4B5FD; }
 
-/* Klantlogo: drie plekken om uit te kiezen (data-logo op de grid). Het logo staat twee keer in de
-   kaart: los op de foto (.case-logo, optie 1 en 3) en in de tekst (.case-logo-inline, optie 2). */
-.case-logo { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: center; pointer-events: none; transition: opacity 0.5s ease, transform 0.7s ease; }
-.case-logo img, .case-logo-inline img { width: 100%; height: 100%; object-fit: contain; }
-.case-logo-inline { display: none; }
-.case-logo--todo { box-sizing: border-box; font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 2px; }
+/* Klantlogo: drie plekken, alle drie rechts (data-logo op de grid) */
+.case-logo { position: absolute; z-index: 2; display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
+.case-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right center; }
+/* 1: wit logo rechtsboven, naast het sectorlabel */
+[data-logo="1"] .case-logo { top: 14px; right: 16px; width: 116px; height: 62px; }
+[data-logo="1"] .case-logo img { object-position: right top; filter: brightness(0) invert(1) drop-shadow(0 1px 8px rgba(0, 0, 0, 0.55)); }
+/* 2: witte tegel rechtsboven, logo in eigen kleuren */
+[data-logo="2"] .case-logo { top: 12px; right: 12px; width: 78px; height: 78px; padding: 10px; border-radius: 16px; background: #FFFFFF; box-sizing: border-box; box-shadow: 0 6px 18px rgba(33, 33, 33, 0.25); }
+[data-logo="2"] .case-logo img { object-position: center; }
+/* 3: wit logo rechts, tussen het midden en de bovenkant */
+[data-logo="3"] .case-logo { top: 27%; right: 20px; width: 44%; height: 20%; transform: translateY(-50%); }
+[data-logo="3"] .case-logo img { filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0, 0, 0, 0.55)); }
 
-/* Optie 1: witte tegel rechtsboven, op de hoogte van het sectorlabel; logo in eigen kleuren */
-[data-logo="1"] .case-logo { top: 12px; right: 12px; width: 78px; height: 78px; padding: 10px; border-radius: 16px; background: #FFFFFF; box-sizing: border-box; box-shadow: 0 6px 18px rgba(33, 33, 33, 0.25); }
-[data-logo="1"] .case-logo--todo { color: #9E9E9E; }
-
-/* Optie 2: wit logo bij de naam, in het tekstblok; de foto blijft vrij */
-[data-logo="2"] .case-logo { display: none; }
-[data-logo="2"] .case-logo-inline { display: flex; align-items: center; justify-content: flex-start; order: 1; width: 120px; height: 52px; margin-bottom: 10px; }
-[data-logo="2"] .case-logo-inline img { object-position: left center; filter: brightness(0) invert(1); }
-[data-logo="2"] .case-logo-inline.case-logo--todo { justify-content: center; border: 2px dashed rgba(251, 251, 251, 0.5); border-radius: 10px; color: rgba(251, 251, 251, 0.6); }
-[data-logo="2"] [data-variant="2"] .case-logo-inline img, [data-variant="2"][data-logo="2"] .case-logo-inline img { filter: none; }
-[data-variant="2"][data-logo="2"] .case-logo-inline.case-logo--todo { border-color: #BDBDBD; color: #9E9E9E; }
-[data-logo="2"] .case-type { order: 2; }
-[data-logo="2"] .case-name { order: 2; }
-
-/* Optie 3: groot en wit midden op de foto; bij hover verdwijnt het en komt de tweede foto */
-[data-logo="3"] .case-logo { left: 50%; top: 27%; width: 62%; height: 24%; transform: translate(-50%, -50%); }
-[data-logo="3"] .case-logo img { filter: brightness(0) invert(1) drop-shadow(0 2px 12px rgba(0, 0, 0, 0.45)); }
-[data-logo="3"] .case-logo--todo { width: 46%; height: 22%; border: 2px dashed rgba(251, 251, 251, 0.6); border-radius: 12px; color: rgba(251, 251, 251, 0.7); }
-[data-logo="3"] .case-card:hover .case-logo, [data-logo="3"] .case-card:focus-within .case-logo { opacity: 0; transform: translate(-50%, -58%); }
-
-.case-info { position: absolute; z-index: 2; display: flex; flex-direction: column; }
-.case-type { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.85; }
-.case-name { margin: 4px 0 0; font-size: 1.4rem; font-weight: 500; line-height: 1.2; }
-/* de tekst staat altijd onder het getal */
+/* Tekst onderin: cijfer, de tekst eronder, dan naam en type met een pijl. De hele kaart is de link. */
+.case-info { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; }
 .case-kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-.case-kpi-value { font-family: var(--font-body); font-weight: 400; line-height: 1; letter-spacing: 0; }
+.case-kpi-value { font-family: var(--font-body); font-size: 2.7rem; font-weight: 400; line-height: 1; letter-spacing: 0; color: #F3E62F; }
 .case-kpi-label { font-size: 1rem; line-height: 1.3; }
-.case-more { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.case-teaser { margin: 0; font-size: 0.98rem; line-height: 1.45; }
-.case-link {
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 10px;
-    background: #EEFF41; color: #212121;
-    font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-    transition: background 0.2s ease, color 0.2s ease;
+.case-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.case-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.case-name { margin: 0; font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
+.case-type { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+.case-sector-type { display: none; }
+.case-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; }
+.case-go-arrow { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #EEFF41; color: #212121; font-size: 1.15rem; transition: transform 0.25s ease, background 0.2s ease, color 0.2s ease; }
+.case-go-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.case-go--todo .case-go-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(251, 251, 251, 0.6); }
+
+/* A, Strak: verloop onderin, een dunne lijn tussen cijfer en naam, ronde gele pijl */
+[data-variant="a"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.35) 0%, rgba(33,33,33,0) 22%, rgba(33,33,33,0) 42%, rgba(33,33,33,0.9) 100%); }
+[data-variant="a"] .case-foot { padding-top: 14px; border-top: 1px solid rgba(251, 251, 251, 0.28); }
+
+/* B, Licht: type in het sectorlabel, alleen onderin een kort verloop, een gele tekstlink in plaats van een knop */
+[data-variant="b"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 50%, rgba(33,33,33,0.85) 100%); }
+[data-variant="b"] .case-sector-type { display: inline; }
+[data-variant="b"] .case-type { display: none; }
+[data-variant="b"] .case-foot { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 12px; }
+[data-variant="b"] .case-go-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #EEFF41; }
+[data-variant="b"] .case-go-arrow { width: auto; height: auto; background: none; color: #EEFF41; font-size: 1rem; }
+[data-variant="b"] .case-go--todo .case-go-text { color: rgba(251, 251, 251, 0.6); }
+
+/* C, Glas: alle tekst in een donker, wazig paneel onderin; de foto blijft daarboven schoon */
+[data-variant="c"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 22%); }
+[data-variant="c"] .case-info { left: 12px; right: 12px; bottom: 12px; padding: 16px 18px 16px; border-radius: 14px; background: rgba(33, 33, 33, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border: 1px solid rgba(251, 251, 251, 0.14); }
+[data-variant="c"] .case-kpi-value { font-size: 2.3rem; }
+[data-variant="c"] .case-foot { margin-top: 12px; }
+[data-variant="c"] .case-go-arrow { width: 38px; height: 38px; }
+
+/* Alleen met een muis: tweede foto, zoom en de pijl schuift op. Op een telefoon staat alles meteen goed. */
+@media (hover: hover) {
+    .case-card:hover .case-img2, .case-card:focus-within .case-img2 { opacity: 1; }
+    .case-card:hover .case-media img, .case-card:focus-within .case-media img { transform: scale(1.05); }
+    .case-card:hover .case-go-arrow { transform: translateX(4px); }
+    [data-variant="a"] .case-card:hover .case-go-arrow, [data-variant="c"] .case-card:hover .case-go-arrow { background: #FBFBFB; }
 }
-.case-card:hover .case-link { background: #212121; color: #EEFF41; }
-.case-link--todo, .case-card:hover .case-link--todo { background: rgba(251, 251, 251, 0.14); color: #FBFBFB; }
-
-/* Optie 1, Poster: verloop onderin, groot geel percentage; hover = tweede foto */
-[data-variant="1"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 26%, rgba(33,33,33,0.1) 46%, rgba(33,33,33,0.92) 100%); }
-[data-variant="1"] .case-info { left: 20px; right: 20px; bottom: 18px; }
-[data-variant="1"] .case-kpi { order: 3; margin: 12px 0 14px; }
-[data-variant="1"] .case-kpi-value { font-size: 2.7rem; color: #F3E62F; }
-[data-variant="1"] .case-more { order: 4; }
-[data-variant="1"] .case-teaser { display: none; }
-
-/* Optie 2, Witte plaat: wit vlak zoals de kaarten elders op de site; hover = tweede foto en de plaat schuift open */
-[data-variant="2"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.28) 0%, rgba(33,33,33,0) 30%); }
-[data-variant="2"] .case-info { left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; border-radius: 14px; background: #FBFBFB; color: #212121; box-shadow: 0 12px 30px rgba(33,33,33,0.25); }
-[data-variant="2"] .case-type { color: #5C5C5C; }
-[data-variant="2"] .case-kpi { order: 3; margin-top: 10px; }
-[data-variant="2"] .case-kpi-value { font-size: 1.9rem; padding: 3px 8px; border-radius: 8px; background: #EEFF41; }
-[data-variant="2"] .case-kpi-label { color: #212121; }
-[data-variant="2"] .case-more { order: 4; max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.5s ease; }
-[data-variant="2"] .case-card:hover .case-more, [data-variant="2"] .case-card:focus-within .case-more { max-height: 140px; opacity: 1; margin-top: 12px; }
-[data-variant="2"] .case-link { background: #212121; color: #EEFF41; }
-[data-variant="2"] .case-card:hover .case-link { background: #EEFF41; color: #212121; }
-[data-variant="2"] .case-link--todo, [data-variant="2"] .case-card:hover .case-link--todo { background: #E6DFD7; color: #212121; }
-
-/* Optie 3, Zwart-wit naar kleur: groot percentage op zwart-wit; hover = het beeld komt tot leven in kleur */
-[data-variant="3"] .case-img { filter: grayscale(1) contrast(1.05) brightness(0.85); }
-[data-variant="3"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.45) 0%, rgba(33,33,33,0.55) 50%, rgba(33,33,33,0.9) 100%); }
-[data-variant="3"] .case-card:hover .case-media::after, [data-variant="3"] .case-card:focus-within .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.2) 0%, rgba(33,33,33,0.08) 30%, rgba(33,33,33,0.78) 58%, rgba(33,33,33,0.94) 100%); }
-[data-variant="3"] .case-info { left: 22px; right: 22px; bottom: 20px; }
-[data-variant="3"] .case-kpi { gap: 4px; margin-bottom: 16px; }
-[data-variant="3"] .case-kpi-value { font-size: 4.2rem; color: #EEFF41; }
-[data-variant="3"] .case-more { max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.5s ease, opacity 0.4s ease, margin 0.5s ease; }
-[data-variant="3"] .case-card:hover .case-more, [data-variant="3"] .case-card:focus-within .case-more { max-height: 140px; opacity: 1; margin-top: 12px; }
+a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
 
 /* keuze kaartontwerp (alleen draft) */
 .case-variants { position: absolute; top: 14px; right: 18px; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(33, 33, 33, 0.9); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; color: #FBFBFB; }
@@ -302,12 +280,14 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 
 @media (max-width: 480px) {
     .cases-section { padding: 48px 0 56px; }
-    [data-logo="1"] .case-logo { width: 66px; height: 66px; padding: 8px; }
+    [data-logo="2"] .case-logo { width: 66px; height: 66px; padding: 8px; }
+    [data-logo="1"] .case-logo { width: 96px; height: 52px; }
+    .case-kpi-value { font-size: 2.4rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .cl-dash, .cl-sway, .cl-halo, .cl-rays, .cases-net-wrap::after, .sec-next svg { animation: none !important; }
-    .case-media img, .case-more { transition: none !important; }
+    .case-media img, .case-go-arrow { transition: none !important; }
 }
 
 /* ---- JOUW ASSETS: SAMBA-film achter het blauwe vlak ---- */

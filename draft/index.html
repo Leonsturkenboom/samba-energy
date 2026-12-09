@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/style.css?v=20260523a">
-    <link rel="stylesheet" href="/draft/draft.css?v=20261209b">
+    <link rel="stylesheet" href="/draft/draft.css?v=20261209c">
 </head>
 <body>
 
@@ -532,7 +532,7 @@
             <video class="cases-bg-intro is-on" muted playsinline preload="none" poster="/images/cases/klanten-lijnen-start.jpg"><source src="/videos/klanten-lijnen-intro.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-intro.mp4" type="video/mp4"></video>
             <video class="cases-bg-loop" muted playsinline loop preload="none" poster="/images/cases/klanten-lijnen-eind.jpg"><source src="/videos/klanten-lijnen-loop.webm" type='video/webm; codecs="av01.0.04M.08"'><source src="/videos/klanten-lijnen-loop.mp4" type="video/mp4"></video>
         </div>
-        <div class="case-variants" role="group" aria-label="Kies een kaartontwerp en logoplek (draft)"><span>KAART</span><button type="button" data-v="1" aria-pressed="true">1</button><button type="button" data-v="2" aria-pressed="false">2</button><button type="button" data-v="3" aria-pressed="false">3</button><span class="cv-sep">LOGO</span><button type="button" data-l="1" aria-pressed="true">1</button><button type="button" data-l="2" aria-pressed="false">2</button><button type="button" data-l="3" aria-pressed="false">3</button></div>
+        <div class="case-variants" role="group" aria-label="Kies een kaartontwerp en logoplek (draft)"><span>KAART</span><button type="button" data-v="a" aria-pressed="true">A</button><button type="button" data-v="b" aria-pressed="false">B</button><button type="button" data-v="c" aria-pressed="false">C</button><span class="cv-sep">LOGO</span><button type="button" data-l="1" aria-pressed="true">1</button><button type="button" data-l="2" aria-pressed="false">2</button><button type="button" data-l="3" aria-pressed="false">3</button></div>
         <!-- Hoofdlijnen: getekend door draft.js op de echte posities van titel, SAMBA en kaarten -->
         <svg class="cases-lines" aria-hidden="true" data-grid="NET" data-sun="ZON" data-battery="ACCU"></svg>
         <div class="container">
@@ -550,22 +550,19 @@
 
             <div class="cases-carousel">
             <button type="button" class="car-arrow car-prev" aria-label="Vorig verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button><button type="button" class="car-arrow car-next" aria-label="Volgend verhaal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
-            <div class="cases-grid scroll-reveal" data-variant="1" data-logo="1">
+            <div class="cases-grid scroll-reveal" data-variant="a" data-logo="1">
 
                 <!-- Case 1: Oedipus Brewing -->
                 <article class="case-card">
                     <a class="case-card-link" href="/draft/klanten/oedipus-a/">
                         <div class="case-media"><img class="case-img" src="/images/cases/oedipus-brewing-1658.jpg" alt="Gisttanks in de brouwerij van Oedipus Brewing" loading="lazy"><img class="case-img2" src="/images/cases/oedipus/hero.jpg" alt="" loading="lazy"></div>
-                        <span class="case-sector" data-sector="food" data-i18n="cases.c1.sector">Food</span>
+                        <span class="case-sector" data-sector="food"><span data-i18n="cases.c1.sector">Food</span><span class="case-sector-type"> · <span data-i18n="cases.c1.type">Brouwerij</span></span></span>
                         <span class="case-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
                         <div class="case-info">
-                            <span class="case-logo-inline"><img src="/images/cases/oedipus-logo.png" alt=""></span>
                             <div class="case-kpi"><span class="case-kpi-value">35%</span><span class="case-kpi-label" data-i18n="cases.c1.result">lagere energiekosten</span></div>
-                            <span class="case-type" data-i18n="cases.c1.type">Brouwerij</span>
-                            <h3 class="case-name">Oedipus Brewing</h3>
-                            <div class="case-more">
-                                <p class="case-teaser" data-i18n="cases.c1.teaser">Brouwt nu op het goedkoopste moment</p>
-                                <span class="case-link"><span data-i18n="cases.more">Lees het verhaal</span><span aria-hidden="true">&rarr;</span></span>
+                            <div class="case-foot">
+                                <div class="case-id"><h3 class="case-name">Oedipus Brewing</h3><span class="case-type" data-i18n="cases.c1.type">Brouwerij</span></div>
+                                <span class="case-go"><span class="case-go-text" data-i18n="cases.more">Lees het verhaal</span><span class="case-go-arrow" aria-hidden="true">&rarr;</span></span>
                             </div>
                         </div>
                     </a>
@@ -574,16 +571,13 @@
                 <article class="case-card">
                     <div class="case-card-link">
                         <div class="case-media"><img class="case-img" src="/images/cases/gooiland/gevel.jpg" alt="De gevel van Gooiland met de balkons en de letters GOOILAND" loading="lazy"><img class="case-img2" src="/images/cases/gooiland/theater.jpg" alt="" loading="lazy"></div>
-                        <span class="case-sector" data-sector="horeca" data-i18n="cases.c2.sector">Horeca</span>
+                        <span class="case-sector" data-sector="horeca"><span data-i18n="cases.c2.sector">Horeca</span><span class="case-sector-type"> · <span data-i18n="cases.c2.type">Hotel</span></span></span>
                         <span class="case-logo"><img src="/images/cases/gooiland-logo.png" alt="Logo Gooiland"></span>
                         <div class="case-info">
-                            <span class="case-logo-inline"><img src="/images/cases/gooiland-logo.png" alt=""></span>
                             <div class="case-kpi"><span class="case-kpi-value">3 × 50 A</span><span class="case-kpi-label" data-i18n="cases.c2.result">limiet, en Gooiland blijft toch groeien</span></div>
-                            <span class="case-type" data-i18n="cases.c2.type">Hotel</span>
-                            <h3 class="case-name">Gooiland</h3>
-                            <div class="case-more">
-                                <p class="case-teaser" data-i18n="cases.todo">Verhaal volgt</p>
-                                <span class="case-link case-link--todo" data-i18n="cases.todo">Verhaal volgt</span>
+                            <div class="case-foot">
+                                <div class="case-id"><h3 class="case-name">Gooiland</h3><span class="case-type" data-i18n="cases.c2.type">Hotel</span></div>
+                                <span class="case-go case-go--todo"><span class="case-go-text" data-i18n="cases.todo">Verhaal volgt</span></span>
                             </div>
                         </div>
                     </div>
@@ -592,16 +586,13 @@
                 <article class="case-card">
                     <div class="case-card-link">
                         <div class="case-media"><img class="case-img" src="/images/cases/lab111/zaal.jpg" alt="Een bioscoopzaal van LAB111 met rode stoelen" loading="lazy"><img class="case-img2" src="/images/cases/lab111/gebouw.jpg" alt="" loading="lazy"></div>
-                        <span class="case-sector" data-sector="cultuur" data-i18n="cases.c3.sector">Cultuur</span>
+                        <span class="case-sector" data-sector="cultuur"><span data-i18n="cases.c3.sector">Cultuur</span><span class="case-sector-type"> · <span data-i18n="cases.c3.type">Bioscoop</span></span></span>
                         <span class="case-logo"><img src="/images/cases/lab111-logo.png" alt="Logo LAB111"></span>
                         <div class="case-info">
-                            <span class="case-logo-inline"><img src="/images/cases/lab111-logo.png" alt=""></span>
                             <div class="case-kpi"><span class="case-kpi-value">30%</span><span class="case-kpi-label" data-i18n="cases.c3.result">meer eigen zonnestroom</span></div>
-                            <span class="case-type" data-i18n="cases.c3.type">Bioscoop</span>
-                            <h3 class="case-name">LAB111</h3>
-                            <div class="case-more">
-                                <p class="case-teaser" data-i18n="cases.todo">Verhaal volgt</p>
-                                <span class="case-link case-link--todo" data-i18n="cases.todo">Verhaal volgt</span>
+                            <div class="case-foot">
+                                <div class="case-id"><h3 class="case-name">LAB111</h3><span class="case-type" data-i18n="cases.c3.type">Bioscoop</span></div>
+                                <span class="case-go case-go--todo"><span class="case-go-text" data-i18n="cases.todo">Verhaal volgt</span></span>
                             </div>
                         </div>
                     </div>
@@ -711,7 +702,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
     <script src="/script.js?v=20261130a"></script>
-    <script src="/draft/draft.js?v=20261209b"></script>
+    <script src="/draft/draft.js?v=20261209c"></script>
 
     <!-- Floating Energiescan Widget -->
     <div class="energyscan-widget" id="energyscanWidget">
