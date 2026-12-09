@@ -115,7 +115,10 @@
     align-items: center;
     justify-content: center;
 }
-.cases-hub-pc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; opacity: 0.5; }
+/* dichte achtergrond onder het kastje: geen lijnen erachter; de tekening zelf op 50% */
+.cases-hub-pc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cases-hub-pc .pc-under { fill: #FBFBFB; }
+.cases-hub-pc .pc-art { opacity: 0.5; }
 .cases-hub-pc .pc-front { fill: #FBFBFB; stroke: #212121; stroke-width: 2.4; }
 .cases-hub-pc .pc-side { fill: #E6DFD7; stroke: #212121; stroke-width: 2.4; stroke-linejoin: round; }
 .cases-hub-pc .pc-vents { stroke: #212121; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.1 6; }
@@ -128,7 +131,7 @@
 }
 
 
-/* ---- Kaarten: de foto vult de hele kaart; tekst onderin, logo wit rechtsboven ---- */
+/* ---- Kaarten: de foto vult de hele kaart; drie uitwerkingen (data-variant a, b, c) en drie logoplekken (data-logo 1, 2, 3) ---- */
 .cases-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -168,11 +171,20 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-sector[data-sector="horeca"] { --sector: #60A5FA; }
 .case-sector[data-sector="cultuur"] { --sector: #C4B5FD; }
 
-/* Klantlogo: wit rechtsboven, naast het sectorlabel */
-.case-logo { position: absolute; z-index: 2; top: 14px; right: 16px; width: 44%; height: 20%; display: flex; align-items: flex-start; justify-content: flex-end; pointer-events: none; }
-.case-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right top; filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0, 0, 0, 0.55)); }
+/* Klantlogo: drie plekken, alle rechts en even groot */
+.case-logo { position: absolute; z-index: 2; display: flex; align-items: flex-start; justify-content: flex-end; pointer-events: none; }
+.case-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right top; }
+/* 1: wit rechtsboven, naast het sectorlabel */
+[data-logo="1"] .case-logo { top: 14px; right: 16px; width: 44%; height: 20%; }
+[data-logo="1"] .case-logo img, [data-logo="3"] .case-logo img { filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0, 0, 0, 0.55)); }
+/* 2: witte tegel rechtsboven, logo in eigen kleuren */
+[data-logo="2"] .case-logo { top: 12px; right: 12px; height: 20%; aspect-ratio: 1 / 1; padding: 12px; border-radius: 18px; background: #FFFFFF; box-sizing: border-box; box-shadow: 0 6px 18px rgba(33, 33, 33, 0.25); }
+[data-logo="2"] .case-logo img { object-position: center; }
+/* 3: wit rechts, tussen het midden en de bovenkant */
+[data-logo="3"] .case-logo { top: 27%; right: 20px; width: 44%; height: 20%; transform: translateY(-50%); align-items: center; }
+[data-logo="3"] .case-logo img { object-position: right center; }
 
-/* Tekst onderin: cijfer, de tekst eronder, dan naam en type met een pijl. De hele kaart is de link. */
+/* Tekst onderin: cijfer met de tekst eronder, naam met het type eronder. De hele kaart is de link. */
 .case-info { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; }
 .case-kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
 .case-kpi-value { font-family: var(--font-body); font-size: 2.7rem; font-weight: 400; line-height: 1; letter-spacing: 0; color: #F3E62F; }
@@ -182,20 +194,51 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-name { margin: 0; font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
 .case-type { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
 .case-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; }
-.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; transition: transform 0.25s ease; }
-
-/* alleen onderin een verloop; onder de naam het type en een gele tekstlink in plaats van een knop */
-.case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 50%, rgba(33,33,33,0.85) 100%); }
 .case-go-text { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #EEFF41; }
+.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; transition: transform 0.25s ease, background 0.2s ease; }
 .case-go--todo .case-go-text { color: rgba(251, 251, 251, 0.6); }
+.case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 50%, rgba(33,33,33,0.85) 100%); }
+
+/* A, Twee kolommen: links het cijfer met de tekst, rechts naam, type en de link; laag blok, meer foto */
+[data-variant="a"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 58%, rgba(33,33,33,0.88) 100%); }
+[data-variant="a"] .case-info { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 18px; }
+[data-variant="a"] .case-kpi { flex: 1 1 0; min-width: 0; }
+[data-variant="a"] .case-kpi-value { white-space: nowrap; }
+[data-variant="a"] .case-foot { flex: 0 0 auto; align-items: flex-end; text-align: right; margin-top: 0; }
+[data-variant="a"] .case-name, [data-variant="a"] .case-go-text { white-space: nowrap; }
+[data-variant="a"] .case-id { align-items: flex-end; }
+
+/* B, Licht: alles onder elkaar, een gele tekstlink in plaats van een knop (de basis hierboven) */
+
+/* C, Glas: alle tekst in een donker, wazig paneel onderin; ronde gele pijl */
+[data-variant="c"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 22%); }
+[data-variant="c"] .case-info { left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(33, 33, 33, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border: 1px solid rgba(251, 251, 251, 0.14); }
+[data-variant="c"] .case-kpi-value { font-size: 2.3rem; }
+[data-variant="c"] .case-foot { flex-direction: row; align-items: center; justify-content: space-between; }
+[data-variant="c"] .case-go-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[data-variant="c"] .case-go--todo .case-go-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 0.66rem; font-weight: 600; }
+[data-variant="c"] .case-go-arrow { justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #EEFF41; color: #212121; font-size: 1.1rem; }
 
 /* Alleen met een muis: tweede foto, zoom en de pijl schuift op. Op een telefoon staat alles meteen goed. */
 @media (hover: hover) {
     .case-card:hover .case-img2, .case-card:focus-within .case-img2 { opacity: 1; }
     .case-card:hover .case-media img, .case-card:focus-within .case-media img { transform: scale(1.05); }
     .case-card:hover .case-go-arrow { transform: translateX(4px); }
+    [data-variant="c"] .case-card:hover .case-go-arrow { background: #FBFBFB; }
 }
 a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
+
+/* keuze kaartontwerp (alleen draft) */
+.case-variants { position: absolute; top: 14px; right: 18px; z-index: 3; display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(33, 33, 33, 0.9); font-family: var(--font-mono); font-size: 0.68rem; font-weight: 700; letter-spacing: 1.5px; color: #FBFBFB; }
+.case-variants span { padding: 0 8px 0 10px; opacity: 0.7; }
+.case-variants .cv-sep { margin-left: 6px; padding-left: 14px; border-left: 1px solid rgba(251, 251, 251, 0.25); }
+/* op desktop twee regels (KAART en LOGO onder elkaar), zodat de knop de zon niet bedekt */
+@media (min-width: 1025px) {
+    .case-variants { display: grid; grid-template-columns: auto repeat(3, 30px); gap: 4px; border-radius: 20px; }
+    .case-variants .cv-sep { margin-left: 0; padding-left: 10px; border-left: 0; }
+}
+.case-variants button { width: 30px; height: 30px; border: 0; border-radius: 50%; background: transparent; color: #FBFBFB; font: inherit; cursor: pointer; }
+.case-variants button[aria-pressed="true"] { background: #EEFF41; color: #212121; }
 
 /* Kaarten komen na elkaar binnen */
 .cases-section .cases-grid .case-card { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
