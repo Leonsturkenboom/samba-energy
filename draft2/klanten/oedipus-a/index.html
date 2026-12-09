@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Oedipus Brewing brouwt nu slimmer met energie | SAMBA.Energy</title>
+<title>Klantverhaal Oedipus</title>
 <meta name="description" content="Klantverhaal Oedipus Brewing: slim aansturen wat er al stond.">
 <link rel="icon" type="image/png" href="/images/cases/samba-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,7 +22,13 @@
 .a-hero h1 { margin: 14px 0 16px; font-weight: 300; font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: 1px; }
 .a-hero .lead { max-width: 760px; margin: 0 0 30px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
 .a-meta { display: flex; gap: 18px; align-items: center; margin-top: 22px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
-.a-meta img { width: 44px; height: 44px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px; }
+/* sectorlabel en type zoals op de klantkaart van de hoofdpagina */
+.hero-sector { display: inline-block; padding: 6px 11px; border-radius: 999px; background: #F97316; color: #212121; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.hero-type { display: block; margin-top: 22px; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.85; }
+.a-hero .hero-type + h1 { margin-top: 6px; }
+/* logo zoals op de klantkaart: wit, rechts tussen het midden en de bovenkant */
+.hero-logo { position: absolute; z-index: 1; top: 30%; right: max(32px, calc(50% - 558px)); width: clamp(150px, 20vw, 280px); height: clamp(110px, 15vw, 210px); transform: translateY(-50%); pointer-events: none; }
+.hero-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right center; filter: brightness(0) invert(1) drop-shadow(0 2px 14px rgba(0, 0, 0, 0.5)); }
 
 /* pijl naar het volgende deel: dezelfde chevron als op de hoofdpagina */
 [id] { scroll-margin-top: 64px; }
@@ -55,21 +61,8 @@
 .wie-photo { display: contents; }
 .wie-media { grid-column: 1; grid-row: 1; }
 .wie-media { position: relative; border-radius: 14px; overflow: hidden; }
-.wie-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; }
-.wie-track::-webkit-scrollbar { display: none; }
-.wie-slide { flex: 0 0 100%; scroll-snap-align: start; }
-.wie-slide img { display: block; width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
-.wie-arrow { position: absolute; top: 50%; transform: translateY(-50%); display: flex; padding: 8px; border: 0; border-radius: 50%; background: rgba(33, 33, 33, 0.6); color: var(--white); cursor: pointer; transition: background 0.2s, opacity 0.2s; }
-.wie-arrow:hover { background: rgba(33, 33, 33, 0.85); }
-.wie-arrow:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
-.wie-arrow:disabled { opacity: 0; pointer-events: none; }
-.wie-arrow svg { width: 22px; height: 22px; }
-.wie-prev { left: 12px; } .wie-next { right: 12px; }
-.wie-photo figcaption { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
-.wie-dots { display: flex; gap: 8px; flex-shrink: 0; }
-.wie-dots button { width: 9px; height: 9px; padding: 0; border: 0; border-radius: 50%; background: #CFC8C0; cursor: pointer; }
-.wie-dots button[aria-current="true"] { background: var(--dark); }
-@media (prefers-reduced-motion: reduce) { .wie-track { scroll-behavior: auto; } }
+.wie-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+.wie-photo figcaption { margin-top: 8px; }
 .wie-photo figcaption { grid-column: 1; grid-row: 2; }
 .wie-row .factbox { grid-column: 2; grid-row: 1; margin: 0; }
 .wie-row .factbox dl { grid-template-columns: minmax(0, 1fr); gap: 18px; }
@@ -158,6 +151,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .advice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
+    .hero-logo { top: 96px; right: 20px; transform: none; width: 120px; height: 90px; }
     .a-body, .a-result-inner { padding: 0 20px; }
     .fl-r { float: none; width: 100%; margin: 18px 0 22px; }
     .wie-row { grid-template-columns: minmax(0, 1fr); }
@@ -192,16 +186,17 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
 <header class="a-hero" id="top">
     <img src="/images/cases/oedipus/start-gevel.jpg" alt="Het Oedipus-bord op het dak van de brouwerij, met de bekabeling over het dak">
     <div class="a-hero-inner">
-        <span class="kicker">Klantverhaal · Brouwerij · Food</span>
-        <h1>Oedipus Brewing brouwt nu slimmer met energie</h1>
-        <p class="lead">Bij de kleurrijke bierbrouwerij in Amsterdam-Noord sturen we sinds het najaar van 2026 het brouwproces slimmer aan.</p>
+        <span class="hero-sector">Food</span>
+        <span class="hero-type">Brouwerij</span>
+        <h1>Hop, mout, water en zon</h1>
         <div class="res hero-res" aria-label="Resultaat">
             <article><h4>Kostenbesparing</h4><b>35%</b><p>lagere energiekosten</p></article>
             <article><h4>CO₂-reductie</h4><b>35 ton</b><p>per jaar vermeden</p></article>
-            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>SAMBA.Energy-aansturing binnen een jaar terugverdiend</p></article>
+            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Slimme aansturing binnen een jaar terugverdiend</p></article>
         </div>
-        <div class="a-meta"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"><span>3 min lezen</span></div>
+        <div class="a-meta"><span>4 min lezen</span></div>
     </div>
+    <span class="hero-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
     <a href="#wie" class="sec-next" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
 </header>
 
@@ -213,22 +208,12 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <span class="chapter">WIE</span>
         <h2>Oedipus Brewing</h2>
         <div class="wie-text">
-            <p>Bij Oedipus draait alles om ambacht en creativiteit, wat je terugziet in de spetterende designs en gedurfde, funky smaken. Kortom, een speelse plek voor liefhebbers van avontuur, cultuur en bier!</p>
+            <p>Bij Oedipus draait alles om ambacht en creativiteit, wat je terugziet in de spetterende designs en gedurfde, funky smaken. Kortom, een speelse plek voor liefhebbers van avontuur, cultuur en bier.</p>
         </div>
         <div class="wie-row">
-            <!-- WIE-slider: pijltjes, stipjes en vegen; het onderschrift wisselt mee -->
-            <figure class="wie-photo" aria-roledescription="slider" aria-label="Foto's van Oedipus Brewing">
-                <div class="wie-media">
-                    <div class="wie-track">
-                    <div class="wie-slide" data-cap="Bar en brouwerij onder één dak"><img src="/images/cases/oedipus/brouwerij.jpg" alt="De brouwerij van Oedipus Brewing met gisttanks en de groene bar" loading="lazy"></div>
-                    <div class="wie-slide" data-cap="Pallets vol fusten met spetterende designs"><img src="/images/cases/oedipus/fusten-kleur.jpg" alt="Gestapelde fusten in felle, gespetterde kleuren" loading="lazy"></div>
-                    <div class="wie-slide" data-cap="Zonnepanelen op het dak"><img src="/images/cases/oedipus/dak-zonnepanelen.jpg" alt="Zonnepanelen op het platte dak van de brouwerij" loading="lazy"></div>
-                    <div class="wie-slide" data-cap="Een kijkje door het raam"><img src="/images/cases/oedipus/dakraam-fusten.jpg" alt="Door een dakraam kijk je neer op de fusten in de brouwhal" loading="lazy"></div>
-                    </div>
-                    <button type="button" class="wie-arrow wie-prev" aria-label="Vorige foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
-                    <button type="button" class="wie-arrow wie-next" aria-label="Volgende foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
-                </div>
-                <figcaption><span class="wie-cap" aria-live="polite">Bar en brouwerij onder één dak</span><span class="wie-dots"></span></figcaption>
+            <figure class="wie-photo">
+                <div class="wie-media"><img class="wie-img" src="/images/cases/oedipus/brouwerij.jpg" alt="De brouwerij van Oedipus Brewing met gisttanks en de groene bar" loading="lazy"></div>
+                <figcaption>Bar en brouwerij onder één dak</figcaption>
             </figure>
             <aside class="factbox" aria-label="Klantprofiel">
                 <h4>KLANTPROFIEL</h4>
@@ -404,30 +389,6 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
             bar.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
         }
         window.addEventListener('scroll', upd, { passive: true }); upd();
-    })();
-    /* WIE-slider: pijltjes, stipjes en vegen; het onderschrift volgt de foto in beeld */
-    (function () {
-        var fig = document.querySelector('.wie-photo'); if (!fig) return;
-        var track = fig.querySelector('.wie-track'), slides = fig.querySelectorAll('.wie-slide');
-        var cap = fig.querySelector('.wie-cap'), dots = fig.querySelector('.wie-dots');
-        var prev = fig.querySelector('.wie-prev'), next = fig.querySelector('.wie-next'), cur = 0;
-        function go(i) { track.scrollTo({ left: i * track.clientWidth }); }
-        Array.prototype.forEach.call(slides, function (sl, i) {
-            var b = document.createElement('button'); b.type = 'button';
-            b.setAttribute('aria-label', 'Foto ' + (i + 1) + ' van ' + slides.length);
-            b.addEventListener('click', function () { go(i); }); dots.appendChild(b);
-        });
-        function upd() {
-            cur = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-            cap.textContent = slides[cur].getAttribute('data-cap');
-            Array.prototype.forEach.call(dots.children, function (d, i) { d.setAttribute('aria-current', i === cur ? 'true' : 'false'); });
-            prev.disabled = cur === 0; next.disabled = cur === slides.length - 1;
-        }
-        prev.addEventListener('click', function () { go(cur - 1); });
-        next.addEventListener('click', function () { go(cur + 1); });
-        track.addEventListener('scroll', function () { clearTimeout(track._t); track._t = setTimeout(upd, 60); }, { passive: true });
-        window.addEventListener('resize', function () { go(cur); });
-        upd();
     })();
     /* per apparaat: de uitleg naast het fabriekje volgt het aangewezen apparaat */
     (function () {
