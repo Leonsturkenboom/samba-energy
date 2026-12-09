@@ -192,11 +192,14 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 12px; }
 .case-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .case-name { margin: 0; font-size: 1.3rem; font-weight: 500; line-height: 1.2; }
-.case-type { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
-.case-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; }
-.case-go-text { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #EEFF41; }
-.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; transition: transform 0.25s ease, background 0.2s ease; }
-.case-go--todo .case-go-text { color: rgba(251, 251, 251, 0.6); }
+/* het type (brouwerij, hotel) staat boven de bedrijfsnaam */
+.case-type { order: -1; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+/* 'Lees het verhaal' in een kader; 'Verhaal volgt' in een rustiger kader */
+.case-go { flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border: 1.5px solid #EEFF41; border-radius: 10px; transition: background 0.2s ease; }
+.case-go-text { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #EEFF41; transition: color 0.2s ease; }
+.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; transition: transform 0.25s ease, color 0.2s ease; }
+.case-go--todo { border-color: rgba(251, 251, 251, 0.35); }
+.case-go--todo .case-go-text { color: rgba(251, 251, 251, 0.65); }
 .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 50%, rgba(33,33,33,0.85) 100%); }
 
 /* A, Twee kolommen: links het cijfer met de tekst, rechts naam, type en de link; laag blok, meer foto */
@@ -210,21 +213,20 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 
 /* B, Licht: alles onder elkaar, een gele tekstlink in plaats van een knop (de basis hierboven) */
 
-/* C, Glas: alle tekst in een donker, wazig paneel onderin; ronde gele pijl */
+/* C, Glas: alle tekst in een donker, wazig paneel onderin */
 [data-variant="c"] .case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 22%); }
 [data-variant="c"] .case-info { left: 12px; right: 12px; bottom: 12px; padding: 16px 18px; border-radius: 14px; background: rgba(33, 33, 33, 0.55); -webkit-backdrop-filter: blur(14px) saturate(1.15); backdrop-filter: blur(14px) saturate(1.15); border: 1px solid rgba(251, 251, 251, 0.14); }
 [data-variant="c"] .case-kpi-value { font-size: 2.3rem; }
-[data-variant="c"] .case-foot { flex-direction: row; align-items: center; justify-content: space-between; }
-[data-variant="c"] .case-go-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-[data-variant="c"] .case-go--todo .case-go-text { position: static; width: auto; height: auto; overflow: visible; clip: auto; font-size: 0.66rem; font-weight: 600; }
-[data-variant="c"] .case-go-arrow { justify-content: center; width: 38px; height: 38px; border-radius: 50%; background: #EEFF41; color: #212121; font-size: 1.1rem; }
+[data-variant="c"] .case-foot { flex-direction: row; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; row-gap: 12px; }
+[data-variant="c"] .case-name { white-space: nowrap; }
 
 /* Alleen met een muis: tweede foto, zoom en de pijl schuift op. Op een telefoon staat alles meteen goed. */
 @media (hover: hover) {
     .case-card:hover .case-img2, .case-card:focus-within .case-img2 { opacity: 1; }
     .case-card:hover .case-media img, .case-card:focus-within .case-media img { transform: scale(1.05); }
     .case-card:hover .case-go-arrow { transform: translateX(4px); }
-    [data-variant="c"] .case-card:hover .case-go-arrow { background: #FBFBFB; }
+    a.case-card-link:hover .case-go { background: #EEFF41; }
+    a.case-card-link:hover .case-go-text, a.case-card-link:hover .case-go-arrow { color: #212121; }
 }
 a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
 
@@ -283,6 +285,10 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
 
 @media (max-width: 480px) {
     .cases-section { padding: 48px 0 56px; }
+    /* A op een smal scherm: de rechterkolom onder het cijfer, anders botst het kader met de tekst */
+    [data-variant="a"] .case-info { flex-wrap: wrap; row-gap: 12px; }
+    [data-variant="a"] .case-kpi { flex: 1 1 100%; }
+    [data-variant="a"] .case-foot { margin-left: auto; }
     .case-kpi-value { font-size: 2.4rem; }
 }
 
