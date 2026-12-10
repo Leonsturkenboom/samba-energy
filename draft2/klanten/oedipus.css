@@ -32,9 +32,6 @@ a { color: inherit; }
 .st-back { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-decoration: none; text-transform: uppercase; color: var(--white); opacity: 0.85; }
 .st-back:hover { color: var(--yellow); opacity: 1; }
 .st-spacer { flex: 1; }
-.st-switch { display: inline-flex; border: 1px solid rgba(251, 251, 251, 0.35); border-radius: 999px; overflow: hidden; }
-.st-switch a { padding: 7px 14px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 1px; text-decoration: none; color: var(--white); }
-.st-switch a[aria-current="page"] { background: var(--yellow); color: var(--dark); font-weight: 700; }
 .st-cta { padding: 9px 16px; background: var(--white); color: var(--dark); font-family: var(--mono); font-size: 0.75rem; letter-spacing: 1.5px; text-decoration: none; text-transform: uppercase; }
 .st-cta:hover { background: var(--yellow); }
 .st-progress { position: fixed; top: 64px; left: 0; height: 3px; width: 0; background: var(--yellow); z-index: 51; }
