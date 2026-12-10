@@ -20,7 +20,7 @@
 .a-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(33,33,33,0.6) 0%, rgba(33,33,33,0.15) 70%), linear-gradient(to bottom, rgba(33,33,33,0.2) 0%, rgba(33,33,33,0.1) 35%, rgba(33,33,33,0.85) 100%); }
 .a-hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
 .a-hero h1 { margin: 14px 0 16px; font-weight: 300; font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: 1px; }
-.a-hero .lead { max-width: 760px; margin: 0 0 30px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
+.a-hero .lead { max-width: 900px; margin: 0 0 30px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
 /* logo naast de leestijd, wit en zonder kader, zoals op de klantkaart */
 .a-meta img { width: 36px; height: 36px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 1px 8px rgba(0, 0, 0, 0.45)); }
 .a-meta { display: flex; gap: 18px; align-items: center; margin-top: 22px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
@@ -70,7 +70,10 @@
 .wie-photo { display: contents; }
 .wie-media { grid-column: 1; grid-row: 1; }
 .wie-media { position: relative; border-radius: 14px; overflow: hidden; }
-.wie-img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+/* de foto groeit mee met het klantprofiel, zodat het profiel nooit langer is dan de foto */
+.wie-img { display: block; width: 100%; height: 100%; min-height: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 14px; }
+.wie-row { align-items: stretch; }
+.wie-media { height: 100%; }
 .wie-photo figcaption { margin-top: 8px; }
 .wie-photo figcaption { grid-column: 1; grid-row: 2; }
 .wie-row .factbox { grid-column: 2; grid-row: 1; margin: 0; }
@@ -83,6 +86,10 @@ figcaption b { color: var(--dark); }
 
 .spread { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; margin: 44px 0; }
 
+/* vraagstuk: de vraag van Oedipus als blok met een gele streep */
+.vraag { margin: 8px 0 22px; padding: 18px 22px; border-left: 6px solid var(--yellow); border-radius: 0 14px 14px 0; background: #FFFFFF; box-shadow: 0 6px 20px rgba(33, 33, 33, 0.06); }
+.vraag h3 { margin: 0 0 8px !important; font-family: var(--mono); font-size: 0.78rem !important; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+.vraag p { margin: 0 !important; font-size: 1.12rem !important; line-height: 1.6 !important; font-weight: 500; }
 .factbox { margin: 0 0 34px; padding: 20px 24px 22px; border-radius: 16px; background: var(--dark); color: var(--white); }
 .factbox h4 { margin: 0 0 14px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 2px; color: var(--logo-yellow); }
 .factbox dl { margin: 0; display: grid; grid-template-columns: 1.4fr 1fr 1.6fr; gap: 14px 28px; font-size: 1rem; line-height: 1.4; }
@@ -173,7 +180,8 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     #wie .wie-row { display: contents; }
     #wie .wie-row .factbox { order: 2; margin: 0 0 22px; }
     #wie .wie-text { order: 3; }
-    #wie .wie-media { order: 4; }
+    #wie .wie-media { order: 4; height: auto; }
+    .wie-img { height: auto; min-height: 0; }
     .spread { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .meten-top { grid-template-columns: minmax(0, 1fr); row-gap: 22px; }
     .meten-fig { width: 100%; }
@@ -217,7 +225,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <div class="res hero-res" aria-label="Resultaat">
             <article><h4>Kostenbesparing</h4><b>35%</b><p>lagere energiekosten</p></article>
             <article><h4>CO₂-reductie</h4><b>20–35 ton</b><p>per jaar vermeden</p></article>
-            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Door SAMBA's flex aansturing</p></article>
+            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Met SAMBA's flex aansturing</p></article>
         </div>
         <div class="a-meta"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"><span>4 min lezen</span></div>
     </div>
@@ -245,7 +253,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                     <div><dt>Locatie</dt><dd>Amsterdam-Noord</dd></div>
                     <div><dt>Situatie</dt><dd>Grootverbruik<br>50 kWp zonnesysteem</dd></div>
                     <div><dt>Implementatie</dt><dd>Flex aansturing van 7 apparaten en zonnesysteem</dd></div>
-                    <div><dt>Advies</dt><dd>50%–150% extra PV<br>50–200 kWh batterij voor back-up en kostenoptimalisatie<br>Flexibel contract met netbeheerder</dd></div>
+                    <div><dt>Advies</dt><dd>50%–150% extra zonnepanelen<br>50–200 kWh batterij in combinatie met genset als back-up<br>Flexibel contract met netbeheerder</dd></div>
                 </dl>
             </aside>
         </div>
@@ -258,8 +266,12 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <h2>Veel stroomverbruik als de zon al zakt</h2>
         <div class="spread">
             <div>
-                <p class="a-intro">De zonnepanelen op het dak leveren midden op de dag de meeste energie, terwijl bij Oedipus het verbruik juist piekte in de namiddag, tot vlak tegen de grens van de netaansluiting.</p>
-                <p>Bovendien werkte Oedipus met een vast energiecontract: elk uur dezelfde prijs, ook wanneer stroom het goedkoopst was.</p>
+                <p class="a-intro">Oedipus heeft 50 kWp zonnepanelen op het dak en een vast energiecontract. Het verbruik piekte in de namiddag, als de zon al zakte, en kwam dan dicht bij de grens van de netaansluiting.</p>
+                <aside class="vraag" aria-label="De vraag van Oedipus">
+                    <h3>De vraag van Oedipus</h3>
+                    <p>Hoe verduurzamen we verder en besparen we op energiekosten, binnen de ruimte die onze aansluiting biedt? Een batterij leek de logische stap. Maar is dat de beste keuze, en hoe groot moet die dan zijn?</p>
+                </aside>
+                <p>Om dat goed te beantwoorden, keken we eerst naar wat er al stond.</p>
             </div>
             <figure><div class="plant" data-state="krap"></div></figure>
         </div>
