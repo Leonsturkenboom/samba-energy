@@ -77,7 +77,8 @@ body.sl { background: #212121; }
 .sl-profile dt { font-family: var(--mono); font-size: 0.64rem; letter-spacing: 1.5px; text-transform: uppercase; color: #BDBDBD; }
 .sl-profile dd { margin: 2px 0 0; }
 /* de vraag van Oedipus als quote, zwart met een gele titel */
-.sl-card .sl-vraag { margin: 0 0 12px; padding: 12px 16px 14px; border-radius: 12px; background: #212121; color: #FBFBFB; font-size: 1rem; line-height: 1.55; }
+.sl-card .sl-vraag { margin: 0 0 12px; padding: 12px 16px 14px; border-radius: 12px; background: #212121; color: #FBFBFB; font-size: 1rem; line-height: 1.55; font-style: italic; }
+.sl-vraag b { font-style: normal; }
 .sl-vraag b { display: block; margin-bottom: 6px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #F3E62F; }
 .sl-profile .sl-wide-dd { grid-column: 1 / -1; }
 /* brede kaart op wit: ons advies en het resultaat */
