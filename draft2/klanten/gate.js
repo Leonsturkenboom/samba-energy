@@ -13,7 +13,9 @@
     var AFTER = me && me.getAttribute('data-after');
     var KEY = 'samba-gate';
     if (!HASH) return;
-    try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) { /* geen opslag: gewoon inloggen */ }
+    /* ingelogd blijven geldt alleen voor deze browsersessie; een oude, blijvende login wissen */
+    try { localStorage.removeItem(KEY); } catch (e) { /* geen opslag */ }
+    try { if (sessionStorage.getItem(KEY) === HASH) return; } catch (e) { /* geen opslag: gewoon inloggen */ }
 
     var root = document.documentElement;
     root.classList.add('gate-locked');
@@ -68,13 +70,13 @@
             var name = form.username.value.trim().toLowerCase(), pass = form.password.value;
             sha256(name + ':' + pass).then(function (h) {
                 if (h !== HASH) { err.textContent = 'Naam of wachtwoord klopt niet.'; form.password.value = ''; form.password.focus(); return; }
-                try { localStorage.setItem(KEY, HASH); } catch (e2) { /* alleen deze keer */ }
+                try { sessionStorage.setItem(KEY, HASH); } catch (e2) { /* alleen deze keer */ }
                 /* altijd vers laden op de startpagina: dan bouwt die op als bij een gewoon bezoek */
                 if (AFTER) { location.href = AFTER; return; }
                 unlock(gate);
             });
         });
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show);
-    else show();
+    /* direct tonen zodra er een body is, niet pas als de hele pagina geladen is */
+    (function wait() { if (document.body) show(); else setTimeout(wait, 10); })();
 })();
