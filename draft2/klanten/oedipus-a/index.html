@@ -21,14 +21,13 @@
 .a-hero-inner { position: relative; z-index: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 32px; }
 .a-hero h1 { margin: 14px 0 16px; font-weight: 300; font-size: clamp(2.3rem, 5.4vw, 4.4rem); line-height: 1.05; letter-spacing: 1px; }
 .a-hero .lead { max-width: 760px; margin: 0 0 30px; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
+/* logo naast de leestijd, wit en zonder kader, zoals op de klantkaart */
+.a-meta img { width: 64px; height: 64px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 1px 8px rgba(0, 0, 0, 0.45)); }
 .a-meta { display: flex; gap: 18px; align-items: center; margin-top: 22px; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.85; }
 /* sectorlabel en type zoals op de klantkaart van de hoofdpagina */
 .hero-sector { display: inline-block; padding: 6px 11px; border-radius: 999px; background: #F97316; color: #212121; font-family: var(--mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
 .hero-type { display: block; margin-top: 22px; font-family: var(--mono); font-size: 0.8rem; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase; opacity: 0.85; }
 .a-hero .hero-type + h1 { margin-top: 6px; }
-/* logo zoals op de klantkaart: wit, rechts tussen het midden en de bovenkant */
-.hero-logo { position: absolute; z-index: 1; top: 30%; right: max(32px, calc(50% - 558px)); width: clamp(150px, 20vw, 280px); height: clamp(110px, 15vw, 210px); transform: translateY(-50%); pointer-events: none; }
-.hero-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right center; filter: brightness(0) invert(1) drop-shadow(0 2px 14px rgba(0, 0, 0, 0.5)); }
 
 /* pijl naar het volgende deel: dezelfde chevron als op de hoofdpagina */
 [id] { scroll-margin-top: 64px; }
@@ -163,7 +162,6 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .advice { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
-    .hero-logo { top: 96px; right: 20px; transform: none; width: 120px; height: 90px; }
     .a-body, .a-result-inner { padding: 0 20px; }
     .fl-r { float: none; width: 100%; margin: 18px 0 22px; }
     .wie-row { grid-template-columns: minmax(0, 1fr); }
@@ -188,6 +186,12 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
 }
 @media (max-width: 700px) {
     .res { grid-template-columns: minmax(0, 1fr); }
+    /* de drie KPI's bovenaan blijven naast elkaar, compacter */
+    .res.hero-res { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .res.hero-res article { padding: 12px 8px; border-radius: 12px; }
+    .res.hero-res h4 { margin-bottom: 6px; font-size: 0.52rem; letter-spacing: 0.3px; }
+    .res.hero-res b { font-size: clamp(0.95rem, 4.2vw, 1.15rem); }
+    .res.hero-res p { margin-top: 6px; font-size: 0.76rem; line-height: 1.35; }
 }
 @media (max-width: 480px) {
 }
@@ -211,12 +215,11 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <h1>Hop, mout, water en zon</h1>
         <div class="res hero-res" aria-label="Resultaat">
             <article><h4>Kostenbesparing</h4><b>35%</b><p>lagere energiekosten</p></article>
-            <article><h4>CO₂-reductie</h4><b>35 ton</b><p>per jaar vermeden</p></article>
-            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Met flex asset optimalisatie</p></article>
+            <article><h4>CO₂-reductie</h4><b>20–35 ton</b><p>per jaar vermeden</p></article>
+            <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Met slimme aansturing</p></article>
         </div>
-        <div class="a-meta"><span>4 min lezen</span></div>
+        <div class="a-meta"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"><span>4 min lezen</span></div>
     </div>
-    <span class="hero-logo"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"></span>
     <a href="#wie" class="sec-next" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
 </header>
 
@@ -240,7 +243,8 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                     <div><dt>Bedrijf</dt><dd>Bierbrouwerij met restaurant, bar, winkel en evenementenlocatie</dd></div>
                     <div><dt>Locatie</dt><dd>Amsterdam-Noord</dd></div>
                     <div><dt>Situatie</dt><dd>Grootverbruik<br>50 kWp zonnesysteem</dd></div>
-                    <div><dt>Implementatie</dt><dd>Flex asset aansturing 60% van verbruik<br>27 kWp extra zonnepanelen</dd></div>
+                    <div><dt>Advies</dt><dd>50%–150% extra PV<br>50–200 kWh batterij voor back-up en kostenoptimalisatie<br>Flexibel contract met netbeheerder</dd></div>
+                    <div><dt>Implementatie</dt><dd>Slimme aansturing voor 7 flex assets<br>27 kWp extra zonnepanelen</dd></div>
                 </dl>
             </aside>
         </div>
@@ -320,7 +324,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 <p>Ondertussen houdt de grid limiter de aansluiting continu in de gaten. Komt het verbruik in de buurt van de grens, dan schuift eerst op wat geen haast heeft, zoals het laden van de heftrucks. Door binnen de netlimiet te blijven, houdt de brouwerij de rekening van de netbeheerder zo laag mogelijk.</p>
             </div>
             <div class="res impl-kpis">
-                <article><h4>Flex asset aansturing</h4><b>60%</b><p>van het verbruik</p></article>
+                <article><h4>Slimme aansturing</h4><b>7</b><p>flex assets</p></article>
                 <article><h4>Flexibel vermogen</h4><b>tot 70 kW</b><p>verdeeld over 10 slim gestuurde apparaten</p></article>
                 <article><h4>Zonnepanelen</h4><b>+27 kWp</b><p>extra zonnepanelen</p></article>
                 <article><h4>Meer zon benut</h4><b>61% &rarr; 90%</b><p>zelfconsumptie met 27 kWp extra, zonder en met SAMBA.Energy</p></article>

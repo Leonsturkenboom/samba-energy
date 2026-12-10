@@ -66,7 +66,7 @@ body.sl { background: #212121; }
 .sl-hero .lead { max-width: 720px; margin: 0 0 22px; font-size: clamp(1.02rem, 1.5vw, 1.22rem); line-height: 1.55; }
 .sl-hero .kpis { max-width: 300px; }
 .sl-meta { display: flex; gap: 14px; align-items: center; margin-top: 18px; font-family: var(--mono); font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase; }
-.sl-meta img { width: 44px; height: 44px; object-fit: contain; background: #FFFFFF; border-radius: 10px; padding: 4px; }
+.sl-meta img { width: 56px; height: 56px; object-fit: contain; filter: brightness(0) invert(1) drop-shadow(0 1px 8px rgba(0, 0, 0, 0.45)); }
 .slide.is-end { justify-content: center; padding-left: 0; }
 .sl-end { text-align: center; padding: 0 24px; }
 .sl-end h2 { margin: 0 0 22px; font-weight: 300; font-size: clamp(1.9rem, 4vw, 3.2rem); }
