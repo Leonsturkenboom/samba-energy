@@ -144,7 +144,13 @@
         s += lines('conn1', 120, 190, ['Eén aansluiting', '3 × 210 A'], 'note-net');
         s += '<text class="fx-note note-sun" data-tag="kwp" x="615" y="262" text-anchor="middle">50 kWp</text>';
         s += lines('zonsys', 615, 212, ['Zonnesysteem', '50 kWp'], 'note-sun');
-        s += '<text class="fx-note note-sun" data-tag="xkwp" x="615" y="232" text-anchor="middle">+ 27 tot 74 kWp</text>';
+        s += '<text class="fx-note note-sun" data-tag="xkwp" x="615" y="232" text-anchor="middle">+ 27–74 kWp</text>';
+        /* back-up: kruis door de netaansluiting, label onder de batterij */
+        s += '<text class="fx-x" data-tag="outage" x="165" y="470" text-anchor="middle">✕</text>';
+        s += lines('batt-backup', 120, 838, ['Batterij', 'met genset', 'als back-up'], 'note-batt');
+        /* flexcontract: de afgesproken grens en de vergoeding */
+        s += '<text class="fx-note note-sun" data-tag="flexgrens" x="776" y="1016" text-anchor="middle">AFSPRAAK</text>';
+        s += '<text class="fx-note note-sun" data-tag="flexfee" x="620" y="985" text-anchor="middle">+ vergoeding per kW</text>';
         s += '<text class="fx-q" data-tag="q-cable" x="176" y="488" text-anchor="middle">?</text>';
         s += '<text class="fx-q" data-tag="q-batt" x="196" y="700" text-anchor="middle">?</text>';
         s += '<text class="fx-q" data-tag="q-panels" x="700" y="246" text-anchor="middle">?</text>';
@@ -157,7 +163,11 @@
         /* aansluiting bijna vol: groter, midden tussen bovenrand (y 97) en de mast (in stand krap ~y 267) */
         pills += pill('krap', PX, 188, 'AANSLUITING BIJNA VOL', 'pill-warn pill-big');
         /* deep dive: groter, midden tussen bovenrand (y 97) en de tekst 'Zonnesysteem' (in stand meten ~y 281) */
-        pills += pill('inkaart', PX, 195, 'SLIM MET ENERGIE DEEP DIVE', 'pill-big');
+        pills += pill('inkaart', PX, 195, 'RESULTATEN SLIM MET ENERGIE DEEP DIVE', 'pill-big');
+        /* adviezen bij Meten is weten: per opengeklapt advies een eigen stand */
+        pills += pill('meerzon', PX, 178, 'MEER ZONNEPANELEN', 'pill-big');
+        pills += pill('backup', PX, 178, 'STROOMUITVAL: DE BATTERIJ NEEMT OVER', 'pill-warn pill-big');
+        pills += pill('flexc', PX, 178, 'FLEXCONTRACT MET DE NETBEHEERDER', 'pill-big');
         pills += pill('flex', PX, 160, 'FLEXIBEL VERMOGEN 45 TOT 71 KW');
         /* sturing en grid limiter (Implementatie): groter, midden tussen bovenrand (brede beeld: y 74) en de
            bovenkant van de tekening ('50 kWp' en de mast, in stand sturing/limiet ~y 270) */
@@ -294,6 +304,10 @@
         /* meten is weten: alleen de apparaten en hun vermogen */
         /* met de vaste balk uit het net / eigen opwek: wat de meting liet zien (staat stil) */
         meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', meter: 0.8, keepCenter: 1, tags: ['inkaart', 'zonsys'], stagger: true }),
+        /* de vier adviezen (Meten is weten, advies openklappen) */
+        'adv-zon': sturing({ xpanels: 1, zonW: 12, net: 0.08, meter: 0.15, tags: ['kwp', 'xkwp', 'meerzon'] }),
+        'adv-batt': sturing({ batt: 'solid', mastO: 0.3, cable: 0, net: 0, zon: 0, tint: 'accu', focus: ['chiller', 'koel'], meter: null, chip: 1, tags: ['backup', 'outage', 'batt-backup'] }),
+        'adv-flex': sturing({ cable: 22, gauge: 1, flexLimit: 1, meter: null, wait: ['laad', 'pers'], tags: ['flexc', 'flexgrens', 'flexfee'] }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
         sturing: sturing({ tags: ['kwp', 'sturing'], stagger: true }),
         /* apparaat aangewezen (data-hover): gelijk aan sturing, alleen dat apparaat uitgelicht (geen grafiekje) */
@@ -358,7 +372,7 @@
         el.mfill.style.transformOrigin = '230px 1039px';
 
         function op(node, v, delay) { if (!node) return; node.style.transitionDelay = (delay || 0) + 's'; node.style.opacity = v; }
-        var COL = { net: '#00BCD4', zon: '#EEFF41', mix: '#FBFBFB', grey: '#6E6E6E' };
+        var COL = { net: '#00BCD4', zon: '#EEFF41', mix: '#FBFBFB', grey: '#6E6E6E', accu: '#6FD3A0' };
 
         this.set = function (name) {
             var c = STATES[name] || {};
@@ -434,6 +448,7 @@
             if (c.meter != null) el.mfill.style.transform = 'scaleX(' + c.meter + ')';
             op(el.gauge, c.gauge ? 1 : 0);
             el.gauge.classList.toggle('is-on', !!c.gauge);
+            el.gauge.classList.toggle('is-flex', !!c.flexLimit);
             el.charts.forEach(function (g) { op(g, g.getAttribute('data-chart') === c.chart ? 1 : 0, g.getAttribute('data-chart') === c.chart ? 0.3 : 0); });
             el.tags.forEach(function (t) {
                 var id = t.getAttribute('data-tag');

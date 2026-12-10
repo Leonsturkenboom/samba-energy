@@ -200,6 +200,18 @@
 .fx-gauge.is-top { transform: translateY(-44px); }
 .fx-meter.is-low { transform: translateY(30px); }
 
+/* adviezen: back-up (kruis door het net, label onder de batterij) en flexcontract (lagere afgesproken grens) */
+.fx-x { opacity: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 86px; font-weight: 700; fill: #F97316; }
+/* een echte (niet-spook) batterij in het groen van de accu */
+.fx-batt:not(.is-ghost) .ico { stroke: #6FD3A0; }
+.fx-batt:not(.is-ghost) .ico .fill { fill: #1F3A2E; }
+.note-batt { fill: #6FD3A0; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; }
+.fx-gauge .g-limit, .fx-gauge .g-lbl { transition: transform 0.9s ease, opacity 0.5s ease; }
+.fx-gauge.is-flex .g-limit { transform: translateX(-195px); }
+.fx-gauge.is-flex .g-lbl { opacity: 0; }
+.fx-gauge.is-flex.is-on .g-fill { animation: fxFlexFill 4s ease-in-out infinite; }
+@keyframes fxFlexFill { 0%, 100% { transform: scaleX(0.55); } 50% { transform: scaleX(0.67); } }
+
 @media (prefers-reduced-motion: reduce) {
     .fx * { transition: none !important; }
     .flow path, .fx-cable-hot.is-on, .fx-dev .ico.is-flex, .fx-dev .ico.is-hot, .fx-gauge.is-on .g-fill, .fx.is-peak .fx-dev .ico, .fx-meter.is-sync .m-fill, .fx.is-qdevs.is-peak .qd, .fx.is-measure .pr-body, .fx.is-measure .pr-trace, .fx.is-measure .pr-pen, .fx.is-measure .pr-lead, .fx.is-measure .pr-needle, .fx.is-measure .pr-bar { animation: none !important; }
