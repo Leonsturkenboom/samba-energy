@@ -48,6 +48,15 @@
 .meten-text h2 { margin: 14px 0 22px; }
 /* telefoons vergroten tekst soms zelf (ook in de tekening): niet doen */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* de foto achter het vraagstuk loopt tot de schermrand; zonder horizontaal scrollen */
+html, body { overflow-x: clip; }
+/* Vraagstuk: de brouwhal (E71A1733) achter de sectie, donker gemaakt, witte tekst */
+#probleem { position: relative; isolation: isolate; color: var(--white); border-bottom: 0; }
+#probleem::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
+    background: linear-gradient(90deg, rgba(33,33,33,0.92) 0%, rgba(33,33,33,0.8) 50%, rgba(33,33,33,0.65) 100%), url(/images/cases/oedipus/brouwhal-tanks.jpg) center / cover; }
+#probleem .chapter { background: var(--yellow); color: var(--dark); }
+#probleem .vraag { background: rgba(33, 33, 33, 0.82); border: 1px solid rgba(251, 251, 251, 0.16); }
+#probleem .plant { box-shadow: 0 0 0 1px rgba(251, 251, 251, 0.12); }
 /* het fabriekje links, de tekst rechts */
 .meten-fig { position: sticky; top: 84px; margin: 0; order: -1; }
 .meten-text .adv-kop { margin-top: 26px; }
@@ -286,7 +295,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
             </div>
             <figure><div class="plant" data-state="krap"></div></figure>
         </div>
-        <a href="#meten" class="sec-next sec-next--dark" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+        <a href="#meten" class="sec-next" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
 
     <!-- EERST METEN: Slim met Energie Deep Dive, wat het is en het resultaat -->
