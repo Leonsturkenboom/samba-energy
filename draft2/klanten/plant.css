@@ -200,8 +200,11 @@
 .fx-gauge.is-top { transform: translateY(-44px); }
 .fx-meter.is-low { transform: translateY(30px); }
 
-/* adviezen: back-up (kruis door het net, label onder de batterij) en flexcontract (lagere afgesproken grens) */
-.fx-x { opacity: 0; font-family: 'IBM Plex Sans', sans-serif; font-size: 86px; font-weight: 700; fill: #F97316; }
+/* adviezen: batterij (aansluiting bewaakt, label onder de batterij) en flexcontract (lagere afgesproken grens) */
+.g-safe { display: none; fill: #FBFBFB; }
+.fx-gauge.is-safe .g-safe { display: inline; }
+.fx-gauge.is-safe.is-on .g-fill { animation: fxSafeFill 4.5s ease-in-out infinite; }
+@keyframes fxSafeFill { 0%, 100% { transform: scaleX(0.6); } 50% { transform: scaleX(0.72); } }
 /* een echte (niet-spook) batterij in het groen van de accu */
 .fx-batt:not(.is-ghost) .ico { stroke: #6FD3A0; }
 .fx-batt:not(.is-ghost) .ico .fill { fill: #1F3A2E; }
