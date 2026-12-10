@@ -58,6 +58,10 @@ body.sl { background: #212121; }
 .sl-card blockquote { margin: 0; }
 .sl-card blockquote p { font-size: 1.3rem; line-height: 1.45; }
 .sl-card cite { font-style: normal; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 1.5px; text-transform: uppercase; }
+/* quote CEO: cursief, naam en functie in een geel label zoals FOOD op de klantkaart */
+.sl-card blockquote p.q-italic { font-style: italic; }
+.sl-card cite.q-label { display: inline-block; padding: 7px 13px; border-radius: 16px; background: #EEFF41; color: #212121; font-size: 0.7rem; font-weight: 400; letter-spacing: 2px; line-height: 1.5; }
+.sl-card cite.q-label b { font-weight: 700; }
 
 /* openingsslide en eindslide: tekst direct op de foto */
 .sl-hero, .sl-end { pointer-events: auto; color: #FBFBFB; opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease 0.1s, transform 0.7s ease 0.1s; }
