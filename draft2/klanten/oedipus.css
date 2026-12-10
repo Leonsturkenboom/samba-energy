@@ -53,6 +53,8 @@ a { color: inherit; }
 .btn-yellow { background: var(--yellow); color: var(--dark); }
 .btn-yellow:hover { background: var(--dark); color: var(--yellow); }
 .btn-ghost { border: 2px solid currentColor; }
+/* Plan een demo: wit bij hover */
+.btn-ghost:hover { background: var(--white); border-color: var(--white); color: var(--dark); }
 .quote-ph { font-style: normal; }
 
 @media (prefers-reduced-motion: reduce) {

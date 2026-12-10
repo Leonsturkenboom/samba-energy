@@ -4,15 +4,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+<!-- alleen op uitnodiging: inlogscherm (draft); de hash is sha256 van "naam:wachtwoord" -->
+<script src="/draft2/klanten/gate.js?v=20261211a" data-hash="54e6cd690c42a6bbbff25e40e3af13c9d6eb94409af281c99e4383cbee5d6ac7" data-title="Klantverhaal Oedipus"></script>
 <title>Klantverhaal Oedipus</title>
-<meta name="description" content="Klantverhaal Oedipus Brewing als slider: van een volle aansluiting naar slim aansturen wat er al stond.">
+<meta name="description" content="Klantverhaal Oedipus Brewing als slider: hoe Oedipus Brewing met SAMBA.Energy meer brouwt op eigen zon en goedkope stroom.">
 <link rel="icon" type="image/png" href="/images/cases/samba-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&family=Roboto+Mono:wght@600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/draft2/klanten/oedipus.css?v=20261201a">
-<link rel="stylesheet" href="/draft2/klanten/plant.css?v=20261210e">
-<link rel="stylesheet" href="/draft2/klanten/slider.css?v=20261210g">
+<link rel="stylesheet" href="/draft2/klanten/oedipus.css?v=20261211a">
+<link rel="stylesheet" href="/draft2/klanten/plant.css?v=20261211a">
+<link rel="stylesheet" href="/draft2/klanten/slider.css?v=20261211a">
 <link rel="stylesheet" href="/draft2/klanten/footer.css?v=20261201c">
 </head>
 <body class="sl">
@@ -25,11 +27,13 @@
 </nav>
 <div class="st-progress" aria-hidden="true"></div>
 
-<!-- Het vaste beeld achter de slides: foto's of het fabriekje -->
+<!-- Het vaste beeld achter de slides: foto's, het fabriekje of allebei (fabriekje op een gedimde foto) -->
 <div class="stage" aria-hidden="true">
     <div class="stage-photo is-on" data-photo="start"><img src="/images/cases/oedipus/start-gevel.jpg" alt=""></div>
-    <div class="stage-photo" data-photo="brouwhal"><img data-src="/images/cases/oedipus/brouwhal.jpg" alt=""></div>
+    <div class="stage-photo" data-photo="brouwerij"><img data-src="/images/cases/oedipus/brouwerij.jpg" alt=""></div>
+    <div class="stage-photo" data-photo="tanks"><img data-src="/images/cases/oedipus/brouwhal-tanks.jpg" alt=""></div>
     <div class="stage-photo" data-photo="dakraam"><img data-src="/images/cases/oedipus/dakraam-fusten.jpg" alt=""></div>
+    <div class="stage-photo" data-photo="samba"><img data-src="/images/cases/oedipus/samba-breed.jpg" alt=""></div>
     <div class="stage-photo" data-photo="hlt"><img data-src="/images/cases/oedipus/app-boilervaten.jpg" alt=""></div>
     <div class="stage-photo" data-photo="chiller"><img data-src="/images/cases/oedipus/app-proceskoeling.jpg" alt=""></div>
     <div class="stage-photo" data-photo="compressor"><img data-src="/images/cases/oedipus/app-compressor.jpg" alt="" style="object-position:35% center"></div>
@@ -40,37 +44,43 @@
     <div class="stage-graph"></div>
 </div>
 
+<!-- Dezelfde teksten en animaties als optie A, als slides -->
 <main class="slides">
 
-    <!-- 0. Titel -->
+    <!-- Titel, met de drie resultaten (zoals bovenaan in A) -->
     <section class="slide on-photo" data-photo="start" data-title="Hop, mout, water en zon">
         <div class="sl-hero">
-            <span class="kicker">Klantverhaal · Brouwerij · Food</span>
+            <span class="hero-sector">Food</span>
+            <span class="hero-type">Brouwerij</span>
             <h1>Hop, mout, water en zon</h1>
             <p class="lead">Hoe Oedipus Brewing met SAMBA.Energy meer brouwt op eigen zon én goedkope stroom</p>
+            <div class="sl-kpis" aria-label="Resultaat">
+                <article><h4>Kostenbesparing</h4><b>35%</b><p>lagere energiekosten</p></article>
+                <article><h4>CO₂-reductie</h4><b>20–35 ton</b><p>per jaar vermeden</p></article>
+                <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Met SAMBA's flex aansturing</p></article>
+            </div>
             <div class="sl-meta"><img src="/images/cases/oedipus-logo.png" alt="Logo Oedipus Brewing"><span>4 min lezen · scroll of swipe</span></div>
         </div>
     </section>
 
-    <!-- WIE, met klantprofiel -->
-    <section class="slide" data-state="wie" data-title="Oedipus Brewing">
+    <!-- WIE, met klantprofiel, op de foto van de brouwerij -->
+    <section class="slide on-photo" data-photo="brouwerij" data-title="Oedipus Brewing">
         <div class="sl-card">
             <span class="chapter">WIE</span>
             <h2>Oedipus Brewing</h2>
+            <p>Bij Oedipus draait alles om ambacht en creativiteit, wat je terugziet in de spetterende designs en gedurfde, funky smaken. Kortom, een speelse plek voor liefhebbers van avontuur, cultuur en bier.</p>
             <dl class="sl-profile" aria-label="Klantprofiel">
-                <div><dt>Bedrijf</dt><dd>Brouwerij met restaurant, bar, winkel en evenementenlocatie</dd></div>
+                <div class="sl-wide-dd"><dt>Bedrijf</dt><dd>Bierbrouwerij met restaurant, bar, winkel en evenementenlocatie</dd></div>
                 <div><dt>Locatie</dt><dd>Amsterdam-Noord</dd></div>
-                <div class="sl-wide-dd"><dt>Situatie</dt><dd>50 kWp zonnesysteem, kleinverbruik, inmiddels grootverbruik</dd></div>
+                <div><dt>Situatie</dt><dd>Grootverbruik<br>50 kWp zonnesysteem</dd></div>
                 <div class="sl-wide-dd"><dt>Implementatie</dt><dd>Flex aansturing van 7 apparaten en zonnesysteem</dd></div>
-                <div class="sl-wide-dd"><dt>Advies</dt><dd>50%–150% extra zonnepanelen, 50–200 kWh batterij in combinatie met genset als back-up, flexibel contract met netbeheerder</dd></div>
+                <div class="sl-wide-dd"><dt>Advies</dt><dd>50%–150% extra zonnepanelen<br>50–200 kWh batterij in combinatie met genset als back-up<br>Flexibel contract met netbeheerder</dd></div>
             </dl>
-            <p>Het Amsterdamse Oedipus staat bekend om ambacht en creativiteit, met spetterende designs en gedurfde, funky smaken.</p>
-            <p>Binnen de muren van Oedipus huizen naast de brouwerij een restaurant, een bar, een winkel en een evenementenlocatie. Een plek om samen te komen, op avontuur te gaan en jezelf te uiten.</p>
         </div>
     </section>
 
-    <!-- PROBLEEM -->
-    <section class="slide" data-state="krap" data-title="Veel stroomverbruik als de zon niet meer schijnt">
+    <!-- VRAAGSTUK: het fabriekje (aansluiting bijna vol, wisselt met de vraag) op de gedimde foto van de brouwhal -->
+    <section class="slide" data-state="krap" data-photo="tanks" data-art="small" data-title="Veel stroomverbruik als de zon niet meer schijnt">
         <div class="sl-card">
             <span class="chapter">VRAAGSTUK</span>
             <h2>Veel stroomverbruik als de zon niet meer schijnt</h2>
@@ -80,43 +90,38 @@
         </div>
     </section>
 
-    <!-- EERST METEN -->
+    <!-- ENERGIESCAN: meten is weten -->
     <section class="slide" data-state="meten" data-title="Meten is weten">
         <div class="sl-card">
-            <span class="chapter">EERST METEN</span>
+            <span class="chapter">ENERGIESCAN</span>
             <h2>Meten is weten</h2>
-            <p>De Slim met Energie Deep Dive is onze energiescan: we brengen de huidige situatie uitgebreid in kaart en adviseren met een rapport over bespaarmogelijkheden.</p>
-            <p>In het voorjaar van 2026 deden we de Deep Dive bij Oedipus. De apparaten die het meeste verbruiken, hebben we uitvoerig doorgemeten.</p>
-            <div class="sl-cap">Wat we vonden: meer ruimte dan gedacht om het verbruik te spreiden</div>
+            <p class="sl-intro">Samen met het team van Oedipus keken we naar het brouwproces: alles wat ervoor nodig is om een biertje te maken.</p>
+            <p>De grootste verbruikers hebben we uitvoerig doorgemeten. Er bleek veel ruimte om het verbruik te spreiden, zodat Oedipus binnen de netlimiet blijft en stroom gebruikt als die het goedkoopst is.</p>
         </div>
     </section>
 
-    <!-- ONS ADVIES: vier naast elkaar, op wit -->
-    <section class="slide on-plain" data-title="Ons advies">
-        <div class="sl-card sl-wide">
-            <span class="chapter">EERST METEN</span>
-            <h2>Ons advies</h2>
-            <div class="sl-advice">
-                <article>
-                    <span class="sl-num">1</span>
-                    <h3>Flex asset optimalisatie</h3>
+    <!-- ONS ADVIES: openklappen toont het advies in het fabriekje (zoals in A); advies 1 staat open -->
+    <section class="slide" data-state="meten" data-art="small" data-title="Ons advies">
+        <div class="sl-card">
+            <span class="chapter">ENERGIESCAN</span>
+            <h2>Ons advies in een gepersonaliseerd rapport</h2>
+            <div class="sl-adv">
+                <details data-show="sturing limiet" open>
+                    <summary><span class="num">1</span><h3>Flex asset optimalisatie</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
                     <p>60% van het verbruik slim sturen op basis van eigen zon en goedkope marktprijs. Een grid limiter bewaakt daarbij de netaansluiting. Binnen 1 jaar terugverdiend.</p>
-                </article>
-                <article>
-                    <span class="sl-num">2</span>
-                    <h3>50 tot 150% extra zonnepanelen</h3>
+                </details>
+                <details data-show="adv-zon">
+                    <summary><span class="num">2</span><h3>50 tot 150% extra zonnepanelen</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
                     <p>Samen met flexibel aansturen leveren extra zonnepanelen 10 tot 15 ton extra CO₂-reductie op. Binnen 4 tot 5 jaar terugverdiend.</p>
-                </article>
-                <article>
-                    <span class="sl-num">3</span>
-                    <h3>Batterij: nog even niet</h3>
+                </details>
+                <details data-show="adv-batt adv-backup">
+                    <summary><span class="num">3</span><h3>Batterij: nog even niet</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
                     <p>Door flexibel aansturen voorkomt Oedipus de noodzaak voor een dure batterij. Op termijn de stap naar energieonafhankelijkheid, al gedimensioneerd voor back-up.</p>
-                </article>
-                <article>
-                    <span class="sl-num">4</span>
-                    <h3>Extra winst en flexibiliteit</h3>
+                </details>
+                <details data-show="adv-flex">
+                    <summary><span class="num">4</span><h3>Extra winst en flexibiliteit</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
                     <p>Op vaste uren of op verzoek minder stroom afnemen, tegen een vergoeding per kW. Zo is verdere besparing en ruimte binnen de netaansluiting mogelijk.</p>
-                </article>
+                </details>
             </div>
         </div>
     </section>
@@ -132,76 +137,63 @@
         </div>
     </section>
 
-    <!-- IMPLEMENTATIE: het fabriekje wisselt tussen sturing en grid limiter -->
-    <section class="slide" data-cycle="sturing limiet" data-title="Slim aansturen wat er al stond">
-        <div class="sl-card">
+    <!-- IMPLEMENTATIE: de drie cijfers en de korte uitleg, op de foto van de SAMBA-kast -->
+    <section class="slide on-photo" data-photo="samba" data-title="Slim aansturen met flex vermogen">
+        <div class="sl-card sl-impl">
             <span class="chapter">IMPLEMENTATIE</span>
-            <h2>Slim aansturen wat er al stond</h2>
-            <p>De winst zit in apparaten die er al stonden. Dankzij het Energie- en Asset Management Systeem van SAMBA.Energy gaan die nu aan wanneer stroom goedkoop is of de zon volop schijnt.</p>
-            <p>Elk apparaat krijgt zijn eigen regel. SIMBA, het forecast-algoritme van SAMBA.Energy, zoekt per apparaat het beste moment.</p>
-            <p>Ondertussen houdt de grid limiter de aansluiting in de gaten. Komt het verbruik in de buurt van de grens, dan wacht eerst wat kan wachten, zoals het laden van de heftrucks. Zo blijft de brouwerij binnen de netlimiet, met een lagere piek.</p>
-            <div class="sl-cap"><span class="cap" data-cap="sturing">In beeld: SIMBA stuurt op zon en prijs</span><span class="cap" data-cap="limiet">In beeld: grid limiter bewaakt netaansluiting</span></div>
+            <h2>Slim aansturen met flex vermogen</h2>
+            <div class="sl-kpis">
+                <article><h4>Slimme aansturing</h4><b>7</b><p>flex assets</p></article>
+                <article><h4>Flexibel vermogen</h4><b>tot 70 kW</b><p>60% van het verbruik</p></article>
+                <article><h4>Meer zon benut</h4><b>61% &rarr; 90%</b><p>Met SAMBA's flex aansturing</p></article>
+            </div>
+            <p class="sl-intro">SIMBA, het forecast-algoritme van SAMBA.Energy, zet de grootste verbruikers aan als de zon schijnt of stroom goedkoop is. De grid limiter bewaakt ondertussen de aansluiting: wat geen haast heeft, wacht even.</p>
         </div>
     </section>
 
-    <!-- PER APPARAAT: foto en kort wat SAMBA doet -->
+    <!-- PER APPARAAT: foto met de uitleg in een zwart vak (zoals in A) -->
     <section class="slide on-photo" data-photo="hlt" data-title="Boilervaten">
-        <div class="sl-card">
+        <div class="sl-card sl-dark">
             <span class="chapter">PER APPARAAT</span>
             <h3>Boilervaten</h3>
-            <p>SAMBA warmt het water op als er zonnestroom over is of stroom goedkoop is, vaak in het weekend. Op tijd warm voor de volgende brouwdag.</p>
             <span class="kw">28 kW</span>
+            <p>SAMBA warmt het water op als er zonnestroom over is of stroom goedkoop is, vaak in het weekend. Op tijd voor de volgende brouwdag.</p>
         </div>
     </section>
 
     <section class="slide on-photo" data-photo="chiller" data-title="Proceskoeling">
-        <div class="sl-card">
+        <div class="sl-card sl-dark">
             <span class="chapter">PER APPARAAT</span>
             <h3>Proceskoeling</h3>
-            <p>SAMBA laat de doeltemperatuur 1 of 2 graden schuiven. Zo koelt de chiller op goedkope stroom en staat hij niet meer onnodig aan.</p>
             <span class="kw">62 kW</span>
+            <p>SAMBA laat de doeltemperatuur 1 of 2 graden schuiven. Zo koelt de chiller op goedkope stroom en staat hij niet meer onnodig aan.</p>
         </div>
     </section>
 
     <section class="slide on-photo" data-photo="compressor" data-title="Aircompressor">
-        <div class="sl-card">
+        <div class="sl-card sl-dark">
             <span class="chapter">PER APPARAAT</span>
             <h3>Aircompressor</h3>
-            <p>SAMBA vult de stikstoftank eens per week, als de zon schijnt.</p>
             <span class="kw">5–9 kW</span>
+            <p>SAMBA vult de stikstoftank eens per week op het goedkoopste moment of als de zon schijnt.</p>
         </div>
     </section>
 
     <section class="slide on-photo" data-photo="heftrucks" data-title="Heftruckladers">
-        <div class="sl-card">
+        <div class="sl-card sl-dark">
             <span class="chapter">PER APPARAAT</span>
             <h3>Heftruckladers</h3>
-            <p>SAMBA laadt de heftrucks op de goedkoopste momenten. Raakt de aansluiting vol, dan wachten ze als eerste.</p>
             <span class="kw">2–5 kW</span>
+            <p>Met de slimme planning laadt SAMBA de heftrucks op de goedkoopste momenten, precies vol voordat ze weer nodig zijn.</p>
         </div>
     </section>
 
     <section class="slide on-photo" data-photo="koelcellen" data-title="Koelcellen">
-        <div class="sl-card">
+        <div class="sl-card sl-dark">
             <span class="chapter">PER APPARAAT</span>
             <h3>Koelcellen</h3>
-            <p>SAMBA zet de koelcellen tijdens de duurste uren even uit.</p>
             <span class="kw">10 kW</span>
-        </div>
-    </section>
-
-    <!-- RESULTAAT: op wit, zwarte vakken -->
-    <section class="slide on-plain" data-title="Wat het oplevert">
-        <div class="sl-card sl-wide">
-            <span class="chapter">RESULTAAT</span>
-            <h2>Wat het oplevert</h2>
-            <div class="sl-res">
-                <article><h4>Flexibel vermogen</h4><b>tot 70 kW</b><p>verdeeld over 10 slim gestuurde apparaten</p></article>
-                <article><h4>Meer zon benut</h4><b>61% &rarr; 90%</b><p>zelfconsumptie met 27 kWp extra, zonder en met SAMBA.Energy</p></article>
-                <article><h4>Kostenbesparing</h4><b>35%</b><p>lagere energiekosten</p></article>
-                <article><h4>CO₂-reductie</h4><b>20–35 ton</b><p>per jaar vermeden</p></article>
-                <article><h4>Terugverdiend</h4><b>&lt; 1 jaar</b><p>Met SAMBA's flex aansturing</p></article>
-            </div>
+            <p>SAMBA zet de koelcellen tijdens de duurste uren even uit.</p>
         </div>
     </section>
 
@@ -251,7 +243,7 @@
 <nav class="sl-dots" aria-label="Slides"></nav>
 <button type="button" class="sl-next" aria-label="Volgende slide"><span>Volgende</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6 L8 11 L13 6"/></svg></button>
 
-<script src="/draft2/klanten/plant.js?v=20261210e"></script>
-<script src="/draft2/klanten/slider.js?v=20261201d"></script>
+<script src="/draft2/klanten/plant.js?v=20261211a"></script>
+<script src="/draft2/klanten/slider.js?v=20261211a"></script>
 </body>
 </html>
