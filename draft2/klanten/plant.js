@@ -160,7 +160,9 @@
         var pills = '';
         pills += pill('spits', PX, 160, 'SPITS AAN HET EIND VAN DE DAG');
         /* aansluiting bijna vol: groter, midden tussen bovenrand (y 97) en de mast (in stand krap ~y 267) */
-        pills += pill('krap', PX, 188, 'AANSLUITING BIJNA VOL', 'pill-warn pill-big');
+        pills += pill('krap', PX, 188, 'AANSLUITING BIJNA VOL?', 'pill-warn pill-big');
+        /* wisselt om en om met 'aansluiting bijna vol?' (zie alt in stand krap) */
+        pills += pill('duurzaam', PX, 188, 'WAT ZIJN NU DE BESTE MANIEREN OM TE VERDUURZAMEN?', 'pill-big');
         /* deep dive: groter, midden tussen bovenrand (y 97) en de tekst 'Zonnesysteem' (in stand meten ~y 281) */
         pills += pill('inkaart', PX, 195, 'RESULTATEN SLIM MET ENERGIE DEEP DIVE', 'pill-big');
         /* adviezen bij Meten is weten: per opengeklapt advies een eigen stand */
@@ -300,7 +302,7 @@
         /* het vraagstuk: de aansluiting komt dicht bij de grens (oranje, nooit eroverheen). Op de plek van de
            apparaten grijze vraagtekens; als de piek omhoog gaat poppen ze oranje op. Alleen de aansluitingsbalk;
            de balk uit het net / eigen opwek staat (stil) bij de energiescan. */
-        krap: S({ devs: 0, names: 0, wires: 1, net: 0, qdevs: 1, peak: 1, cable: 14, warn: 1, gauge: 1, tags: ['krap'] }),
+        krap: S({ devs: 0, names: 0, wires: 1, net: 0, qdevs: 1, peak: 1, cable: 14, warn: 1, gauge: 1, tags: ['krap'], alt: ['krap', 'duurzaam'] }),
         /* meten is weten: alleen de apparaten en hun vermogen */
         /* met de vaste balk uit het net / eigen opwek: wat de meting liet zien (staat stil) */
         meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', meter: 0.8, keepCenter: 1, tags: ['inkaart', 'zonsys'], stagger: true }),
@@ -376,6 +378,7 @@
         el.mfill.style.transformOrigin = '230px 1039px';
 
         function op(node, v, delay) { if (!node) return; node.style.transitionDelay = (delay || 0) + 's'; node.style.opacity = v; }
+        var altTimer = null;
         var COL = { net: '#00BCD4', zon: '#EEFF41', mix: '#FBFBFB', grey: '#6E6E6E', accu: '#6FD3A0' };
 
         this.set = function (name) {
@@ -461,6 +464,12 @@
                 if (id.indexOf('wacht-') === 0) return;
                 op(t, c.tags && c.tags.indexOf(id) >= 0 ? 1 : 0, c.tags && c.tags.indexOf(id) >= 0 ? 0.4 : 0);
             });
+            /* alt: twee pillen om en om op dezelfde plek; de eerste staat in tags */
+            clearInterval(altTimer); altTimer = null;
+            if (c.alt) {
+                var pa = q('[data-tag="' + c.alt[0] + '"]'), pb = q('[data-tag="' + c.alt[1] + '"]'), k = 0;
+                altTimer = setInterval(function () { k = 1 - k; op(k ? pa : pb, 0); op(k ? pb : pa, 1, 0.45); }, 3500);
+            }
         };
     }
 
