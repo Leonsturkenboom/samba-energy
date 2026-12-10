@@ -354,11 +354,21 @@
         var svg = root.querySelector('svg');
         function q(c) { return svg.querySelector(c); }
         function qa(c) { return Array.prototype.slice.call(svg.querySelectorAll(c)); }
-        /* pillen op maat van hun tekst */
-        qa('.fx-tag').forEach(function (g) {
-            var t = g.querySelector('text'), r = g.querySelector('rect'), w = t.getComputedTextLength() + 40;
-            r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (parseFloat(t.getAttribute('x')) - w / 2).toFixed(1));
-        });
+        /* pillen op maat van hun tekst. Is de tekening nog verborgen (bijvoorbeeld achter het
+           inlogscherm), dan meet alles 0: dan bij de eerstvolgende stand opnieuw meten */
+        var pillsOk = false;
+        function fitPills() {
+            var ok = true;
+            qa('.fx-tag').forEach(function (g) {
+                var t = g.querySelector('text'), r = g.querySelector('rect');
+                if (!t || !r) return;
+                var len = t.getComputedTextLength(); if (!len) ok = false;
+                var w = len + 40;
+                r.setAttribute('width', w.toFixed(1)); r.setAttribute('x', (parseFloat(t.getAttribute('x')) - w / 2).toFixed(1));
+            });
+            pillsOk = ok;
+        }
+        fitPills();
         var el = {
             root: q('.fx-root'), probes: qa('.fx-probe'), qds: qa('.fx-qd .qd'),
             hall: q('.fx-hall'), mast: q('.fx-mast'), panels: qa('.fx-panels .panel'), xpanels: qa('.fx-xpanels .panel'), xg: q('.fx-xpanels'),
@@ -382,6 +392,7 @@
         var COL = { net: '#00BCD4', zon: '#EEFF41', mix: '#FBFBFB', grey: '#6E6E6E', accu: '#6FD3A0' };
 
         this.set = function (name) {
+            if (!pillsOk) fitPills();
             var c = STATES[name] || {};
             var stag = !!c.stagger;
             op(el.hall, c.hall ? 1 : 0); op(el.beer, c.beer ? 1 : 0);
