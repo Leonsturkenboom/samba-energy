@@ -1,6 +1,7 @@
 /* ========================================
    Eenvoudig inlogscherm voor een klantverhaal (draft).
-   <script src="/draft2/klanten/gate.js" data-hash="..." data-title="..."></script> bovenin <head>.
+   <script src="/draft2/klanten/gate.js" data-hash="..." data-title="..." data-after="/draft/"></script> bovenin <head>.
+   data-after: na het inloggen naar die pagina (de startpagina), zodat die ook bekeken wordt.
    data-hash = sha256 van "naam:wachtwoord" (naam in kleine letters). Het wachtwoord staat zo
    nergens leesbaar in de code. Let op: dit houdt alleen nieuwsgierigen tegen; de pagina zelf
    en de foto's blijven via de broncode en de (openbare) repo bereikbaar.
@@ -9,6 +10,7 @@
     var me = document.currentScript;
     var HASH = me && me.getAttribute('data-hash');
     var TITLE = (me && me.getAttribute('data-title')) || 'Klantverhaal';
+    var AFTER = me && me.getAttribute('data-after');
     var KEY = 'samba-gate';
     if (!HASH) return;
     try { if (localStorage.getItem(KEY) === HASH) return; } catch (e) { /* geen opslag: gewoon inloggen */ }
@@ -67,6 +69,8 @@
             sha256(name + ':' + pass).then(function (h) {
                 if (h !== HASH) { err.textContent = 'Naam of wachtwoord klopt niet.'; form.password.value = ''; form.password.focus(); return; }
                 try { localStorage.setItem(KEY, HASH); } catch (e2) { /* alleen deze keer */ }
+                /* altijd vers laden op de startpagina: dan bouwt die op als bij een gewoon bezoek */
+                if (AFTER) { location.href = AFTER; return; }
                 unlock(gate);
             });
         });
