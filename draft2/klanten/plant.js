@@ -145,8 +145,7 @@
         s += '<text class="fx-note note-sun" data-tag="kwp" x="615" y="262" text-anchor="middle">50 kWp</text>';
         s += lines('zonsys', 615, 212, ['Zonnesysteem', '50 kWp'], 'note-sun');
         s += '<text class="fx-note note-sun" data-tag="xkwp" x="615" y="232" text-anchor="middle">+ 27–74 kWp</text>';
-        /* back-up: kruis door de netaansluiting, label onder de batterij */
-        s += '<text class="fx-x" data-tag="outage" x="165" y="470" text-anchor="middle">✕</text>';
+        /* batterij: label onder de batterij (geen kruis door het net meer) */
         s += lines('batt-backup', 120, 838, ['Batterij', 'met genset', 'als back-up'], 'note-batt');
         /* flexcontract: de afgesproken grens en de vergoeding */
         s += '<text class="fx-note note-sun" data-tag="flexgrens" x="776" y="1016" text-anchor="middle">AFSPRAAK</text>';
@@ -166,6 +165,7 @@
         pills += pill('inkaart', PX, 195, 'RESULTATEN SLIM MET ENERGIE DEEP DIVE', 'pill-big');
         /* adviezen bij Meten is weten: per opengeklapt advies een eigen stand */
         pills += pill('meerzon', PX, 178, 'MEER ZONNEPANELEN', 'pill-big');
+        pills += pill('klaar', PX, 178, 'BATTERIJ STAAT KLAAR', 'pill-big');
         pills += pill('backup', PX, 178, 'STROOMUITVAL: DE BATTERIJ NEEMT OVER', 'pill-warn pill-big');
         pills += pill('flexc', PX, 178, 'FLEXCONTRACT MET DE NETBEHEERDER', 'pill-big');
         pills += pill('flex', PX, 160, 'FLEXIBEL VERMOGEN 45 TOT 71 KW');
@@ -178,7 +178,7 @@
         s += '<g class="fx-meter"><text class="m-net" x="230" y="1016">UIT HET NET</text><text class="m-sun" x="1010" y="1016" text-anchor="end">EIGEN OPWEK</text>' +
             '<rect class="m-own" x="230" y="1026" width="780" height="26" rx="13"/><rect class="m-fill" x="230" y="1026" width="780" height="26" rx="13"/></g>';
         /* de aansluiting met de grens (grid limiter); de grens op 95% van de balk */
-        s += '<g class="fx-gauge"><text class="m-net" x="230" y="1016">AANSLUITING</text><text class="g-lbl" x="971" y="1016" text-anchor="middle">GRENS</text>' +
+        s += '<g class="fx-gauge"><text class="m-net" x="230" y="1016">AANSLUITING<tspan class="g-safe"> BEWAAKT</tspan></text><text class="g-lbl" x="971" y="1016" text-anchor="middle">GRENS</text>' +
             '<rect class="g-bg" x="230" y="1026" width="780" height="26" rx="13"/><rect class="g-fill" x="230" y="1026" width="780" height="26" rx="13"/>' +
             '<path class="g-limit" d="M971 1020 V1058"/></g>';
         s += charts();
@@ -306,7 +306,11 @@
         meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', meter: 0.8, keepCenter: 1, tags: ['inkaart', 'zonsys'], stagger: true }),
         /* de vier adviezen (Meten is weten, advies openklappen) */
         'adv-zon': sturing({ xpanels: 1, zonW: 12, net: 0.08, meter: 0.15, tags: ['kwp', 'xkwp', 'meerzon'] }),
-        'adv-batt': sturing({ batt: 'solid', mastO: 0.3, cable: 0, net: 0, zon: 0, tint: 'accu', focus: ['chiller', 'koel'], meter: null, chip: 1, tags: ['backup', 'outage', 'batt-backup'] }),
+        /* advies batterij (nog even niet), twee standen om en om: de aansluiting blijft door de sturing ruim
+           onder de grens (blauwe balk, bewaakt) en de batterij staat stil klaar; bij stroomuitval neemt hij
+           koeling en koelcellen over */
+        'adv-batt': sturing({ batt: 'solid', battIdle: 1, cable: 18, gauge: 1, safe: 1, meter: null, tags: ['klaar', 'batt-backup'] }),
+        'adv-backup': sturing({ batt: 'solid', holdBar: 1, mastO: 0.3, cable: 0, net: 0, zon: 0, tint: 'accu', focus: ['chiller', 'koel'], meter: null, chip: 1, tags: ['backup', 'batt-backup'] }),
         'adv-flex': sturing({ cable: 22, gauge: 1, flexLimit: 1, meter: null, wait: ['laad', 'pers'], tags: ['flexc', 'flexgrens', 'flexfee'] }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
         sturing: sturing({ tags: ['kwp', 'sturing'], stagger: true }),
@@ -405,7 +409,8 @@
             });
             /* verticaal centreren: zonder balken of grafiekje onderin zakt de tekening wat */
             /* keepCenter (meten): de tekening blijft staan waar hij stond; de balk past er nog net onder */
-            var bottom = c.keepCenter ? 930 : c.chart ? 1100 : (c.gauge && c.meter != null) ? 1082 : (c.gauge || c.meter != null) ? 1052 : 930;
+            /* holdBar: geen balk, maar de tekening blijft staan alsof er één is (wisselstand zonder sprong) */
+            var bottom = c.keepCenter ? 930 : c.chart ? 1100 : (c.gauge && c.meter != null) ? 1082 : (c.gauge || c.meter != null || c.holdBar) ? 1052 : 930;
             el.root.style.transform = 'translateY(' + (c.devs || c.qdevs ? Math.round(617 - (134 + bottom) / 2) : 0) + 'px)';
             /* aansluiting en balk tegelijk: de aansluiting iets omhoog, de balk eronder */
             var both = !!c.gauge && c.meter != null;
@@ -438,7 +443,7 @@
                 if (c.focusNet) { netO = c.focusNet.indexOf(l.id) >= 0 ? 1 : 0.55; zonO = 0; }
                 op(el.fpath.net[l.id], c.devs ? netO : 0, d);
                 op(el.fpath.zon[l.id], c.devs ? zonO : 0, d);
-                op(el.fpath.accu[l.id], batt === 'solid' && c.devs && foc ? 0.55 : 0, d);
+                op(el.fpath.accu[l.id], batt === 'solid' && !c.battIdle && c.devs && foc ? 0.55 : 0, d);
             });
             el.flows.net.style.strokeWidth = (c.netW || 9) + 'px';
             el.flows.zon.style.strokeWidth = (c.zonW || 9) + 'px';
@@ -449,6 +454,7 @@
             op(el.gauge, c.gauge ? 1 : 0);
             el.gauge.classList.toggle('is-on', !!c.gauge);
             el.gauge.classList.toggle('is-flex', !!c.flexLimit);
+            el.gauge.classList.toggle('is-safe', !!c.safe);
             el.charts.forEach(function (g) { op(g, g.getAttribute('data-chart') === c.chart ? 1 : 0, g.getAttribute('data-chart') === c.chart ? 0.3 : 0); });
             el.tags.forEach(function (t) {
                 var id = t.getAttribute('data-tag');
@@ -459,7 +465,7 @@
     }
 
     /* ---------- Wisselende standen: om de paar seconden de volgende ---------- */
-    var HOLD = { sturing: 5200, limiet: 6800 };
+    var HOLD = { sturing: 5200, limiet: 6800, 'adv-batt': 6800, 'adv-backup': 5200 };
     function cycle(plant, list, onChange) {
         var i = 0, timer = null;
         function step() {
