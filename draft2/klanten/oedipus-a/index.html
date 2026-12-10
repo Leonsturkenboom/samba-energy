@@ -86,10 +86,10 @@ figcaption b { color: var(--dark); }
 
 .spread { clear: both; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 44px; align-items: start; margin: 44px 0; }
 
-/* vraagstuk: de vraag van Oedipus als blok met een gele streep */
-.vraag { margin: 8px 0 22px; padding: 18px 22px; border-left: 6px solid var(--yellow); border-radius: 0 14px 14px 0; background: #FFFFFF; box-shadow: 0 6px 20px rgba(33, 33, 33, 0.06); }
-.vraag h3 { margin: 0 0 8px !important; font-family: var(--mono); font-size: 0.78rem !important; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
-.vraag p { margin: 0 !important; font-size: 1.12rem !important; line-height: 1.6 !important; font-weight: 500; }
+/* vraagstuk: de vraag van Oedipus als quote, zwart met een gele titel */
+.vraag { margin: 8px 0 22px; padding: 20px 24px 22px; border-radius: 16px; background: var(--dark); color: var(--white); }
+.vraag h3 { margin: 0 0 10px !important; font-family: var(--mono); font-size: 0.78rem !important; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--logo-yellow); }
+.vraag p { margin: 0 !important; font-size: 1.14rem !important; line-height: 1.6 !important; font-weight: 400; }
 .factbox { margin: 0 0 34px; padding: 20px 24px 22px; border-radius: 16px; background: var(--dark); color: var(--white); }
 .factbox h4 { margin: 0 0 14px; font-family: var(--mono); font-size: 0.74rem; letter-spacing: 2px; color: var(--logo-yellow); }
 .factbox dl { margin: 0; display: grid; grid-template-columns: 1.4fr 1fr 1.6fr; gap: 14px 28px; font-size: 1rem; line-height: 1.4; }
@@ -267,10 +267,10 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <div class="spread">
             <div>
                 <p class="a-intro">Oedipus heeft 50 kWp zonnepanelen op het dak en een vast energiecontract. Het verbruik piekte in de namiddag, als de zon al zakte, en kwam dan dicht bij de grens van de netaansluiting.</p>
-                <aside class="vraag" aria-label="De vraag van Oedipus">
+                <blockquote class="vraag">
                     <h3>De vraag van Oedipus</h3>
-                    <p>Hoe verduurzamen we verder en besparen we op energiekosten, binnen de ruimte die onze aansluiting biedt? Een batterij leek de logische stap. Maar is dat de beste keuze, en hoe groot moet die dan zijn?</p>
-                </aside>
+                    <p>“Op drukke momenten zat onze aansluiting bijna vol. Daarom dachten we aan een batterij. Maar is dat de beste keuze, en hoe groot moet die dan zijn? En hoe kunnen we tegelijk verder verduurzamen?”</p>
+                </blockquote>
                 <p>Om dat goed te beantwoorden, keken we eerst naar wat er al stond.</p>
             </div>
             <figure><div class="plant" data-state="krap"></div></figure>
@@ -419,7 +419,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     </div>
 </footer>
 
-<script src="/draft2/klanten/plant.js?v=20261203v"></script>
+<script src="/draft2/klanten/plant.js?v=20261210b"></script>
 <script>
     (function () {
         var bar = document.querySelector('.st-progress');

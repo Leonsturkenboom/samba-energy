@@ -288,11 +288,12 @@
         spits: S({ panels: 0.25, hot: 1, netW: 12, focusNet: ['hlt', 'keuken'], meter: 1, tags: ['conn1', 'spits'] }),
         vraag: S({ zon: 0.55, exp: 0.6, meter: 0.72, ghostCable: 1, batt: 'ghost', xpanels: 'ghost', tags: ['conn1', 'kwp', 'q-cable', 'q-batt', 'q-panels'] }),
         /* het vraagstuk: de aansluiting komt dicht bij de grens (oranje, nooit eroverheen). Op de plek van de
-           apparaten grijze vraagtekens; als de piek omhoog gaat poppen ze oranje op en wordt het gele deel van
-           de balk (eigen opwek) kleiner. Zie .is-peak en .is-sync in plant.css: hetzelfde ritme (5 s) als de oranje balk. */
-        krap: S({ devs: 0, names: 0, wires: 1, net: 0, qdevs: 1, peak: 1, cable: 14, warn: 1, gauge: 1, meter: 0.8, tags: ['krap'] }),
+           apparaten grijze vraagtekens; als de piek omhoog gaat poppen ze oranje op. Alleen de aansluitingsbalk;
+           de balk uit het net / eigen opwek staat (stil) bij de energiescan. */
+        krap: S({ devs: 0, names: 0, wires: 1, net: 0, qdevs: 1, peak: 1, cable: 14, warn: 1, gauge: 1, tags: ['krap'] }),
         /* meten is weten: alleen de apparaten en hun vermogen */
-        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', tags: ['inkaart', 'zonsys'], stagger: true }),
+        /* met de vaste balk uit het net / eigen opwek: wat de meting liet zien (staat stil) */
+        meten: S({ kw: 1, net: 0.5, zon: 0.55, tint: 'mix', meter: 0.8, keepCenter: 1, tags: ['inkaart', 'zonsys'], stagger: true }),
         ruimte: S({ net: 0.5, zon: 0.55, tint: 'flex', chart: 'dyn', tags: ['kwp'] }),
         sturing: sturing({ tags: ['kwp', 'sturing'], stagger: true }),
         /* apparaat aangewezen (data-hover): gelijk aan sturing, alleen dat apparaat uitgelicht (geen grafiekje) */
@@ -389,7 +390,8 @@
                 b.style.animationDelay = c.measure ? d + 's, ' + (d + 0.7) + 's' : '';
             });
             /* verticaal centreren: zonder balken of grafiekje onderin zakt de tekening wat */
-            var bottom = c.chart ? 1100 : (c.gauge && c.meter != null) ? 1082 : (c.gauge || c.meter != null) ? 1052 : 930;
+            /* keepCenter (meten): de tekening blijft staan waar hij stond; de balk past er nog net onder */
+            var bottom = c.keepCenter ? 930 : c.chart ? 1100 : (c.gauge && c.meter != null) ? 1082 : (c.gauge || c.meter != null) ? 1052 : 930;
             el.root.style.transform = 'translateY(' + (c.devs || c.qdevs ? Math.round(617 - (134 + bottom) / 2) : 0) + 'px)';
             /* aansluiting en balk tegelijk: de aansluiting iets omhoog, de balk eronder */
             var both = !!c.gauge && c.meter != null;
