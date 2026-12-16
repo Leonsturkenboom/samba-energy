@@ -8,6 +8,9 @@
    ---------------------------------------- */
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
+// data-banner="off" op de script-tag (visitekaartjes /helloAM/ en /helloLNS/): daar geen banner.
+// Zonder keuze blijft alles 'denied'; op de volgende pagina komt de vraag alsnog.
+var sambaConsentBanner = !(document.currentScript && document.currentScript.getAttribute('data-banner') === 'off');
 window.clarity = window.clarity || function(){(window.clarity.q = window.clarity.q || []).push(arguments);};
 
 gtag('consent', 'default', {
@@ -39,7 +42,7 @@ window.sambaConsent = function (state) {
    Zelfde keuze (localStorage 'cookieConsent'), dus één keer kiezen geldt overal.
    ---------------------------------------- */
 document.addEventListener('DOMContentLoaded', function () {
-    if (document.getElementById('cookieBanner')) return;
+    if (!sambaConsentBanner || document.getElementById('cookieBanner')) return;
     try { if (localStorage.getItem('cookieConsent')) return; } catch (e) { return; }
 
     var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
