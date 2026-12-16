@@ -32,3 +32,51 @@ window.sambaConsent = function (state) {
     try { stored = localStorage.getItem('cookieConsent'); } catch (e) {}
     window.sambaConsent(stored === 'accepted' ? 'granted' : 'denied');
 })();
+
+/* ----------------------------------------
+   Banner op pagina's zonder eigen banner (alles behalve de homepage).
+   De homepage heeft #cookieBanner en regelt het zelf in script.js.
+   Zelfde keuze (localStorage 'cookieConsent'), dus één keer kiezen geldt overal.
+   ---------------------------------------- */
+document.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('cookieBanner')) return;
+    try { if (localStorage.getItem('cookieConsent')) return; } catch (e) { return; }
+
+    var en = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var txt = en
+        ? { text: 'We use cookies for analytics and advertising. We only set them after you click Accept.', accept: 'Accept', decline: 'Decline' }
+        : { text: 'We gebruiken cookies voor statistieken en advertenties. Die plaatsen we pas als je op Accepteren klikt.', accept: 'Accepteren', decline: 'Weigeren' };
+
+    var css = document.createElement('style');
+    css.textContent =
+        '.sc-banner{position:fixed;left:0;right:0;bottom:0;z-index:2000;background:rgba(33,33,33,.97);border-top:1px solid rgba(238,255,65,.2);padding:20px 40px;font-family:"IBM Plex Sans",sans-serif;transition:transform .5s ease}' +
+        '.sc-banner.sc-hidden{transform:translateY(100%);pointer-events:none}' +
+        '.sc-content{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}' +
+        '.sc-text{margin:0;flex:1;font-size:.9rem;line-height:1.5;color:rgba(251,251,251,.8)}' +
+        '.sc-buttons{display:flex;gap:12px;flex-shrink:0}' +
+        '.sc-btn{font:600 .85rem "IBM Plex Sans",sans-serif;padding:10px 24px;border-radius:4px;cursor:pointer}' +
+        '.sc-accept{background:#EEFF41;color:#212121;border:none}' +
+        '.sc-decline{background:transparent;color:#FBFBFB;border:1px solid rgba(255,255,255,.3)}' +
+        '@media (max-width:768px){.sc-banner{padding:16px 20px}.sc-content{flex-direction:column;text-align:center}}';
+    document.head.appendChild(css);
+
+    var banner = document.createElement('div');
+    banner.className = 'sc-banner';
+    banner.id = 'sambaConsentBanner';
+    banner.innerHTML =
+        '<div class="sc-content"><p class="sc-text"></p><div class="sc-buttons">' +
+        '<button type="button" class="sc-btn sc-accept"></button>' +
+        '<button type="button" class="sc-btn sc-decline"></button></div></div>';
+    banner.querySelector('.sc-text').textContent = txt.text;
+    banner.querySelector('.sc-accept').textContent = txt.accept;
+    banner.querySelector('.sc-decline').textContent = txt.decline;
+
+    function choose(stored, state) {
+        try { localStorage.setItem('cookieConsent', stored); } catch (e) {}
+        window.sambaConsent(state);
+        banner.classList.add('sc-hidden');
+    }
+    banner.querySelector('.sc-accept').addEventListener('click', function () { choose('accepted', 'granted'); });
+    banner.querySelector('.sc-decline').addEventListener('click', function () { choose('declined', 'denied'); });
+    document.body.appendChild(banner);
+});
