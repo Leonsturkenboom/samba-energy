@@ -87,11 +87,13 @@ function initCookieBanner() {
 
     acceptBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'accepted');
+        if (window.sambaConsent) window.sambaConsent('granted');
         banner.classList.add('hidden');
     });
 
     declineBtn.addEventListener('click', () => {
         localStorage.setItem('cookieConsent', 'declined');
+        if (window.sambaConsent) window.sambaConsent('denied');
         banner.classList.add('hidden');
     });
 }
@@ -170,14 +172,6 @@ const translations = {
         'assets.card7.title': 'Security',
         'assets.card7.headline': 'Asset, Energy & building management in one.',
         'assets.card7.desc': 'Combine building security with asset management in one ecosystem. Our platform offers full flexibility in notifications and alarms.',
-        'success.title': 'SUCCESS',
-        'success.subtitle': 'Discover how we helped other companies',
-        'success.quote1': '"Since using SAMBA we utilize 85% of our own solar generation. The savings are impressive."',
-        'success.role1': 'Director, GreenBuildings BV',
-        'success.quote2': '"The system works fully autonomously. Even during internet outages everything keeps running. Exactly what we were looking for."',
-        'success.role2': 'Facility Manager, TechnoFlex Industries',
-        'success.quote3': '"Thanks to SAMBA we stay below our grid limit and avoid high fines. It paid for itself in 6 months."',
-        'success.role3': 'CEO, EcoLogistics',
         'request.title': 'Discover your savings',
         'request.subtitle': 'With an energy scan we analyse your situation and show how much you can save and how much capacity is left on your grid connection. Request one below and receive a sample report directly in your inbox. Prefer to see our platform first? Book a demo, on-site or online.',
         'request.company': 'Company name *',
@@ -196,7 +190,7 @@ const translations = {
         'request.placeholder.email': 'email@company.com',
         'request.placeholder.phone': '+31 6 12345678',
         'request.placeholder.situation': 'Tell us about your current energy situation, equipment, or specific requirements...',
-        'cookie.text': 'This website uses cookies to improve your experience. By continuing you agree to our cookie policy.',
+        'cookie.text': 'We use cookies for analytics and advertising. We only set them after you click Accept.',
         'cookie.accept': 'Accept',
         'cookie.decline': 'Decline',
         'footer.problem': 'WHY',
@@ -284,14 +278,6 @@ const translations = {
         'assets.card7.title': 'Beveiliging',
         'assets.card7.headline': 'Asset, Energie \u00E9n gebouw management in \u00E9\u00E9n.',
         'assets.card7.desc': 'Combineer gebouwbeveiliging met asset management in \u00e9\u00e9n ecosysteem. Ons platform biedt volledige flexibiliteit in notificaties en alarmen.',
-        'success.title': 'SUCCES',
-        'success.subtitle': 'Ontdek hoe we andere bedrijven hebben geholpen',
-        'success.quote1': '"Sinds SAMBA benutten we 85% van onze eigen zonneopwek. De besparingen zijn indrukwekkend."',
-        'success.role1': 'Directeur, GreenBuildings BV',
-        'success.quote2': '"Het systeem werkt volledig autonoom. Zelfs bij internetuitval blijft alles draaien. Precies wat we zochten."',
-        'success.role2': 'Facility Manager, TechnoFlex Industries',
-        'success.quote3': '"Dankzij SAMBA blijven we onder onze netlimiet en voorkomen we hoge boetes. Het heeft zichzelf in 6 maanden terugverdiend."',
-        'success.role3': 'CEO, EcoLogistics',
         'request.title': 'Ontdek jouw besparing',
         'request.subtitle': 'Met een energiescan analyseren wij jouw situatie en laten we zien hoeveel je kunt besparen en hoeveel ruimte er nog is op je netaansluiting. Vraag hem hieronder aan en ontvang direct een voorbeeldrapport in je mailbox. Liever eerst ons platform zien? Plan een demo, op locatie of online.',
         'request.company': 'Bedrijfsnaam *',
@@ -310,7 +296,7 @@ const translations = {
         'request.placeholder.email': 'email@bedrijf.nl',
         'request.placeholder.phone': '06 12345678',
         'request.placeholder.situation': 'Vertel ons over uw huidige energiesituatie, apparaten, of specifieke wensen...',
-        'cookie.text': 'Deze website gebruikt cookies om je ervaring te verbeteren. Door verder te gaan ga je akkoord met ons cookiebeleid.',
+        'cookie.text': 'We gebruiken cookies voor statistieken en advertenties. Die plaatsen we pas als je op Accepteren klikt.',
         'cookie.accept': 'Accepteren',
         'cookie.decline': 'Weigeren',
         'footer.problem': 'WAAROM',
