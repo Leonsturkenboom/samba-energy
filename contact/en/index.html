@@ -199,16 +199,21 @@
             const formData = new FormData(form);
             formData.append('_subject', 'Contact form - ' + (form.querySelector('#bedrijf').value || form.querySelector('#naam').value));
 
+            // Same Google Ads conversion as /bedankt/; this page has no English thank-you page, so it fires here.
+            const done = () => {
+                window.dataLayer = window.dataLayer || [];
+                window.dataLayer.push({ event: 'form_lead', form_type: 'contact_en' });
+                if (typeof gtag === 'function') {
+                    gtag('event', 'conversion', {'send_to': 'AW-18092173798/pMmICI6P7bQcEObTgrND'});
+                }
+                form.style.display = 'none';
+                document.getElementById('formSuccess').classList.add('visible');
+            };
+
             fetch('https://formsubmit.co/ajax/leon@samba.energy', {
                 method: 'POST',
                 body: formData
-            }).then(() => {
-                form.style.display = 'none';
-                document.getElementById('formSuccess').classList.add('visible');
-            }).catch(() => {
-                form.style.display = 'none';
-                document.getElementById('formSuccess').classList.add('visible');
-            });
+            }).then(done).catch(done);
         });
 
         // Clear error styling on input
