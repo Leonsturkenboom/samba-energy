@@ -144,7 +144,7 @@
         s += lines('conn1', 120, 190, ['Eén aansluiting', '3 × 210 A'], 'note-net');
         s += '<text class="fx-note note-sun" data-tag="kwp" x="615" y="262" text-anchor="middle">50 kWp</text>';
         s += lines('zonsys', 615, 212, ['Zonnesysteem', '50 kWp'], 'note-sun');
-        s += '<text class="fx-note note-sun" data-tag="xkwp" x="615" y="232" text-anchor="middle">+ 27–74 kWp</text>';
+        s += '<text class="fx-note note-sun" data-tag="xkwp" x="615" y="232" text-anchor="middle">+ 27–76 kWp</text>';
         /* batterij: label onder de batterij (geen kruis door het net meer) */
         s += lines('batt-backup', 120, 838, ['Batterij', 'met genset', 'als back-up'], 'note-batt');
         /* flexcontract: de afgesproken grens en de vergoeding */
