@@ -398,3 +398,34 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
 
 /* bewegende band: de laatste spatie van elk stuk blijft staan, anders plakt "/" aan het volgende stuk */
 #marqueeContent span { white-space: pre; }
+
+/* aanvraag: korte introtekst alleen op de telefoon */
+#request .sub-kort { display: none; }
+
+@media (max-width: 768px) {
+    /* beginscherm: dezelfde ruimte boven als vroeger (140 px) zolang alles met de pijl past, anders minder */
+    .hero-inner { padding: clamp(84px, calc(100svh - 500px), 140px) 30px 76px; }
+    /* de knoppen dicht (huiskleur zwart), de bol schijnt er niet doorheen; wit bij aanraken zoals eerst */
+    .hero-buttons .btn-outline { background: var(--bg-dark); }
+    .hero-buttons .btn-outline:hover { background: var(--white); }
+
+    /* aanvraag: korte tekst, velden twee aan twee, past op één scherm onder de menubalk */
+    #request { min-height: calc(100svh - 64px); box-sizing: border-box; padding: 18px 0; scroll-margin-top: 64px; }
+    #request .section-header { margin-bottom: 12px; }
+    #request .section-title { font-size: 1.55rem; letter-spacing: 1px; margin-bottom: 6px; }
+    #request .section-subtitle { font-size: 0.9rem; line-height: 1.45; }
+    #request .sub-lang { display: none; }
+    #request .sub-kort { display: block; }
+    #request .request-form { padding: 14px 14px 10px; }
+    #request .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    #request .form-group label { font-size: 0.72rem; margin-bottom: 4px; }
+    /* 16 px: kleiner laat een iPhone inzoomen bij het typen */
+    #request .form-group input, #request .form-group textarea { font-size: 16px; padding: 9px 10px; }
+    #request .form-group.full { margin-bottom: 6px; }
+    #request .form-group textarea { height: 62px; }
+    #request .form-checkbox { margin: 6px 0 10px; }
+    #request .checkbox-label { font-size: 0.82rem; }
+    #request .form-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+    #request .btn-submit { font-size: 0.82rem; padding: 11px 6px; }
+    #request .form-note { font-size: 0.78rem; margin: 0; }
+}
