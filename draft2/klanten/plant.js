@@ -11,12 +11,12 @@
     var BUS = 430, BUS2 = 692, RISER = 260;
     var PX = 566; /* midden van het beeld: daar staan de pillen bovenaan */
     var OEDIPUS = [
-        { id: 'hlt', name: 'Boilervaten', kw: '28 kW', x: 385, y: 560, row: 1 },
-        { id: 'koel', name: 'Koelcellen', kw: '10 kW', x: 620, y: 560, row: 1 },
+        { id: 'hlt', name: 'Boilervaten', kw: '28–42 kW', x: 385, y: 560, row: 1 },
+        { id: 'koel', name: 'Koelcellen', kw: '3–4 kW', x: 620, y: 560, row: 1 },
         { id: 'pers', name: 'Aircompressor', kw: '5–9 kW', x: 880, y: 560, row: 1 },
         { id: 'laad', name: 'Heftruckladers', kw: '2–5 kW', x: 360, y: 790, row: 2 },
         { id: 'keuken', name: 'Keuken en taproom', kw: '', x: 720, y: 790, row: 2 },
-        { id: 'chiller', name: 'Proceskoeling', kw: '62 kW', x: 950, y: 318, row: 0 }
+        { id: 'chiller', name: 'Proceskoeling', kw: '7–14 kW', x: 950, y: 318, row: 0 }
     ];
     var FLEX = ['hlt', 'koel', 'pers', 'laad', 'chiller'];
     var SRC = { net: [[165, 422], [165, BUS]], zon: [[615, 334], [615, BUS]], accu: [[120, 682], [120, BUS]] };
