@@ -432,3 +432,65 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
 
 /* SCAN NU-blokje weg bij het formulier op de telefoon (draft.js zet de klasse) */
 .energyscan-widget.draft-weg { opacity: 0 !important; pointer-events: none !important; }
+
+/* ==== Tablet (769–1024 px). Onder 970 px past het menu niet naast het logo: hamburger, net als
+   op de telefoon. Elk scherm precies één scherm onder de menubalk (72 px), pijl in beeld. ==== */
+@media (min-width: 769px) and (max-width: 960px) {
+    .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: rgba(33, 33, 33, 0.98); flex-direction: column; padding: 20px; gap: 16px; }
+    .nav-links.active { display: flex; }
+    .mobile-menu-btn { display: flex; }
+    .cta-cycling { margin-left: auto; margin-right: 4px; }
+    .lang-globe { margin-left: 4px; margin-right: 8px; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+    #problem, #smart, #flexible, #assets, #success {
+        min-height: calc(100svh - 72px);
+        box-sizing: border-box;
+        padding-top: 28px;
+        padding-bottom: 74px;
+    }
+    /* automatisch besparen: kop compacter */
+    #flexible { flex-direction: column; align-items: stretch; }
+    #flexible > .container { flex: 1 1 auto; display: flex; flex-direction: column; }
+    #flexible .section-header { margin-bottom: 16px; }
+    #flexible .flexible-tabs { margin-bottom: 14px; }
+    /* kop, knoppen en grafieken samen in het midden van het scherm */
+    #flexible > .container { justify-content: center; }
+    #flexible .tab-subtitle { margin-bottom: 12px; }
+    /* de grafieken naast elkaar; hun hoogte groeit mee met het scherm (style.css zet 220 px vast) */
+    #flexible .chart-comparison { flex: 0 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    #flexible .chart-wrapper { height: clamp(150px, calc(100svh - 520px), 340px); max-height: none; }
+    /* onze klanten: de kaart vult wat overblijft (niet hoger dan 600 px) */
+    #success { flex-direction: column; align-items: stretch; }
+    #success > .container { flex: 1 1 auto; display: flex; flex-direction: column; }
+    #success .cases-carousel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #success .cases-grid { flex: 1 1 0; min-height: 0; max-height: 640px; align-items: stretch; padding-bottom: 10px; }
+    #success .cases-grid > .case-card { height: auto; align-self: stretch; min-height: 280px; }
+    /* aanvraag: korte introtekst, compacter, past op één scherm */
+    #request { min-height: calc(100svh - 72px); box-sizing: border-box; padding: 28px 0; scroll-margin-top: 72px; }
+    #request .section-header { margin-bottom: 16px; }
+    #request .sub-lang { display: none; }
+    #request .sub-kort { display: block; }
+    #request .request-form { padding: 22px 24px 16px; }
+    #request .form-row { gap: 14px; margin-bottom: 12px; }
+    #request .form-group label { margin-bottom: 5px; }
+    #request .form-group input, #request .form-group textarea { font-size: 16px; padding: 10px 12px; }
+    #request .form-group.full { margin-bottom: 8px; }
+    #request .form-group textarea { height: 76px; }
+    #request .form-checkbox { margin: 8px 0 12px; }
+    #request .form-buttons { margin-bottom: 10px; }
+    #request .btn-submit { padding: 12px; }
+}
+/* lage brede schermen (liggende iPad, laptop tot 900 px hoog): het formulier past op één scherm
+   onder de menubalk; de volledige introtekst blijft staan */
+@media (min-width: 1025px) and (max-height: 900px) {
+    #request { min-height: calc(100svh - 72px); box-sizing: border-box; padding: 32px 0; scroll-margin-top: 72px; }
+    #request .section-header { margin-bottom: 18px; }
+    #request .request-form { padding: 24px 32px 18px; }
+    #request .form-row { margin-bottom: 14px; }
+    #request .form-group.full { margin-bottom: 10px; }
+    #request .form-group textarea { height: 76px; }
+    #request .form-checkbox { margin: 8px 0 12px; }
+    #request .form-buttons { margin-bottom: 10px; }
+    #request .btn-submit { padding: 13px; }
+}
