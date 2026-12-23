@@ -30,12 +30,12 @@
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lagere energiekosten',
         'cases.todo': 'Verhaal volgt',
-        'cases.c2.type': 'Hotel',
-        'cases.c2.sector': 'Horeca',
-        'cases.c2.result': 'limiet, en Gooiland blijft toch groeien',
-        'cases.c3.type': 'Bioscoop',
-        'cases.c3.sector': 'Cultuur',
-        'cases.c3.result': 'meer eigen zonnestroom'
+        'cases.c2.type': 'Installateur',
+        'cases.c2.sector': 'Kantoor',
+        'cases.c2.result': 'meer eigen zonnestroom',
+        'cases.c3.name': 'Boerderij',
+        'cases.c3.sector': 'Agri',
+        'cases.c3.result': 'limiet, en de boerderij kan toch groeien'
     });
 
     Object.assign(translations.en, {
@@ -61,12 +61,12 @@
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lower energy costs',
         'cases.todo': 'Story coming soon',
-        'cases.c2.type': 'Hotel',
-        'cases.c2.sector': 'Hospitality',
-        'cases.c2.result': 'limit, and Gooiland keeps growing anyway',
-        'cases.c3.type': 'Cinema',
-        'cases.c3.sector': 'Culture',
-        'cases.c3.result': 'more own solar power'
+        'cases.c2.type': 'Installer',
+        'cases.c2.sector': 'Office',
+        'cases.c2.result': 'more own solar power',
+        'cases.c3.name': 'Farm',
+        'cases.c3.sector': 'Agri',
+        'cases.c3.result': 'limit, and the farm can still grow'
     });
 
     document.addEventListener('DOMContentLoaded', function () {

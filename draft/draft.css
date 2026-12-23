@@ -170,6 +170,8 @@ a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3p
 .case-sector[data-sector="food"] { --sector: #F97316; }
 .case-sector[data-sector="horeca"] { --sector: #60A5FA; }
 .case-sector[data-sector="cultuur"] { --sector: #C4B5FD; }
+.case-sector[data-sector="kantoor"] { --sector: #60A5FA; }
+.case-sector[data-sector="agri"] { --sector: #22C55E; }
 
 /* Klantlogo: wit, rechts tussen het midden en de bovenkant */
 .case-logo { position: absolute; z-index: 2; top: 27%; right: 20px; width: 44%; height: 20%; transform: translateY(-50%); display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
