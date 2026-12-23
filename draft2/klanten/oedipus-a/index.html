@@ -47,7 +47,17 @@
 /* Meten is weten: tekst met het advies (2 x 2) links, het fabriekje rechts even groot als bij het vraagstuk.
    Klap je een advies open, dan laat het fabriekje dat advies zien (zie het script onderaan). */
 .meten-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 44px; align-items: center; }
-.meten-text h2 { margin: 14px 0 22px; }
+.meten-head h2 { margin: 14px 0 22px; }
+/* raster: fabriekje links over twee rijen; rechts kop+tekst (rij 1, onderaan) en het advies (rij 2, bovenaan),
+   zodat tekst en advies samen één blok vormen dat naast het fabriekje in het midden staat, net als vroeger */
+.meten-s1 { display: contents; }
+.meten-head { grid-column: 2; grid-row: 1; align-self: end; }
+.adv-page { grid-column: 2; grid-row: 2; align-self: start; }
+.meten-fig { grid-column: 1; grid-row: 1 / span 2; align-self: center; }
+/* pijlen en dergelijke die alleen op de telefoon horen */
+.m-only { display: none !important; }
+/* vroeger viel de ondermarge van de laatste alinea samen met de bovenmarge van "Ons advies"; nu zijn het twee rastervakken */
+@media (min-width: 821px) { .meten-head > :last-child { margin-bottom: 0; } }
 /* telefoons vergroten tekst soms zelf (ook in de tekening): niet doen */
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* de foto achter het vraagstuk loopt tot de schermrand; zonder horizontaal scrollen */
@@ -61,7 +71,7 @@ html, body { overflow-x: clip; }
 #probleem .plant { box-shadow: 0 0 0 1px rgba(251, 251, 251, 0.12); }
 /* het fabriekje links, de tekst rechts */
 .meten-fig { position: sticky; top: 84px; margin: 0; order: -1; }
-.meten-text .adv-kop { margin-top: 26px; }
+.adv-page .adv-kop { margin-top: 26px; }
 #meten .advice { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 14px 0 8px; }
 /* dichte adviesvakken even hoog, net als de KPI-vakken (titels van 1 of 2 regels) */
 @media (min-width: 1001px) { .advice h3 { min-height: 2.9rem; } }
@@ -234,10 +244,9 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .spread { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     /* smal: tekst, dan het fabriekje, dan het advies */
     .meten-grid { display: flex; flex-direction: column; }
-    .meten-text { display: contents; }
-    .meten-text > * { order: 1; }
+    .meten-head { order: 1; }
     .meten-fig { order: 2; position: static; width: 100%; margin: 8px 0 6px; }
-    .meten-text > .adv-kop, .meten-text > .advice { order: 3; }
+    .adv-page { order: 3; }
     .factbox dl { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
@@ -259,6 +268,89 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .res.hero-res p, .res.impl-kpis p { margin-top: 6px; font-size: 0.76rem; line-height: 1.35; }
 }
 @media (max-width: 480px) {
+}
+
+/* ==== Telefoon (tot 700 px breed): elk onderdeel is één scherm onder de balk van 64 px,
+   alles leesbaar en de pijl naar het volgende deel in beeld. Tekst staat vast; foto, fabriekje
+   en apparaatfoto vullen wat overblijft. Het grote scherm verandert hierdoor niet. ==== */
+@media (max-width: 700px) {
+    .m-weg { display: none !important; }
+    .sec-next.m-only { display: flex !important; }
+    .a-hero { min-height: 100svh; padding: 84px 0 58px; }
+    .a-section { min-height: calc(100svh - 64px); padding: 18px 0 58px !important; display: flex; flex-direction: column; border-bottom: 0; }
+    .a-section > .chapter, .meten-head > .chapter { align-self: flex-start; }
+    .a-section h2 { font-size: 1.55rem; line-height: 1.15; }
+    .a-section > .chapter + h2, .meten-head h2 { margin: 10px 0 12px; }
+    .a-section p { font-size: 0.97rem; line-height: 1.55; margin-bottom: 12px; }
+    .a-intro { font-size: 1.02rem !important; line-height: 1.5 !important; }
+    .sec-next { bottom: 8px; }
+    .sec-next svg { width: 30px; height: 30px; }
+
+    /* WIE: klantprofiel compact (label links, waarde rechts), dan de tekst; de foto vult de rest
+       en verdwijnt als er te weinig plek is */
+    #wie .wie-row .factbox { margin: 0 0 14px; padding: 14px 16px; }
+    .factbox h4 { margin-bottom: 10px; }
+    .factbox dl, .wie-row .factbox dl { gap: 7px; font-size: 0.8rem; line-height: 1.35; }
+    .factbox dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); column-gap: 10px; }
+    .factbox dt { margin: 1px 0 0; font-size: 0.58rem; letter-spacing: 1px; }
+    #wie .wie-text { margin-bottom: 12px; }
+    #wie .wie-text p { margin: 0; }
+    #wie .wie-media { flex: 1 1 0; min-height: 0; container-type: size; }
+    #wie .wie-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    @container (max-height: 70px) { .wie-img { display: none; } }
+
+    /* Vraagstuk en Meten: kop en korte tekst, het fabriekje zo groot als past (vierkant) */
+    #probleem .spread { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 4px 0 0; }
+    #probleem .spread .a-intro { margin: 0; }
+    #probleem .spread figure, .meten-fig { flex: 1 1 0; min-height: 0; container-type: size; }
+    #probleem .spread .plant, .meten-fig .plant { width: min(100cqw, 100cqh); margin: 0 auto; }
+
+    /* Meten: scherm 1 = kop, tekst en fabriekje met een pijl naar het advies; scherm 2 = het advies */
+    #meten { padding-bottom: 0 !important; }
+    .meten-grid { display: block; }
+    .meten-s1 { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 64px - 18px); padding-bottom: 58px; }
+    .meten-fig { margin: 4px 0 0; }
+    .adv-page { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); padding: 18px 0 64px; }
+    .adv-page .adv-kop { margin: 0 0 4px; font-size: 1.25rem; }
+
+    /* de quote ook precies één scherm */
+    .a-quote { min-height: calc(100svh - 64px); }
+
+    /* Implementatie: compacte tekst, de apparaten als knoppen netjes in rijen,
+       per apparaat alleen de foto met naam en vermogen */
+    #implementatie h2 { font-size: 1.4rem; }
+    #implementatie .impl-kpis { margin: 0 0 10px; }
+    .res.impl-kpis article { padding: 9px 8px; }
+    .res.impl-kpis h4 { margin-bottom: 4px; }
+    .res.impl-kpis b { font-size: 1rem; }
+    .res.impl-kpis p { margin-top: 4px; font-size: 0.68rem; }
+    #implementatie .impl-text p { font-size: 0.86rem !important; line-height: 1.45 !important; margin-bottom: 10px; }
+    .dev-slider { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+    .dev-tabs { flex-wrap: wrap; overflow: visible; gap: 6px; margin: 0 0 10px; }
+    .dev-tabs button { padding: 5px 8px; font-size: 0.58rem; letter-spacing: 0.5px; }
+    .dev-media { flex: 1 1 0; min-height: 120px; }
+    .dev-track { position: absolute; inset: 0; }
+    .dev-slide { display: block; position: relative; height: 100%; }
+    .dev-ph { position: absolute; inset: 0; }
+    .dev-ph img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .dev-box { position: absolute; left: 12px; bottom: 12px; flex-direction: row; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 10px; background: rgba(33, 33, 33, 0.82); }
+    .dev-box h4 { margin: 0; font-size: 1rem; }
+    .dev-box .kw { margin: 0; font-size: 0.72rem; }
+    .dev-box p { display: none; }
+    .dev-arrow { top: 50%; padding: 6px; }
+    .dev-prev { left: 10px; }
+    .dev-next { left: auto; right: 10px; }
+}
+/* lage telefoonschermen (tot 700 px hoog, zoals Safari met balken of een kleine Android): iets kleinere tekst */
+@media (max-width: 700px) and (max-height: 700px) {
+    .a-section h2 { font-size: 1.35rem; }
+    #implementatie h2 { font-size: 1.25rem; }
+    .a-intro { font-size: 0.96rem !important; }
+    .factbox dl, .wie-row .factbox dl { font-size: 0.76rem; }
+    .factbox dl > div { grid-template-columns: 84px minmax(0, 1fr); }
+    #wie .wie-text p { font-size: 0.9rem; line-height: 1.5; }
+    #implementatie .impl-text p { font-size: 0.8rem !important; line-height: 1.42 !important; }
+    .dev-media { min-height: 84px; }
 }
 </style>
 </head>
@@ -323,11 +415,11 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <div class="spread">
             <div>
                 <p class="a-intro">Oedipus heeft 50 kWp zonnepanelen op het dak en een vast energiecontract. Het verbruik piekte in de namiddag als de zon niet meer scheen, en kwam dan dicht bij de grens van de netaansluiting.</p>
-                <blockquote class="vraag">
+                <blockquote class="vraag m-weg">
                     <h3>De vraag van Oedipus</h3>
                     <p>“Op drukke momenten zat onze aansluiting bijna vol en we kregen geen nieuwe door een overvol stroomnet. Daarom dachten we aan een batterij. Maar is dat de beste keuze, en hoe groot moet die dan zijn? En hoe kunnen we tegelijk verder verduurzamen?”</p>
                 </blockquote>
-                <p>Om dat goed te beantwoorden, keken we eerst naar wat er al stond.</p>
+                <p class="m-weg">Om dat goed te beantwoorden, keken we eerst naar wat er al stond.</p>
             </div>
             <figure><div class="plant" data-state="krap"></div></figure>
         </div>
@@ -337,11 +429,19 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     <!-- EERST METEN: Slim met Energie Deep Dive, wat het is en het resultaat -->
     <section class="a-section" id="meten">
         <div class="meten-grid">
-            <div class="meten-text">
+            <!-- telefoon: eerste scherm = kop, tekst en fabriekje; het advies staat op een eigen scherm (#advies).
+                 Groot scherm: .meten-s1 doet niet mee (display: contents), het raster is gelijk aan vroeger -->
+            <div class="meten-s1">
+            <div class="meten-head">
                 <span class="chapter">ENERGIESCAN</span>
                 <h2>Meten is weten</h2>
                 <p class="a-intro">Samen met het team van Oedipus keken we naar het brouwproces: alles wat ervoor nodig is om een biertje te maken.</p>
-                <p>We hebben de grootste verbruikers uitvoerig doorgemeten. Uit onze simulatie bleek dat er veel ruimte was om het verbruik te spreiden. Zo kan Oedipus binnen de netlimiet blijven en stroom gebruiken als die het goedkoopst is.</p>
+                <p class="m-weg">We hebben de grootste verbruikers uitvoerig doorgemeten. Uit onze simulatie bleek dat er veel ruimte was om het verbruik te spreiden. Zo kan Oedipus binnen de netlimiet blijven en stroom gebruiken als die het goedkoopst is.</p>
+            </div>
+            <figure class="meten-fig"><div class="plant" data-state="meten"></div></figure>
+            <a href="#advies" class="sec-next sec-next--dark m-only" aria-label="Naar ons advies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
+            </div>
+            <div class="adv-page" id="advies">
                 <h3 class="adv-kop">Ons advies in een gepersonaliseerd rapport</h3>
             <div class="advice">
                 <details>
@@ -362,7 +462,6 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 </details>
             </div>
             </div>
-            <figure class="meten-fig"><div class="plant" data-state="meten"></div></figure>
         </div>
         <a href="#quote" class="sec-next sec-next--dark" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </section>
