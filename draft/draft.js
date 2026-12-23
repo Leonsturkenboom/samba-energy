@@ -212,7 +212,7 @@
                 // en accu komen van links, de zon van rechts, en lopen het SAMBA-kastje in; van daaruit
                 // loopt de gele lijn (CSS) naar de kaart in beeld.
                 if (window.matchMedia && window.matchMedia('(max-width: 1024px)').matches) {
-                    var sx = W - 42, sy = hy - 38, ax2 = 32, ay = hy + 24;
+                    var sx = W - 42, sy = hy - 30, ax2 = 32, ay = hy + 22;
                     var lx = Math.max(ax2 + BATT_W + 24, hx - 112), rx = Math.min(sx - 44, hx + 112);
                     var inL = function (y0, y1) {          // van links horizontaal, met een bocht het kastje in
                         return ' L' + r1(lx) + ',' + r1(y0) + ' C' + r1(hx - 72) + ',' + r1(y0) + ' ' + r1(hx - 78) + ',' + r1(y1) + ' ' + r1(hx - 38) + ',' + r1(y1);
@@ -221,8 +221,8 @@
                     lines.innerHTML =
                         '<defs>' + glowDef('#F3E62F') + glowDef('#085E34') + '</defs>' +
                         '<g class="cl-main cl-mobile">' +
-                        flow('M-10,' + r1(hy - 54) + inL(hy - 54, hy - 12), '#0066FF', 0.3, '#0066FF', 0.9, ' data-src="net"') +
-                        pylon(30, hy - 40) +
+                        flow('M-10,' + r1(hy - 46) + inL(hy - 46, hy - 12), '#0066FF', 0.3, '#0066FF', 0.9, ' data-src="net"') +
+                        pylon(30, hy - 32) +
                         flow('M' + r1(ax2 + BATT_W + 10) + ',' + r1(ay) + inL(ay, hy + 12), '#085E34', 0.3, '#085E34', 0.85, ' data-src="accu"') +
                         flow('M' + r1(sx - 40) + ',' + r1(sy) + ' L' + r1(rx) + ',' + r1(sy) + ' C' + r1(hx + 72) + ',' + r1(sy) + ' ' + r1(hx + 78) + ',' + r1(hy) + ' ' + r1(hx + 38) + ',' + r1(hy), '#F3E62F', 0.6, '#C9B800', 0.95, ' data-src="zon"') +
                         sun(sx, sy) +

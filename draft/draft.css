@@ -329,3 +329,69 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
     #flexible .section-header { margin-bottom: 10px; }
     #flexible .flexible-tabs { margin-bottom: 12px; }
 }
+
+/* ==== Telefoon (tot 768 px): elk scherm past onder de menubalk (64 px), met de pijl naar
+   het volgende scherm in beeld na een klik op de vorige pijl. Het grote scherm verandert niet. ==== */
+@media (max-width: 768px) {
+    /* beginscherm: de bewegende bol achter titel, tekst en knoppen; alles op één scherm */
+    .hero { min-height: 100svh; }
+    .hero-inner { min-height: 100svh; box-sizing: border-box; padding: 84px 24px 76px; justify-content: center; gap: 0; }
+    .globe-container { position: absolute; inset: 0; flex: none; max-width: none; z-index: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .globe-wrapper { width: min(118vw, 560px); max-width: none; }
+    #globeCanvas { opacity: 0.62; }
+    .hero-content { position: relative; z-index: 1; }
+    .heartbeat-container { margin: 0 auto 22px; }
+    .hero-subtitle { margin: 0 auto 26px; }
+
+    /* de schermen eronder: precies één scherm onder de menubalk, ruimte onderin voor de pijl */
+    #problem, #smart, #flexible, #assets, #success {
+        min-height: calc(100svh - 64px);
+        box-sizing: border-box;
+        padding-top: 20px;
+        padding-bottom: 64px;
+    }
+    .sec-next { bottom: 10px; }
+
+    /* probleem: de vier punten 2 x 2, kleiner */
+    .problem-title { margin-bottom: 26px; }
+    .problem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; margin-bottom: 26px; }
+    .problem-item { gap: 10px; }
+    .problem-icon { width: 46px; height: 46px; }
+    .problem-item p { font-size: 0.92rem; line-height: 1.4; }
+    .problem-cta { font-size: 1.25rem; }
+
+    /* kopteksten van de schermen compacter */
+    #smart .section-header, #flexible .section-header { margin-bottom: 14px; }
+    #smart .section-title, #flexible .section-title, #success .section-title { font-size: 1.55rem; letter-spacing: 1px; margin-bottom: 8px; }
+    #smart .section-subtitle, #flexible .section-subtitle, #success .section-subtitle { font-size: 0.92rem; line-height: 1.45; }
+
+    /* een app: vier kaarten 2 x 2, lager */
+    #smart .smart-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #smart .smart-card { min-height: 0; padding: 16px 14px; }
+
+    /* automatisch besparen: de twee grafieken onder elkaar zonder uitlegzin, samen zo hoog als past */
+    #flexible { flex-direction: column; align-items: stretch; }
+    #flexible > .container { flex: 1 1 auto; display: flex; flex-direction: column; }
+    #flexible .flexible-tabs { gap: 8px; margin-bottom: 10px; }
+    #flexible .tab-btn { padding: 8px 16px; font-size: 0.9rem; }
+    #flexible .flexible-content { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #flexible .tab-panel.active { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #flexible .tab-subtitle { font-size: 1.05rem; margin-bottom: 8px; }
+    #flexible .chart-comparison { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+    #flexible .chart-card { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; padding: 10px 12px; }
+    #flexible .chart-card-desc { display: none; }
+    #flexible .chart-wrapper { flex: 1 1 0; min-height: 80px; height: auto; }
+
+    /* onze klanten: kop compacter, de kaart vult wat overblijft */
+    #success { flex-direction: column; align-items: stretch; }
+    #success > .container { flex: 1 1 auto; display: flex; flex-direction: column; }
+    #success .cases-header { margin-bottom: 8px; }
+    #success .cases-net-wrap { height: 112px; }
+    #success .cases-hub { top: 54px; }
+    #success .cases-net-wrap::before, #success .cases-net-wrap::after { top: 54px; }
+    #success .cases-carousel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #success .cases-grid { flex: 1 1 0; min-height: 0; padding-bottom: 8px; align-items: stretch; }
+    #success .cases-grid > .case-card { height: auto; align-self: stretch; min-height: 240px; }
+    #success .case-kpi-value { font-size: 2.1rem; }
+    #success .case-kpi-label { font-size: 1rem; }
+}
