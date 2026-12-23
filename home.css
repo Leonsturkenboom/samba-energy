@@ -1,0 +1,434 @@
+/* ========================================
+   Hoofdpagina: aanvullingen op style.css (ONZE KLANTEN, pijlen, telefoonweergave).
+   Overgenomen uit /draft/draft.css op 23 dec 2026; /draft/ heeft zijn eigen kopie.
+   ======================================== */
+
+/* ---- Sectie: SAMBA-wit met een levend microgrid erachter ---- */
+.cases-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 96px 0 72px;
+    background: var(--white);
+}
+
+.cases-section > .container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1240px;
+}
+
+/* Achtergrondlijnen als video (lichter dan live tekenen): eerst het verhaal
+   (intro, 30 s, eenmalig: vooral blauw -> meer geel -> geel + groen), daarna
+   naadloos de loop in de eindstand. 10% dekking. */
+.cases-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.cases-bg video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+}
+
+.cases-bg video.is-on { opacity: 0.1; }
+
+.cases-header {
+    /* Smaller dan de afstand tussen de lijnen naar de buitenste kaarten, zodat net en zon
+       er links en rechts omheen lopen (30px ruimte aan elke kant). */
+    max-width: min(820px, calc(66.667% - 60px));
+    margin: 0 auto;
+    text-align: center;
+}
+
+.cases-header .section-title { margin-bottom: 14px; }
+
+/* Titel op één regel tussen net en zon */
+@media (min-width: 1025px) {
+    .cases-header .section-title { font-size: clamp(2rem, 3.6vw, 3rem); }
+}
+.cases-header .section-subtitle { color: var(--bg-dark); opacity: 1; }
+
+/* ---- Hoofd-microgrid: net en zon van boven om de titel heen naar SAMBA,
+   SAMBA voedt de drie klanten. draft.js tekent de lijnen op de echte posities;
+   boven = spiegelbeeld van beneden. Stijl als het microgrid op de landingspagina:
+   brede doorschijnende band + lopende streepjes + gloeiende knooppunten. ---- */
+.cases-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    overflow: visible;
+}
+
+/* Hoofdlijnen 30% dekking; de lijn naar de kaart onder de muis 80%, zonder gloed.
+   Met een kaart onder de muis worden zon en accu dikker en het net dunner. */
+.cl-main .cl-flow, .cl-main .cl-node { opacity: 0.3; transition: opacity 0.35s ease; }
+.cl-main .is-hot { opacity: 0.8; }
+.cl-base, .cl-dash { transition: stroke-width 0.45s ease; }
+.cl-main.has-hot [data-src="zon"] .cl-base, .cl-main.has-hot [data-src="accu"] .cl-base { stroke-width: 18; }
+.cl-main.has-hot [data-src="zon"] .cl-dash, .cl-main.has-hot [data-src="accu"] .cl-dash { stroke-width: 6; }
+.cl-main.has-hot [data-src="net"] .cl-base { stroke-width: 5; }
+.cl-main.has-hot [data-src="net"] .cl-dash { stroke-width: 2; }
+.cl-rays { transform-box: view-box; animation: clRays 40s linear infinite; }
+@keyframes clRays { to { transform: rotate(360deg); } }
+.cl-main .is-hot .cl-dash { animation-duration: 0.6s; }
+.cl-flow { fill: none; stroke-linecap: round; }
+.cl-base { stroke-width: 12; }
+.cl-dash { stroke-width: 4; stroke-dasharray: 5 10; animation: clDash 1.2s linear infinite; }
+@keyframes clDash { to { stroke-dashoffset: -15; } }
+
+.cl-sway {
+    transform-box: view-box;
+    animation: clSway 11s ease-in-out infinite alternate;
+}
+@keyframes clSway { from { transform: rotate(-1.2deg); } to { transform: rotate(1.2deg); } }
+
+.cl-halo { animation: clPulse var(--t, 3s) ease-in-out infinite; animation-delay: var(--d, 0s); }
+@keyframes clPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+.cases-net-wrap {
+    position: relative;
+    height: 136px;
+}
+
+/* Hoofdknooppunt: het SAMBA-logo in de contouren van de mini-pc uit de film
+   (vierkant kastje met afgeronde hoeken, zijkant met ventilatie, kabel onderin) */
+.cases-hub {
+    position: absolute;
+    left: 50%;
+    top: 66px;
+    width: 96px;
+    height: 96px;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* dichte achtergrond onder het kastje: geen lijnen erachter; de tekening zelf op 50% */
+.cases-hub-pc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cases-hub-pc .pc-under { fill: #FBFBFB; }
+.cases-hub-pc .pc-art { opacity: 0.5; }
+.cases-hub-pc .pc-front { fill: #FBFBFB; stroke: #212121; stroke-width: 2.4; }
+.cases-hub-pc .pc-side { fill: #E6DFD7; stroke: #212121; stroke-width: 2.4; stroke-linejoin: round; }
+.cases-hub-pc .pc-vents { stroke: #212121; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 0.1 6; }
+.cases-hub-pc .pc-port { fill: #F3E62F; stroke: #C9B800; stroke-width: 1.5; }
+.cases-hub-logo {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+
+/* ---- Kaarten: de foto vult de hele kaart; groot cijfer onderin, logo wit rechts ---- */
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+}
+
+.case-card {
+    position: relative;
+    height: clamp(330px, calc(100vh - 430px), 500px);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #2B2B2B;
+    box-shadow: 0 20px 50px rgba(33, 33, 33, 0.22);
+    isolation: isolate;
+}
+.case-card-link { position: absolute; inset: 0; display: block; color: #FBFBFB; text-decoration: none; }
+a.case-card-link:focus-visible { outline: 3px solid #2563EB; outline-offset: -3px; border-radius: 18px; }
+
+.case-media { position: absolute; inset: 0; z-index: 0; }
+.case-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 0.7s ease, transform 1.4s ease, filter 0.7s ease; }
+.case-img2 { opacity: 0; }
+.case-media::after { content: ""; position: absolute; inset: 0; z-index: 1; transition: opacity 0.7s ease, background 0.7s ease; }
+.case-media--todo { display: block; background: repeating-linear-gradient(135deg, #2B2B2B 0 14px, #262626 14px 28px); }
+.case-media--todo::after { background: #EEFF41; opacity: 0; }
+/* 'Foto volgt' klein onder het sectorlabel, zodat het grote logo vrij staat */
+.case-todo { position: absolute; top: 54px; left: 16px; font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: rgba(251, 251, 251, 0.45); }
+
+/* sector: eigen kleur per sector */
+.case-sector {
+    position: absolute; top: 14px; left: 14px; z-index: 2;
+    padding: 6px 11px; border-radius: 999px;
+    font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: #212121; background: var(--sector, #EEFF41);
+}
+.case-sector[data-sector="food"] { --sector: #F97316; }
+.case-sector[data-sector="horeca"] { --sector: #60A5FA; }
+.case-sector[data-sector="cultuur"] { --sector: #C4B5FD; }
+.case-sector[data-sector="kantoor"] { --sector: #60A5FA; }
+.case-sector[data-sector="agri"] { --sector: #22C55E; }
+
+/* Klantlogo: wit, rechts tussen het midden en de bovenkant */
+.case-logo { position: absolute; z-index: 2; top: 27%; right: 20px; width: 44%; height: 20%; transform: translateY(-50%); display: flex; align-items: center; justify-content: flex-end; pointer-events: none; }
+.case-logo img { width: 100%; height: 100%; object-fit: contain; object-position: right center; filter: brightness(0) invert(1) drop-shadow(0 1px 10px rgba(0, 0, 0, 0.55)); }
+
+/* Tekst onderin: cijfer met de tekst eronder, dan type en naam. De hele kaart is de link. */
+.case-info { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; }
+.case-kpi { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+/* cijfer even groot als de sectietitel, vet */
+.case-kpi-value { font-family: var(--font-body); font-size: clamp(2.6rem, 3.6vw, 3rem); font-weight: 500; line-height: 1; letter-spacing: -0.5px; white-space: nowrap; color: #F3E62F; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.case-kpi-label { font-size: 1.2rem; font-weight: 500; line-height: 1.25; }
+/* type en naam, de link op een eigen regel rechtsonder */
+.case-foot { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; margin-top: 18px; }
+.case-id { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.case-name { margin: 0; font-size: 1.3rem; font-weight: 500; line-height: 1.2; white-space: nowrap; }
+/* het type (brouwerij, hotel) staat boven de bedrijfsnaam */
+.case-type { order: -1; font-family: var(--font-mono); font-size: 0.66rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; opacity: 0.8; }
+/* 'Lees het verhaal' in een kader; 'Verhaal volgt' in een rustiger kader */
+.case-go { flex: 0 0 auto; align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; box-sizing: border-box; height: 38px; padding: 0 13px; border: 1.5px solid #EEFF41; border-radius: 10px; transition: background 0.2s ease; }
+.case-go-text { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #EEFF41; transition: color 0.2s ease; }
+.case-go-arrow { display: flex; align-items: center; color: #EEFF41; font-size: 1rem; line-height: 1; transition: transform 0.25s ease, color 0.2s ease; }
+.case-go--todo { border-color: rgba(251, 251, 251, 0.35); }
+.case-go--todo .case-go-text { color: rgba(251, 251, 251, 0.65); }
+
+/* verloop onderin voor de leesbaarheid */
+.case-media::after { background: linear-gradient(180deg, rgba(33,33,33,0.3) 0%, rgba(33,33,33,0) 18%, rgba(33,33,33,0) 36%, rgba(33,33,33,0.6) 62%, rgba(33,33,33,0.92) 100%); }
+
+/* Alleen met een muis: tweede foto, zoom en de pijl schuift op. Op een telefoon staat alles meteen goed. */
+@media (hover: hover) {
+    .case-card:hover .case-img2, .case-card:focus-within .case-img2 { opacity: 1; }
+    .case-card:hover .case-media img, .case-card:focus-within .case-media img { transform: scale(1.05); }
+    .case-card:hover .case-go-arrow { transform: translateX(4px); }
+    a.case-card-link:hover .case-go { background: #EEFF41; }
+    a.case-card-link:hover .case-go-text, a.case-card-link:hover .case-go-arrow { color: #212121; }
+}
+a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
+
+/* Kaarten komen na elkaar binnen */
+.cases-section .cases-grid .case-card { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.cases-section .cases-grid.revealed .case-card { opacity: 1; transform: translateY(0); }
+.cases-section .cases-grid.revealed .case-card:nth-child(1) { transition-delay: 0.1s; }
+.cases-section .cases-grid.revealed .case-card:nth-child(2) { transition-delay: 0.25s; }
+.cases-section .cases-grid.revealed .case-card:nth-child(3) { transition-delay: 0.4s; }
+
+/* ---- Responsive ---- */
+/* Passen de kaarten niet naast elkaar: een carrousel met pijlen aan de zijkanten */
+.cases-carousel { position: relative; }
+.cases-carousel .car-arrow { display: none; }
+
+@media (max-width: 1024px) {
+    .cases-grid {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        /* tot aan de schermrand, zodat de buurkaarten aan de rand verdwijnen */
+        margin-inline: calc(50% - 50vw);
+        padding: 6px calc((100vw - min(440px, 78vw)) / 2) 26px;
+    }
+    .cases-grid::-webkit-scrollbar { display: none; }
+    .cases-grid > .case-card { flex: 0 0 min(440px, 78vw); height: min(520px, 118vw); scroll-snap-align: center; }
+    .cases-carousel .car-arrow { display: flex; top: 46%; width: 44px; height: 44px; }
+    .cases-carousel .car-prev { left: calc((100% - 100vw) / 2 + 6px); }
+    .cases-carousel .car-next { right: calc((100% - 100vw) / 2 + 6px); }
+    /* het microgrid in het klein: draft.js tekent net, zon en accu naar het kastje */
+    .cases-lines { display: block; }
+    .cl-mobile .cl-flow, .cl-mobile .cl-node { opacity: 0.55; }
+    .cases-header { max-width: 820px; margin-bottom: 12px; }
+    /* microgrid in het klein: een verticale lijn van SAMBA naar de kaart in het midden */
+    .cases-net-wrap { height: 150px; }
+    .cases-hub { top: 70px; width: 76px; height: 76px; }
+    .cases-hub { z-index: 2; }
+    .cases-hub-logo { width: 42px; height: 42px; }
+    .cases-net-wrap::before, .cases-net-wrap::after { content: ""; position: absolute; left: 50%; top: 70px; bottom: -8px; opacity: 0.45; }
+    .cases-net-wrap::before { width: 12px; margin-left: -6px; border-radius: 6px; background: #F3E62F; }
+    .cases-net-wrap::after { width: 4px; margin-left: -2px; background: repeating-linear-gradient(to bottom, #C9B800 0 5px, transparent 5px 15px); animation: clDashV 1.2s linear infinite; }
+}
+@keyframes clDashV { to { background-position: 0 15px; } }
+
+@media (max-width: 480px) {
+    .cases-section { padding: 48px 0 56px; }
+    .case-kpi-label { font-size: 1.1rem; }
+    .case-kpi-value { font-size: 2.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cl-dash, .cl-sway, .cl-halo, .cl-rays, .cases-net-wrap::after, .sec-next svg { animation: none !important; }
+    .case-media img, .case-go-arrow { transition: none !important; }
+}
+
+/* ---- JOUW ASSETS: SAMBA-film achter het blauwe vlak ---- */
+.assets-section > .assets-film-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--blue-accent);
+    opacity: 0.82;
+    pointer-events: none;
+}
+
+.assets-section > .assets-header,
+.assets-section > .assets-carousel-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+/* ---- Pijlen: dezelfde chevron als op het beginscherm ---- */
+/* onder elke sectie: naar de volgende sectie */
+#problem, #smart, #flexible, #assets { position: relative; }
+.sec-next {
+    position: absolute; left: 50%; bottom: 18px; z-index: 6; transform: translateX(-50%);
+    display: flex; padding: 6px; color: #EEFF41; text-decoration: none;
+}
+.sec-next svg { width: 32px; height: 32px; animation: bounceDown 2s ease-in-out infinite; }
+.sec-next--dark { color: #212121; }
+.sec-next:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 50%; }
+
+/* links en rechts van een carrousel */
+.car-arrow {
+    position: absolute; z-index: 5; width: 52px; height: 52px; padding: 0; border: 0; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    background: #EEFF41; color: #212121; box-shadow: 0 8px 22px rgba(33, 33, 33, 0.3);
+    transform: translateY(-50%); transition: opacity 0.25s ease, background 0.2s ease, color 0.2s ease;
+}
+.car-arrow svg { width: 26px; height: 26px; }
+.car-prev { left: 14px; } .car-prev svg { transform: rotate(90deg); }
+.car-next { right: 14px; } .car-next svg { transform: rotate(-90deg); }
+.car-arrow:hover { background: #212121; color: #EEFF41; }
+.car-arrow:focus-visible { outline: 3px solid #212121; outline-offset: 3px; }
+.car-arrow[disabled] { opacity: 0.3; cursor: default; }
+/* op het wit van de klanten: donker met gele pijl */
+.cases-carousel .car-arrow { background: #212121; color: #EEFF41; }
+.cases-carousel .car-arrow:hover { background: #EEFF41; color: #212121; }
+.cases-carousel .car-arrow:focus-visible { outline-color: #2563EB; }
+/* JOUW ASSETS: op de hoogte van het midden van de kaarten */
+.assets-carousel-shell { position: relative; z-index: 2; }
+.assets-carousel-shell .car-arrow { top: 135px; }
+
+/* ---- Secties zo hoog als het scherm onder de menubalk, zodat de pijl onderin zichtbaar is ---- */
+@media (min-width: 1025px) {
+    #problem, #smart, #flexible, #assets, #success {
+        min-height: calc(100vh - 72px);
+        min-height: calc(100svh - 72px);
+        padding-top: clamp(18px, 4vh, 44px);
+        padding-bottom: 74px;
+        box-sizing: border-box;
+    }
+    #flexible .section-header { margin-bottom: clamp(12px, 2.5vh, 32px); }
+    #flexible .flexible-tabs { margin-bottom: clamp(14px, 3vh, 40px); }
+    #assets .assets-header { margin-bottom: clamp(20px, 4vh, 50px); }
+}
+@media (min-width: 1025px) and (max-height: 820px) {
+    #flexible { padding-top: 12px; padding-bottom: 62px; }
+    #flexible .section-header { margin-bottom: 10px; }
+    #flexible .flexible-tabs { margin-bottom: 12px; }
+}
+
+/* ==== Telefoon (tot 768 px): elk scherm past onder de menubalk (64 px), met de pijl naar
+   het volgende scherm in beeld na een klik op de vorige pijl. Het grote scherm verandert niet. ==== */
+@media (max-width: 768px) {
+    /* beginscherm: de bewegende bol achter titel, tekst en knoppen; alles op één scherm */
+    .hero { min-height: 100svh; }
+    .hero-inner { min-height: 100svh; box-sizing: border-box; padding: 84px 24px 76px; justify-content: center; gap: 0; }
+    .globe-container { position: absolute; inset: 0; flex: none; max-width: none; z-index: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .globe-wrapper { width: min(118vw, 560px); max-width: none; }
+    #globeCanvas { opacity: 0.62; }
+    .hero-content { position: relative; z-index: 1; }
+    .heartbeat-container { margin: 0 auto 22px; }
+    .hero-subtitle { margin: 0 auto 26px; }
+
+    /* de schermen eronder: precies één scherm onder de menubalk, ruimte onderin voor de pijl */
+    #problem, #smart, #flexible, #assets, #success {
+        min-height: calc(100svh - 64px);
+        box-sizing: border-box;
+        padding-top: 20px;
+        padding-bottom: 64px;
+    }
+    .sec-next { bottom: 10px; }
+
+    /* probleem: de vier punten 2 x 2, kleiner */
+    .problem-title { margin-bottom: 26px; }
+    .problem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 16px; margin-bottom: 26px; }
+    .problem-item { gap: 10px; }
+    .problem-icon { width: 46px; height: 46px; }
+    .problem-item p { font-size: 0.92rem; line-height: 1.4; }
+    .problem-cta { font-size: 1.25rem; }
+
+    /* kopteksten van de schermen compacter */
+    #smart .section-header, #flexible .section-header { margin-bottom: 14px; }
+    #smart .section-title, #flexible .section-title, #success .section-title { font-size: 1.55rem; letter-spacing: 1px; margin-bottom: 8px; }
+    #smart .section-subtitle, #flexible .section-subtitle, #success .section-subtitle { font-size: 0.92rem; line-height: 1.45; }
+
+    /* een app: vier kaarten 2 x 2, lager */
+    #smart .smart-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #smart .smart-card { min-height: 0; padding: 16px 14px; }
+
+    /* automatisch besparen: de twee grafieken onder elkaar zonder uitlegzin, samen zo hoog als past */
+    #flexible { flex-direction: column; align-items: stretch; }
+    #flexible > .container { flex: 1 1 auto; display: flex; flex-direction: column; }
+    #flexible .flexible-tabs { gap: 8px; margin-bottom: 10px; }
+    #flexible .tab-btn { padding: 8px 16px; font-size: 0.9rem; }
+    #flexible .flexible-content { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #flexible .tab-panel.active { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #flexible .tab-subtitle { font-size: 1.05rem; margin-bottom: 8px; }
+    #flexible .chart-comparison { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+    #flexible .chart-card { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; padding: 10px 12px; }
+    #flexible .chart-card-desc { display: none; }
+    #flexible .chart-wrapper { flex: 1 1 0; min-height: 80px; height: auto; }
+
+    /* onze klanten: kop compacter, de kaart vult wat overblijft */
+    #success { flex-direction: column; align-items: stretch; }
+    #success > .container { flex: 1 1 auto; display: flex; flex-direction: column; }
+    #success .cases-header { margin-bottom: 8px; }
+    #success .cases-net-wrap { height: 112px; }
+    #success .cases-hub { top: 54px; }
+    #success .cases-net-wrap::before, #success .cases-net-wrap::after { top: 54px; }
+    #success .cases-carousel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+    #success .cases-grid { flex: 1 1 0; min-height: 0; padding-bottom: 8px; align-items: stretch; }
+    #success .cases-grid > .case-card { height: auto; align-self: stretch; min-height: 240px; }
+    #success .case-kpi-value { font-size: 2.1rem; }
+    #success .case-kpi-label { font-size: 1rem; }
+}
+
+/* bewegende band: de laatste spatie van elk stuk blijft staan, anders plakt "/" aan het volgende stuk */
+#marqueeContent span { white-space: pre; }
+
+/* aanvraag: korte introtekst alleen op de telefoon */
+#request .sub-kort { display: none; }
+
+@media (max-width: 768px) {
+    /* beginscherm: dezelfde ruimte boven als vroeger (140 px) zolang alles met de pijl past, anders minder */
+    .hero-inner { padding: clamp(84px, calc(100svh - 500px), 140px) 30px 76px; }
+    /* de knoppen dicht (huiskleur zwart), de bol schijnt er niet doorheen; wit bij aanraken zoals eerst */
+    .hero-buttons .btn-outline { background: var(--bg-dark); }
+    .hero-buttons .btn-outline:hover { background: var(--white); }
+
+    /* aanvraag: korte tekst, velden twee aan twee, past op één scherm onder de menubalk */
+    #request { min-height: calc(100svh - 64px); box-sizing: border-box; padding: 18px 0; scroll-margin-top: 64px; }
+    #request .section-header { margin-bottom: 12px; }
+    #request .section-title { font-size: 1.55rem; letter-spacing: 1px; margin-bottom: 6px; }
+    #request .section-subtitle { font-size: 0.9rem; line-height: 1.45; }
+    #request .sub-lang { display: none; }
+    #request .sub-kort { display: block; }
+    #request .request-form { padding: 14px 14px 10px; }
+    #request .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+    #request .form-group label { font-size: 0.72rem; margin-bottom: 4px; }
+    /* 16 px: kleiner laat een iPhone inzoomen bij het typen */
+    #request .form-group input, #request .form-group textarea { font-size: 16px; padding: 9px 10px; }
+    #request .form-group.full { margin-bottom: 6px; }
+    #request .form-group textarea { height: 62px; }
+    #request .form-checkbox { margin: 6px 0 10px; }
+    #request .checkbox-label { font-size: 0.82rem; }
+    #request .form-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 8px; }
+    #request .btn-submit { font-size: 0.82rem; padding: 11px 6px; }
+    #request .form-note { font-size: 0.78rem; margin: 0; }
+}
+
+/* SCAN NU-blokje weg bij het formulier op de telefoon (draft.js zet de klasse) */
+.energyscan-widget.draft-weg { opacity: 0 !important; pointer-events: none !important; }
