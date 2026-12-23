@@ -345,3 +345,29 @@
 
     });
 })();
+
+// ---- SCAN NU-blokje op de telefoon (tot 768 px) ----
+// Bij het aanvraagformulier en bij de klantkaarten (ONZE KLANTEN) verdwijnt het, zodat het niet over
+// de velden of de kaart valt. Boven de klantkaart zou het op de zon van het microgrid staan en is het
+// op wit nauwelijks te zien. Bij de assetkaarten schuift script.js het al naar boven; dat blijft zo.
+document.addEventListener('DOMContentLoaded', function () {
+    var widget = document.getElementById('energyscanWidget');
+    var navbar = document.getElementById('navbar');
+    var zones = [document.getElementById('request'), document.querySelector('.cases-carousel')].filter(Boolean);
+    if (!widget || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 768px)');
+    function update() {
+        var weg = false;
+        if (mq.matches) {
+            var vh = window.innerHeight, navH = navbar ? navbar.offsetHeight : 64;
+            zones.forEach(function (z) {
+                var r = z.getBoundingClientRect();
+                if (r.top < vh - 40 && r.bottom > navH) weg = true;
+            });
+        }
+        widget.classList.toggle('draft-weg', weg);
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+});
