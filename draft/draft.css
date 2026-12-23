@@ -429,3 +429,6 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
     #request .btn-submit { font-size: 0.82rem; padding: 11px 6px; }
     #request .form-note { font-size: 0.78rem; margin: 0; }
 }
+
+/* SCAN NU-blokje weg bij het formulier op de telefoon (draft.js zet de klasse) */
+.energyscan-widget.draft-weg { opacity: 0 !important; pointer-events: none !important; }
