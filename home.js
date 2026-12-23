@@ -346,7 +346,7 @@
     });
 })();
 
-// ---- SCAN NU-blokje op de telefoon (tot 768 px) ----
+// ---- SCAN NU-blokje op telefoon en tablet (tot 1024 px) ----
 // Bij het aanvraagformulier en bij de klantkaarten (ONZE KLANTEN) verdwijnt het, zodat het niet over
 // de velden of de kaart valt. Boven de klantkaart zou het op de zon van het microgrid staan en is het
 // op wit nauwelijks te zien. Bij de assetkaarten schuift script.js het al naar boven; dat blijft zo.
@@ -355,7 +355,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var navbar = document.getElementById('navbar');
     var zones = [document.getElementById('request'), document.querySelector('.cases-carousel')].filter(Boolean);
     if (!widget || !window.matchMedia) return;
-    var mq = window.matchMedia('(max-width: 768px)');
+    var mq = window.matchMedia('(max-width: 1024px)');
     function update() {
         var weg = false;
         if (mq.matches) {

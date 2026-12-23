@@ -354,6 +354,91 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     #implementatie .impl-text p { font-size: 0.8rem !important; line-height: 1.42 !important; }
     .dev-media { min-height: 84px; }
 }
+/* ==== Staande tablet (701–820 px breed): elk onderdeel één scherm onder de balk, zoals op de telefoon,
+   maar met grotere tekst; de vraag van Oedipus en de uitleg blijven hier staan ==== */
+@media (min-width: 701px) and (max-width: 820px) {
+    .sec-next.m-only { display: flex !important; }
+    .adv-rapport.m-only { display: block !important; width: 100%; max-height: 24svh; object-fit: contain; margin: 0 auto 16px; mix-blend-mode: multiply; }
+    .a-section { min-height: calc(100svh - 64px); padding: 28px 0 64px !important; display: flex; flex-direction: column; border-bottom: 0; }
+    .a-section > .chapter, .meten-head > .chapter { align-self: flex-start; }
+    .a-section > .chapter + h2, .meten-head h2 { margin: 12px 0 16px; }
+    .a-intro { font-size: 1.1rem !important; line-height: 1.55 !important; }
+    /* WIE: profiel met het label links, dan de tekst; de foto vult de rest */
+    .factbox dl > div { display: grid; grid-template-columns: 150px minmax(0, 1fr); column-gap: 14px; }
+    .wie-row .factbox dl, .factbox dl { gap: 10px; }
+    .factbox dt { margin-top: 3px; }
+    #wie .wie-row .factbox { margin: 0 0 18px; }
+    #wie .wie-text { margin-bottom: 18px; }
+    #wie .wie-text p { margin: 0; }
+    #wie .wie-media { flex: 1 1 0; min-height: 0; container-type: size; }
+    #wie .wie-img { position: absolute; inset: 0; height: 100%; min-height: 0; aspect-ratio: auto; }
+    @container (max-height: 90px) { .wie-img { display: none; } }
+    /* vraagstuk: tekst met de vraag, het fabriekje vult de rest */
+    #probleem .spread { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 14px; margin: 4px 0 0; }
+    #probleem .vraag { margin: 14px 0 12px; }
+    #probleem .vraag p { font-size: 1.02rem !important; }
+    #probleem .spread p { margin-bottom: 0; }
+    #probleem .spread figure, .meten-fig { flex: 1 1 0; min-height: 0; container-type: size; }
+    #probleem .spread .plant, .meten-fig .plant { width: 100%; height: 100%; aspect-ratio: auto; }
+    /* meten: scherm 1 = kop, tekst en fabriekje met een pijl naar het advies; scherm 2 = het advies */
+    #meten { padding-bottom: 0 !important; }
+    .meten-grid { display: block; }
+    .meten-s1 { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 64px - 28px); padding-bottom: 64px; }
+    .meten-head > :last-child { margin-bottom: 0; }
+    .meten-fig { margin: 12px 0 0; }
+    .adv-page { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); padding: 16px 0 70px; }
+    .adv-page .adv-kop { margin: 0 0 6px; }
+    .a-quote { min-height: calc(100svh - 64px); }
+    /* implementatie: de apparaatfoto vult wat overblijft, de uitleg ernaast */
+    #implementatie .impl-kpis { margin: 0 0 16px; }
+    .dev-slider { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; margin: 0; }
+    .dev-media { flex: 1 1 0; min-height: 200px; }
+    .dev-track { position: absolute; inset: 0; }
+    .dev-ph { position: relative; }
+    .dev-ph img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+    .dev-box { overflow-y: auto; padding: 18px 20px; }
+}
+/* ==== Breder dan 820 px (liggende tablet, laptop, desktop): past een onderdeel niet onder de balk,
+   dan krimpen de foto en het fabriekje mee en wordt de opmaak op lagere schermen compacter, zodat de
+   pijl na een klik in beeld staat. Op een groot scherm verandert er niets. ==== */
+@media (min-width: 821px) {
+    .wie-img { max-height: calc(100svh - 64px - 400px); }
+    #probleem .spread .plant { width: min(100%, calc(100svh - 64px - 350px)); margin: 0 auto; }
+    .meten-fig .plant { width: min(100%, calc(100svh - 64px - 150px)); margin: 0 auto; }
+}
+@media (min-width: 821px) and (max-height: 940px) {
+    .a-section { padding-top: 32px; }
+    .a-section > .chapter + h2, .meten-head h2 { margin: 10px 0 14px; }
+    .wie-img { max-height: calc(100svh - 64px - 330px); }
+    .wie-text { margin-bottom: 14px; }
+    .wie-row { margin-bottom: 12px; }
+    .factbox { padding: 16px 20px; }
+    .factbox h4 { margin-bottom: 10px; }
+    .wie-row .factbox dl { gap: 10px; font-size: 0.92rem; line-height: 1.35; }
+    .factbox dt { margin-bottom: 2px; }
+    .spread { margin: 18px 0 10px; }
+    #probleem .spread .plant { width: min(100%, calc(100svh - 64px - 260px)); }
+    .meten-head .a-intro + p { font-size: 1rem; line-height: 1.6; }
+    .adv-page .adv-kop { margin-top: 16px; }
+    #meten .advice { margin: 10px 0 4px; }
+    .meten-fig .plant { width: min(100%, calc(100svh - 64px - 110px)); }
+}
+@media (min-width: 821px) and (max-height: 820px) {
+    .a-section { padding-top: 22px; }
+    .a-section h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+    .a-section p { font-size: 1rem; line-height: 1.6; }
+    .a-intro { font-size: 1.08rem !important; line-height: 1.5 !important; }
+    .vraag { padding: 16px 20px; margin: 6px 0 14px; }
+    .vraag p { font-size: 1rem !important; line-height: 1.55 !important; }
+    .wie-img { max-height: calc(100svh - 64px - 300px); }
+    #probleem .spread .plant { width: min(100%, calc(100svh - 64px - 230px)); }
+    .advice details { padding: 14px 16px; }
+    .advice h3 { margin: 6px 0 4px; }
+    #implementatie .dev-media { min-height: 150px; }
+    #implementatie .impl-kpis { margin-bottom: 12px; }
+    .res.impl-kpis article { padding: 14px 16px; }
+    #implementatie .impl-text p { font-size: 0.98rem !important; line-height: 1.55 !important; margin-bottom: 12px; }
+}
 </style>
 </head>
 <body>
