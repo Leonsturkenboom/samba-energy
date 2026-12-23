@@ -237,14 +237,16 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
     .cases-carousel .car-arrow { display: flex; top: 46%; width: 44px; height: 44px; }
     .cases-carousel .car-prev { left: calc((100% - 100vw) / 2 + 6px); }
     .cases-carousel .car-next { right: calc((100% - 100vw) / 2 + 6px); }
-    .cases-lines { display: none; }
+    /* het microgrid in het klein: draft.js tekent net, zon en accu naar het kastje */
+    .cases-lines { display: block; }
+    .cl-mobile .cl-flow, .cl-mobile .cl-node { opacity: 0.55; }
     .cases-header { max-width: 820px; margin-bottom: 12px; }
     /* microgrid in het klein: een verticale lijn van SAMBA naar de kaart in het midden */
-    .cases-net-wrap { height: 104px; }
-    .cases-hub { top: 40px; width: 76px; height: 76px; }
+    .cases-net-wrap { height: 150px; }
+    .cases-hub { top: 70px; width: 76px; height: 76px; }
     .cases-hub { z-index: 2; }
     .cases-hub-logo { width: 42px; height: 42px; }
-    .cases-net-wrap::before, .cases-net-wrap::after { content: ""; position: absolute; left: 50%; top: 40px; bottom: -8px; opacity: 0.3; }
+    .cases-net-wrap::before, .cases-net-wrap::after { content: ""; position: absolute; left: 50%; top: 70px; bottom: -8px; opacity: 0.45; }
     .cases-net-wrap::before { width: 12px; margin-left: -6px; border-radius: 6px; background: #F3E62F; }
     .cases-net-wrap::after { width: 4px; margin-left: -2px; background: repeating-linear-gradient(to bottom, #C9B800 0 5px, transparent 5px 15px); animation: clDashV 1.2s linear infinite; }
 }
