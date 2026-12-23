@@ -395,3 +395,6 @@ a.case-card-link:active .case-go-arrow { transform: translateX(4px); }
     #success .case-kpi-value { font-size: 2.1rem; }
     #success .case-kpi-label { font-size: 1rem; }
 }
+
+/* bewegende band: de laatste spatie van elk stuk blijft staan, anders plakt "/" aan het volgende stuk */
+#marqueeContent span { white-space: pre; }
