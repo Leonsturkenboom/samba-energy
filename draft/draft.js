@@ -35,7 +35,7 @@
         'cases.c2.result': 'meer eigen zonnestroom',
         'cases.c3.name': 'Boerderij',
         'cases.c3.sector': 'Agri',
-        'cases.c3.result': 'limiet, en de boerderij kan toch groeien'
+        'cases.c3.result': 'limiet, en toch blijven groeien'
     });
 
     Object.assign(translations.en, {
@@ -66,7 +66,7 @@
         'cases.c2.result': 'more own solar power',
         'cases.c3.name': 'Farm',
         'cases.c3.sector': 'Agri',
-        'cases.c3.result': 'limit, and the farm can still grow'
+        'cases.c3.result': 'limit, and still keep growing'
     });
 
     document.addEventListener('DOMContentLoaded', function () {
