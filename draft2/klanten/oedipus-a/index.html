@@ -276,6 +276,8 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
 @media (max-width: 700px) {
     .m-weg { display: none !important; }
     .sec-next.m-only { display: flex !important; }
+    /* het rapport boven "Ons advies": wit valt weg tegen de lichte achtergrond (multiply), schaduwen blijven */
+    .adv-rapport.m-only { display: block !important; width: 100%; max-height: 22svh; object-fit: contain; margin: 0 auto 12px; mix-blend-mode: multiply; }
     .a-hero { min-height: 100svh; padding: 84px 0 58px; }
     .a-section { min-height: calc(100svh - 64px); padding: 18px 0 58px !important; display: flex; flex-direction: column; border-bottom: 0; }
     .a-section > .chapter, .meten-head > .chapter { align-self: flex-start; }
@@ -303,14 +305,14 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     #probleem .spread { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 4px 0 0; }
     #probleem .spread .a-intro { margin: 0; }
     #probleem .spread figure, .meten-fig { flex: 1 1 0; min-height: 0; container-type: size; }
-    #probleem .spread .plant, .meten-fig .plant { width: min(100cqw, 100cqh); margin: 0 auto; }
+    #probleem .spread .plant, .meten-fig .plant { width: 100%; height: 100%; aspect-ratio: auto; }
 
     /* Meten: scherm 1 = kop, tekst en fabriekje met een pijl naar het advies; scherm 2 = het advies */
     #meten { padding-bottom: 0 !important; }
     .meten-grid { display: block; }
     .meten-s1 { position: relative; display: flex; flex-direction: column; min-height: calc(100svh - 64px - 18px); padding-bottom: 58px; }
     .meten-fig { margin: 4px 0 0; }
-    .adv-page { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); padding: 18px 0 64px; }
+    .adv-page { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - 64px); padding: 10px 0 64px; }
     .adv-page .adv-kop { margin: 0 0 4px; font-size: 1.25rem; }
 
     /* de quote ook precies één scherm */
@@ -442,6 +444,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
             <a href="#advies" class="sec-next sec-next--dark m-only" aria-label="Naar ons advies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
             </div>
             <div class="adv-page" id="advies">
+                <img class="adv-rapport m-only" src="/images/cases/oedipus/rapport-paginas.jpg" alt="Drie pagina's uit het rapport Slim omgaan met energie scan" loading="lazy">
                 <h3 class="adv-kop">Ons advies in een gepersonaliseerd rapport</h3>
             <div class="advice">
                 <details>
@@ -495,15 +498,15 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         <!-- per apparaat: een slider zoals eerst bij WIE (pijltjes, vegen, kiezen op naam); foto 2/3, uitleg 1/3 in een zwart vak.
              De naamknoppen zijn de kop. Op een groot scherm past de hele implementatie op één scherm (zie CSS) -->
         <figure class="dev-slider" aria-roledescription="slider" aria-label="Wat SAMBA per apparaat doet">
-            <div class="dev-tabs"><button type="button" aria-current="true">Boilervaten</button><button type="button" aria-current="false">Proceskoeling</button><button type="button" aria-current="false">Aircompressor</button><button type="button" aria-current="false">Heftruckladers</button><button type="button" aria-current="false">Koelcellen</button></div>
+            <div class="dev-tabs"><button type="button" aria-current="true">Boilervaten</button><button type="button" aria-current="false">Proceskoeling</button><button type="button" aria-current="false">Aircompressor</button><button type="button" aria-current="false">Heftruckladers</button><button type="button" aria-current="false">Koelcel</button></div>
             <div class="dev-media">
                 <div class="dev-track">
                     <article class="dev-slide" aria-label="1 van 5: Boilervaten"><div class="dev-ph"><img src="/images/cases/oedipus/app-boilervaten.jpg" alt="Boilervaten in de brouwhal van Oedipus" loading="lazy" style="object-position:70% center"></div><div class="dev-box"><h4>Boilervaten</h4><span class="kw">28–42 kW</span><p>Het water wordt opgewarmd als er zonnestroom over is of stroom goedkoop is, vaak in het weekend. Op tijd voor de volgende brouwdag.</p></div></article>
                     <article class="dev-slide" aria-label="2 van 5: Proceskoeling"><div class="dev-ph"><img src="/images/cases/oedipus/app-proceskoeling.jpg" alt="De chiller van de proceskoeling op het dak" loading="lazy" style="object-position:62% center"></div><div class="dev-box"><h4>Proceskoeling</h4><span class="kw">7–14 kW</span><p>De doeltemperatuur mag 1 of 2 graden schuiven. Zo koelt de chiller op goedkope stroom en staat hij niet meer onnodig aan.</p></div></article>
                     <article class="dev-slide" aria-label="3 van 5: Aircompressor"><div class="dev-ph"><img src="/images/cases/oedipus/app-compressor.jpg" alt="De aircompressor van Oedipus" loading="lazy" style="object-position:38% center"></div><div class="dev-box"><h4>Aircompressor</h4><span class="kw">5–9 kW</span><p>De stikstoftank wordt eens per week gevuld op het goedkoopste moment of als de zon schijnt.</p></div></article>
                     <article class="dev-slide" aria-label="4 van 5: Heftruckladers"><div class="dev-ph"><img src="/images/cases/oedipus/app-heftruckladers.jpg" alt="Heftrucks bij hun laders" loading="lazy" style="object-position:62% center"></div><div class="dev-box"><h4>Heftruckladers</h4><span class="kw">2–5 kW</span><p>Op de goedkoopste momenten laadt de slimme planning de heftrucks op, precies voordat ze weer nodig zijn. We maken ‘domme’ apparaten slim met onze SAMBA Controllers.</p></div></article>
-                    <article class="dev-slide" aria-label="5 van 5: Koelcellen"><!-- foto koelcel: CC0, Dylan Espinoza Pereira, WordPress Photo Directory, https://wordpress.org/photos/photo/58569e6414/ (geen eigen foto van Oedipus) -->
-                    <div class="dev-ph"><img src="/images/cases/oedipus/app-koelcellen.jpg" alt="Een koelcel met de verdamper aan het plafond" loading="lazy" style="object-position:56% 25%"></div><div class="dev-box"><h4>Koelcellen</h4><span class="kw">3–4 kW</span><p>De koelcellen gaan tijdens de duurste uren even uit.</p></div></article>
+                    <article class="dev-slide" aria-label="5 van 5: Koelcel"><!-- foto koelcel: CC0, Dylan Espinoza Pereira, WordPress Photo Directory, https://wordpress.org/photos/photo/58569e6414/ (geen eigen foto van Oedipus) -->
+                    <div class="dev-ph"><img src="/images/cases/oedipus/app-koelcellen.jpg" alt="Een koelcel met de verdamper aan het plafond" loading="lazy" style="object-position:56% 25%"></div><div class="dev-box"><h4>Koelcel</h4><span class="kw">3–4 kW</span><p>De koelcel gaat tijdens de duurste uren even uit.</p></div></article>
                 </div>
                 <button type="button" class="dev-arrow dev-prev" aria-label="Vorig apparaat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
                 <button type="button" class="dev-arrow dev-next" aria-label="Volgend apparaat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
@@ -555,7 +558,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     </div>
 </footer>
 
-<script src="/draft2/klanten/plant.js?v=20261223a"></script>
+<script src="/draft2/klanten/plant.js?v=20261223b"></script>
 <script>
     (function () {
         var bar = document.querySelector('.st-progress');

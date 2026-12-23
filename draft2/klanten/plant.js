@@ -12,7 +12,7 @@
     var PX = 566; /* midden van het beeld: daar staan de pillen bovenaan */
     var OEDIPUS = [
         { id: 'hlt', name: 'Boilervaten', kw: '28–42 kW', x: 385, y: 560, row: 1 },
-        { id: 'koel', name: 'Koelcellen', kw: '3–4 kW', x: 620, y: 560, row: 1 },
+        { id: 'koel', name: 'Koelcel', kw: '3–4 kW', x: 620, y: 560, row: 1 },
         { id: 'pers', name: 'Aircompressor', kw: '5–9 kW', x: 880, y: 560, row: 1 },
         { id: 'laad', name: 'Heftruckladers', kw: '2–5 kW', x: 360, y: 790, row: 2 },
         { id: 'keuken', name: 'Keuken en taproom', kw: '', x: 720, y: 790, row: 2 },
@@ -239,12 +239,12 @@
             block(11, 14, 'c-on', 'AAN') + dayWords() + '</g>';
         /* koelcellen en heftrucks: duurste interval uit, goedkoopste aan */
         s += '<g class="fx-chart" data-chart="prijs"><text class="c-ttl" x="' + CX0 + '" y="948">STROOMPRIJS OVER EEN DAG</text>' +
-            block(11.5, 14.5, 'c-on', 'HEFTRUCKS LADEN') + block(17, 19.5, 'c-off', 'KOELCELLEN UIT') +
+            block(11.5, 14.5, 'c-on', 'HEFTRUCKS LADEN') + block(17, 19.5, 'c-off', 'KOELCEL UIT') +
             '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
         s += '<g class="fx-chart" data-chart="laad"><text class="c-ttl" x="' + CX0 + '" y="948">GOEDKOOPSTE INTERVAL AAN</text>' +
             block(11.5, 14.5, 'c-on', 'HEFTRUCKS LADEN') + block(1, 4.5, 'c-on', 'LADEN') + '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
         s += '<g class="fx-chart" data-chart="koel"><text class="c-ttl" x="' + CX0 + '" y="948">DUURSTE INTERVAL UIT</text>' +
-            block(17, 19.5, 'c-off', 'KOELCELLEN UIT') + block(6.5, 8, 'c-off', 'UIT') + '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
+            block(17, 19.5, 'c-off', 'KOELCEL UIT') + block(6.5, 8, 'c-off', 'UIT') + '<path class="c-price" d="' + price + '"/>' + dayWords() + '</g>';
         /* iets lager, zodat er ruimte is tussen de hal en de grafiekjes */
         return '<g transform="translate(0 24)">' + s + '</g>';
     }
