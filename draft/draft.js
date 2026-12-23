@@ -9,6 +9,7 @@
 
     Object.assign(translations.nl, {
         'marquee': 'SLIM ASSET MANAGEMENT & BEDRIJFSAUTOMATISERING',
+        'request.subtitle.short': 'Vraag hieronder een energiescan aan en ontvang direct een voorbeeldrapport in je mailbox. Liever eerst ons platform zien? Plan een demo.',
         'nav.problem': 'PROBLEEM',
         'nav.smart': 'PRODUCT',
         'nav.flexible': 'WERKING',
@@ -52,6 +53,7 @@
         'footer.success': 'OUR CLIENTS',
 
         'cases.title': 'What it delivers in practice',
+        'request.subtitle.short': 'Request an energy scan below and receive a sample report directly in your inbox. Prefer to see our platform first? Plan a demo.',
         'cases.subtitle': 'See how companies already use our smart control with measurable results',
         'cases.more': 'Read the story',
         'cases.photo': 'Photo to follow',
