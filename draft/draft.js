@@ -8,6 +8,7 @@
     if (typeof translations === 'undefined') return;
 
     Object.assign(translations.nl, {
+        'marquee': 'SLIM ASSET MANAGEMENT & BEDRIJFSAUTOMATISERING',
         'nav.problem': 'PROBLEEM',
         'nav.smart': 'PRODUCT',
         'nav.flexible': 'WERKING',
