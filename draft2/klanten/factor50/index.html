@@ -120,6 +120,7 @@ figcaption b { color: var(--dark); }
 .factbox dl { margin: 0; display: grid; grid-template-columns: 1.4fr 1fr 1.6fr; gap: 14px 28px; font-size: 1rem; line-height: 1.4; }
 .factbox dt { margin-bottom: 4px; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 1.5px; text-transform: uppercase; color: #BDBDBD; }
 .factbox dd { margin: 0; }
+.factbox .fb-lead { margin: 0 0 14px; font-size: clamp(0.95rem, 1.3vw, 1.15rem); font-weight: 500; line-height: 1.3; }
 
 /* ons advies: genummerd, zonder beeld */
 .advice { clear: both; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 22px 0 40px; }
@@ -499,11 +500,12 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                     </figure>
                     <aside class="factbox" aria-label="Klantprofiel">
                         <h4>KLANTPROFIEL</h4>
+                        <p class="fb-lead">Een groot kantoorpand in Midden-Nederland</p>
                         <dl>
+                            <div><dt>Bedrijf</dt><dd>Organisatie met 500+ medewerkers en eigen wagenpark</dd></div>
+                            <div><dt>Locatie</dt><dd>Midden-Nederland</dd></div>
+                            <div><dt>Situatie</dt><dd>Kleinverbruik<br>Netaansluiting 3 × 80 A<br>Gasaansluiting</dd></div>
                             <div><dt>Installateur</dt><dd>Factor 50</dd></div>
-                            <div><dt>Klant</dt><dd>Groot kantoorpand met eigen wagenpark</dd></div>
-                            <div><dt>Locatie</dt><dd>Almere</dd></div>
-                            <div><dt>Situatie</dt><dd>Kleinverbruik<br>Netaansluiting 3 × 80 A</dd></div>
                             <div><dt>Implementatie</dt><dd>50 kWp zonnesysteem<br>260 kWh batterijsysteem<br>20 laadpalen<br>Warmtepomp en airco’s<br>Alles slim aangestuurd door SAMBA</dd></div>
                         </dl>
                     </aside>
