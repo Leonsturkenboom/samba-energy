@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
 <!-- alleen op uitnodiging: inlogscherm (draft); de hash is sha256 van "naam:wachtwoord" -->
-<script src="/draft2/klanten/gate.js?v=20261211c" data-hash="54e6cd690c42a6bbbff25e40e3af13c9d6eb94409af281c99e4383cbee5d6ac7" data-title="Klantverhaal Hemubo" data-after="/draft/"></script>
-<title>Klantverhaal Hemubo</title>
-<meta name="description" content="Klantverhaal Hemubo: ruimte om te groeien binnen 3 × 80 A.">
+<script src="/draft2/klanten/gate.js?v=20261211c" data-hash="54e6cd690c42a6bbbff25e40e3af13c9d6eb94409af281c99e4383cbee5d6ac7" data-title="Klantverhaal Factor 50" data-after="/draft/"></script>
+<title>Klantverhaal Factor 50</title>
+<meta name="description" content="Klantverhaal Factor 50: ruimte om te groeien binnen 3 × 80 A.">
 <link rel="icon" type="image/png" href="/images/cases/samba-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,10 +62,10 @@
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* de foto achter het vraagstuk loopt tot de schermrand; zonder horizontaal scrollen */
 html, body { overflow-x: clip; }
-/* Vraagstuk: foto achter de sectie, donker gemaakt, witte tekst (Hemubo: foto volgt) */
+/* Vraagstuk: foto achter de sectie, donker gemaakt, witte tekst (foto volgt) */
 #probleem { position: relative; isolation: isolate; color: var(--white); border-bottom: 0; }
 #probleem::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
-    background: linear-gradient(90deg, rgba(33,33,33,0.92) 0%, rgba(33,33,33,0.8) 50%, rgba(33,33,33,0.65) 100%), url(/images/cases/hemubo/foto-volgt.svg) center / cover; }
+    background: linear-gradient(90deg, rgba(33,33,33,0.92) 0%, rgba(33,33,33,0.8) 50%, rgba(33,33,33,0.65) 100%), url(/images/cases/factor50/foto-volgt.svg) center / cover; }
 #probleem .chapter { background: var(--yellow); color: var(--dark); }
 #probleem .vraag { background: rgba(33, 33, 33, 0.82); border: 1px solid rgba(251, 251, 251, 0.16); }
 #probleem .plant { box-shadow: 0 0 0 1px rgba(251, 251, 251, 0.12); }
@@ -439,15 +439,18 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     .res.impl-kpis article { padding: 14px 16px; }
     #implementatie .impl-text p { font-size: 0.98rem !important; line-height: 1.55 !important; margin-bottom: 12px; }
 }
-/* ---- Hemubo: tijdelijke markeringen (draft) ---- */
+/* ---- Factor 50: tijdelijke markeringen (draft) ---- */
 .hero-sector { background: #60A5FA; } /* Kantoor, zoals op de klantkaart */
 /* nog aan te leveren: geel gestippeld */
 .volgt { background: rgba(238, 255, 65, 0.28); outline: 1px dashed #A8B300; border-radius: 4px; padding: 0 5px; font-style: normal; }
 /* tekst die SAMBA schreef namens de klant: eerst laten goedkeuren */
 .concept { position: relative; outline: 1px dashed #A8B300; outline-offset: 6px; }
 .concept::before { content: "CONCEPT"; position: absolute; top: -18px; right: 0; padding: 2px 8px; border-radius: 999px; background: #EEFF41; color: #212121; font-family: var(--mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 1.5px; font-style: normal; }
-/* plek van het fabriekje: beeld volgt */
-.plant.ph-plant { display: flex; align-items: center; justify-content: center; color: #9A9A9A; font-family: var(--mono); font-size: 0.8rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+/* het kantoorpand (kantoor.js): ramen, dakrand, grond onder de parkeerrij, oranje label bij een lege batterij */
+.fx-hall .fx-win rect { fill: #333333; stroke: none; }
+.fx-hall .fx-roof { fill: none; stroke-width: 6; stroke-linecap: round; }
+.fx-hall .fx-ground { fill: none; stroke: #474747; stroke-width: 4; stroke-linecap: round; }
+.note-warn { fill: #F97316; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; }
 .a-meta .meta-name { font-weight: 700; }
 </style>
 </head>
@@ -460,20 +463,20 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     </nav>
     <div class="st-progress" aria-hidden="true"></div>
 
-    <!-- foto's: er is nog geen foto van Hemubo; overal staat foto-volgt.svg -->
+    <!-- foto's: er is nog geen foto van dit project; overal staat foto-volgt.svg -->
     <header class="a-hero" id="top">
-        <img src="/images/cases/hemubo/foto-volgt.svg" alt="">
+        <img src="/images/cases/factor50/foto-volgt.svg" alt="">
         <div class="a-hero-inner">
             <span class="hero-sector">Kantoor</span>
-            <span class="hero-type">Kantoorpand</span>
+            <span class="hero-type">Installateur</span>
             <h1>Ruimte om te groeien</h1>
-            <p class="lead">Hoe Hemubo met SAMBA.Energy van het gas af gaat en elektrisch gaat rijden, binnen een aansluiting van 3 × 80 A</p>
+            <p class="lead">Hoe Factor 50 en SAMBA.Energy een groot kantoorpand van het gas af helpen en het wagenpark elektrisch laten rijden, binnen een aansluiting van 3 × 80 A</p>
             <div class="res hero-res" aria-label="Resultaat">
                 <article><h4>Netaansluiting</h4><b>3 × 80 A</b><p>geen grotere aansluiting nodig</p></article>
                 <article><h4>Groei</h4><b>+20</b><p>laadpalen op dezelfde aansluiting</p></article>
                 <article><h4>Kostenbesparing</h4><b><span class="volgt">volgt</span></b><p>lagere energiekosten</p></article>
             </div>
-            <div class="a-meta"><span class="meta-name">Hemubo</span><span>3 min lezen</span></div>
+            <div class="a-meta"><img src="/images/cases/factor50-logo.png" alt="Logo Factor 50"><span>3 min lezen</span></div>
         </div>
         <a href="#wie" class="sec-next" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
     </header>
@@ -484,22 +487,22 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
             <!-- WIE: korte beschrijving bedrijf -->
             <section class="a-section" id="wie">
                 <span class="chapter">WIE</span>
-                <h2>Hemubo</h2>
+                <h2>Factor 50</h2>
                 <div class="wie-text">
-                    <p>Hemubo zit in een kantoorpand in Diemen. <span class="volgt">Volgt: twee of drie zinnen over wat Hemubo doet.</span></p>
+                    <p><span class="volgt">Volgt: twee zinnen over installateur Factor 50.</span> Voor een klant met een groot kantoorpand en een eigen wagenpark zocht Factor 50 een manier om te groeien zonder grotere netaansluiting. Daarvoor werkten ze samen met SAMBA.Energy.</p>
                 </div>
                 <div class="wie-row">
                     <figure class="wie-photo">
-                        <div class="wie-media"><img class="wie-img" src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy"></div>
+                        <div class="wie-media"><img class="wie-img" src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div>
                     </figure>
                     <aside class="factbox" aria-label="Klantprofiel">
                         <h4>KLANTPROFIEL</h4>
                         <dl>
-                            <div><dt>Bedrijf</dt><dd><span class="volgt">volgt</span></dd></div>
-                            <div><dt>Locatie</dt><dd>Diemen</dd></div>
                             <div><dt>Installateur</dt><dd>Factor 50</dd></div>
-                            <div><dt>Situatie</dt><dd>Kantoorpand, kleinverbruik<br>Netaansluiting 3 × 80 A</dd></div>
-                            <div><dt>Implementatie</dt><dd>50 kWp zonnesysteem<br>260 kWh batterijsysteem<br>20 laadpalen<br>Flex aansturing warmtepomp</dd></div>
+                            <div><dt>Klant</dt><dd>Groot kantoorpand met eigen wagenpark</dd></div>
+                            <div><dt>Locatie</dt><dd>Almere</dd></div>
+                            <div><dt>Situatie</dt><dd>Kleinverbruik<br>Netaansluiting 3 × 80 A</dd></div>
+                            <div><dt>Implementatie</dt><dd>50 kWp zonnesysteem<br>260 kWh batterijsysteem<br>20 laadpalen<br>Warmtepomp en airco’s<br>Alles slim aangestuurd door SAMBA</dd></div>
                         </dl>
                     </aside>
                 </div>
@@ -512,14 +515,14 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 <h2>Meer stroom nodig, geen grotere aansluiting</h2>
                 <div class="spread">
                     <div>
-                        <p class="a-intro">Hemubo wil van het gas af. Daarom komen er een warmtepomp en airco's in het kantoorpand. Ook het wagenpark gaat elektrisch rijden, met 20 laadpalen. Dat kost veel meer stroom, maar de aansluiting blijft 3 × 80 A: een grotere aansluiting kreeg Hemubo niet.</p>
+                        <p class="a-intro">De klant wil met het kantoorpand van het gas af. Daarom komen er een warmtepomp en airco's in het pand. Ook het wagenpark gaat elektrisch rijden, met 20 laadpalen. Dat kost veel meer stroom, maar de aansluiting blijft 3 × 80 A: een grotere aansluiting was er niet.</p>
                         <blockquote class="vraag m-weg concept">
-                            <h3>De vraag van Hemubo</h3>
+                            <h3>De vraag van de klant</h3>
                             <p>“We willen van het gas af en elektrisch rijden, maar een zwaardere aansluiting krijgen we niet. Lost een batterij dat op? En hoe zorgen we dat alles tegelijk kan zonder dat de stroom eruit gaat?”</p>
                         </blockquote>
                         <p class="m-weg">Een batterij is een goed begin. Maar of die echt ruimte maakt, hangt af van hoe je hem aanstuurt.</p>
                     </div>
-                    <figure><div class="plant ph-plant">Beeld volgt</div></figure>
+                    <figure><div class="plant" data-state="krap"></div></figure>
                 </div>
                 <a href="#meten" class="sec-next" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
             </section>
@@ -534,7 +537,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                             <p class="a-intro">Installateur Factor 50 en SAMBA.Energy pakten dit samen op. SAMBA deed het advies, de meting en de simulatie. Factor 50 zorgde voor de hardware.</p>
                             <p class="m-weg">We maten het verbruik van het pand door en rekenden uit wat de warmtepomp, de airco's en de laadpalen erbij zouden vragen. Zonder sturing vallen hun pieken samen en is de aansluiting te klein. Met slimme aansturing past het wel, als de batterij op het goede moment vol is.</p>
                         </div>
-                        <figure class="meten-fig"><div class="plant ph-plant">Beeld volgt</div></figure>
+                        <figure class="meten-fig"><div class="plant" data-state="meten"></div></figure>
                         <a href="#advies" class="sec-next sec-next--dark m-only" aria-label="Naar ons advies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
                     </div>
                     <div class="adv-page" id="advies">
@@ -553,8 +556,8 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                                 <p>Een batterij zonder slimme aansturing volgt vaste regels en is vaak leeg op het moment dat je hem nodig hebt. SAMBA plant hem vooruit op het weer, het verbruik en de stroomprijs. Zo is hij vol als de auto's laden en de warmtepomp draait.</p>
                             </details>
                             <details>
-                                <summary><span class="num">4</span><h3>Laadpalen en warmtepomp schuiven mee</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
-                                <p>Wat kan wachten, wacht even: de auto's laden en de warmtepomp draait als er ruimte is op de aansluiting. SAMBA's Grid Limiter bewaakt de 3 × 80 A.</p>
+                                <summary><span class="num">4</span><h3>Laadpalen, warmtepomp en airco’s schuiven mee</h3><svg class="adv-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></summary>
+                                <p>Wat kan wachten, wacht even: de auto's laden en de warmtepomp en airco's draaien als er ruimte is op de aansluiting. SAMBA's Grid Limiter bewaakt de 3 × 80 A.</p>
                             </details>
                         </div>
                     </div>
@@ -563,12 +566,12 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
             </section>
         </div>
 
-        <!-- QUOTE: nog aan te leveren (Hemubo of Factor 50) -->
+        <!-- QUOTE: nog aan te leveren (Factor 50) -->
         <section class="a-quote" id="quote" aria-label="Quote">
-            <img src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy">
+            <img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy">
             <blockquote>
                 <p><span class="volgt">Quote volgt</span></p>
-                <footer class="q-by"><b><span class="volgt">Naam</span></b> – <span class="volgt">functie, Hemubo of Factor 50</span></footer>
+                <footer class="q-by"><b><span class="volgt">Naam</span></b> – <span class="volgt">functie, Factor 50</span></footer>
             </blockquote>
             <a href="#implementatie" class="sec-next" aria-label="Naar het volgende deel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg></a>
         </section>
@@ -581,19 +584,20 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 <div class="res impl-kpis">
                     <article><h4>Zonnesysteem</h4><b>50 kWp</b><p>eigen stroom van het dak</p></article>
                     <article><h4>Batterij</h4><b>260 kWh</b><p>Met SAMBA's slimme aansturing</p></article>
-                    <article><h4>Flexibel vermogen</h4><b><span class="volgt">volgt</span></b><p>laadpalen en warmtepomp</p></article>
+                    <article><h4>Flexibel vermogen</h4><b><span class="volgt">volgt</span></b><p>laadpalen, warmtepomp en airco’s</p></article>
                 </div>
                 <div class="impl-text">
-                    <p class="a-intro">Factor 50 installeerde de zonnepanelen, de batterij en de laadpalen. Daarna nam SAMBA de aansturing over. Zo kan de installateur zich richten op de hardware en zorgen wij dat alles samenwerkt. SIMBA, ons forecast-algoritme, plant elke dag wanneer de batterij laadt en ontlaadt, wanneer de auto's laden en wanneer de warmtepomp draait. Ondertussen bewaakt onze Grid Limiter de aansluiting: wat geen haast heeft, wacht even.</p>
+                    <p class="a-intro">Factor 50 installeerde de zonnepanelen, de batterij en de laadpalen. Daarna nam SAMBA de aansturing over. Zo kan de installateur zich richten op de hardware en zorgen wij dat alles samenwerkt. SIMBA, ons forecast-algoritme, plant elke dag wanneer de batterij laadt en ontlaadt, wanneer de auto's laden en wanneer de warmtepomp en de airco's draaien. Ondertussen bewaakt onze Grid Limiter de aansluiting: wat geen haast heeft, wacht even.</p>
                 </div>
                 <figure class="dev-slider" aria-roledescription="slider" aria-label="Wat SAMBA per apparaat doet">
-                    <div class="dev-tabs"><button type="button" aria-current="true">Batterij</button><button type="button" aria-current="false">Laadpalen</button><button type="button" aria-current="false">Warmtepomp</button><button type="button" aria-current="false">Zonnepanelen</button></div>
+                    <div class="dev-tabs"><button type="button" aria-current="true">Batterij</button><button type="button" aria-current="false">Laadpalen</button><button type="button" aria-current="false">Warmtepomp</button><button type="button" aria-current="false">Airco’s</button><button type="button" aria-current="false">Zonnepanelen</button></div>
                     <div class="dev-media">
                         <div class="dev-track">
-                            <article class="dev-slide" aria-label="1 van 4: Batterij"><div class="dev-ph"><img src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Batterij</h4><span class="kw">260 kWh</span><p>Laadt op zonnestroom en op goedkope uren, en levert als het verbruik piekt. Zo komt er ruimte vrij op de aansluiting voor de auto's en de warmtepomp.</p></div></article>
-                            <article class="dev-slide" aria-label="2 van 4: Laadpalen"><div class="dev-ph"><img src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Laadpalen</h4><span class="kw">20 palen</span><p>De auto's laden als er zonnestroom over is of als stroom goedkoop is. Laden er veel tegelijk, dan verdeelt SAMBA het vermogen over de palen.</p></div></article>
-                            <article class="dev-slide" aria-label="3 van 4: Warmtepomp"><div class="dev-ph"><img src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Warmtepomp</h4><span class="kw"><span class="volgt">kW volgt</span></span><p>De temperatuur in het pand mag iets schuiven. Zo verwarmt de warmtepomp op zonnestroom en goedkope uren, en maakt hij ruimte als de laadpalen die nodig hebben.</p></div></article>
-                            <article class="dev-slide" aria-label="4 van 4: Zonnepanelen"><div class="dev-ph"><img src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Zonnepanelen</h4><span class="kw">50 kWp</span><p>Leveren overdag stroom voor het pand en de auto's. Wat over is, gaat de batterij in in plaats van het net op.</p></div></article>
+                            <article class="dev-slide" aria-label="1 van 5: Batterij"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Batterij</h4><span class="kw">260 kWh</span><p>Laadt op zonnestroom en op goedkope uren, en levert als het verbruik piekt. Zo komt er ruimte vrij op de aansluiting voor de auto's en de warmtepomp.</p></div></article>
+                            <article class="dev-slide" aria-label="2 van 5: Laadpalen"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Laadpalen</h4><span class="kw">20 palen</span><p>De auto's laden als er zonnestroom over is of als stroom goedkoop is. Laden er veel tegelijk, dan verdeelt SAMBA het vermogen over de palen.</p></div></article>
+                            <article class="dev-slide" aria-label="3 van 5: Warmtepomp"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Warmtepomp</h4><span class="kw"><span class="volgt">kW volgt</span></span><p>De temperatuur in het pand mag iets schuiven. Zo verwarmt de warmtepomp op zonnestroom en goedkope uren, en maakt hij ruimte als de laadpalen die nodig hebben.</p></div></article>
+                            <article class="dev-slide" aria-label="4 van 5: Airco’s"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Airco’s</h4><span class="kw"><span class="volgt">kW volgt</span></span><p>Op zonnige dagen koelen de airco’s het pand alvast voor op eigen zonnestroom. Zo vragen ze minder op het moment dat de auto’s laden.</p></div></article>
+                            <article class="dev-slide" aria-label="5 van 5: Zonnepanelen"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Zonnepanelen</h4><span class="kw">50 kWp</span><p>Leveren overdag stroom voor het pand en de auto's. Wat over is, gaat de batterij in in plaats van het net op.</p></div></article>
                         </div>
                         <button type="button" class="dev-arrow dev-prev" aria-label="Vorig apparaat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
                         <button type="button" class="dev-arrow dev-next" aria-label="Volgend apparaat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
@@ -604,7 +608,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         </div>
 
         <section class="a-cta" id="cta">
-            <img src="/images/cases/hemubo/foto-volgt.svg" alt="" loading="lazy">
+            <img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy">
             <h2>Benieuwd wat slim aansturen bij jou oplevert?</h2>
             <div class="btns"><a class="btn btn-yellow" href="/draft/#request">Vraag een energiescan aan</a><a class="btn btn-ghost" href="/draft/#request">Plan een demo</a></div>
         </section>
@@ -644,6 +648,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         </div>
     </div>
 </footer>
+<script src="/draft2/klanten/kantoor.js?v=20261224a"></script>
 <script>
     (function () {
         var bar = document.querySelector('.st-progress');
@@ -672,10 +677,30 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         window.addEventListener('resize', function () { go(cur); });
         upd();
     })();
-/* advies: er staat steeds één advies open; bij een klik blijft de onderkant van het vak staan
-   (zelfde gedrag als bij Oedipus, maar zonder fabriekje) */
+/* Advies openklappen laat het in het kantoorpand zien; er staat steeds één advies open.
+   Advies 3 wisselt tussen een batterij zonder sturing (leeg op de piek) en met SAMBA (vol) */
 (function () {
+    var plantEl = document.querySelector('#meten .plant');
     var items = document.querySelectorAll('#meten .advice details');
+    if (!items.length) return;
+    var MAP = ['adv-zon', 'adv-batt', ['zonder', 'met'], 'adv-flex'];
+    var cyc = null;
+    function apply() {
+        if (!plantEl || !plantEl._plant) return;
+        var open = -1;
+        Array.prototype.forEach.call(items, function (d, i) { if (d.open) open = i; });
+        var st = open >= 0 ? MAP[open] : 'meten';
+        if (cyc) { cyc.stop(); cyc = null; }
+        if (Array.isArray(st)) {
+            plantEl.setAttribute('data-state', st[0]);
+            cyc = window.SambaPlant.cycle(plantEl._plant, st);
+            cyc.start();
+        } else {
+            plantEl.setAttribute('data-state', st);
+            plantEl._plant.set(st);
+        }
+    }
+    /* omhoog uitklappen: bij een klik blijft de onderkant van het vak staan en schuift de pagina mee */
     Array.prototype.forEach.call(items, function (d) {
         d.querySelector('summary').addEventListener('click', function (e) {
             e.preventDefault();
@@ -690,6 +715,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
             html.style.scrollBehavior = '';
         });
     });
+    Array.prototype.forEach.call(items, function (d) { d.addEventListener('toggle', apply); });
 })();
 </script>
 </body>
