@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <!-- tijdelijk: er is nog geen foto van Hemubo -->
+  <defs>
+    <pattern id="h" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="28" height="28" fill="#2B2B2B"/>
+      <rect width="2" height="28" fill="#353535"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#h)"/>
+  <rect x="640" y="462" width="320" height="76" rx="38" fill="#212121" stroke="#5A5A5A" stroke-width="2"/>
+  <text x="800" y="510" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="28" font-weight="700" letter-spacing="5" fill="#9A9A9A">FOTO VOLGT</text>
+</svg>
