@@ -32,9 +32,9 @@
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lagere energiekosten',
         'cases.todo': 'Verhaal volgt',
-        'cases.c2.type': 'Installateur',
+        'cases.c2.type': 'Bouwbedrijf',
         'cases.c2.sector': 'Kantoor',
-        'cases.c2.result': 'meer eigen zonnestroom',
+        'cases.c2.result': 'limiet, en blijf toch groeien',
         'cases.c3.name': 'Boerderij',
         'cases.c3.sector': 'Agri',
         'cases.c3.result': 'limiet, en toch blijven groeien'
@@ -64,9 +64,9 @@
         'cases.c1.sector': 'Food',
         'cases.c1.result': 'lower energy costs',
         'cases.todo': 'Story coming soon',
-        'cases.c2.type': 'Installer',
+        'cases.c2.type': 'Construction company',
         'cases.c2.sector': 'Office',
-        'cases.c2.result': 'more own solar power',
+        'cases.c2.result': 'limit, and still keep growing',
         'cases.c3.name': 'Farm',
         'cases.c3.sector': 'Agri',
         'cases.c3.result': 'limit, and still keep growing'
