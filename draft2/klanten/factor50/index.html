@@ -65,7 +65,7 @@ html, body { overflow-x: clip; }
 /* Vraagstuk: foto achter de sectie, donker gemaakt, witte tekst (foto volgt) */
 #probleem { position: relative; isolation: isolate; color: var(--white); border-bottom: 0; }
 #probleem::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); z-index: -1;
-    background: linear-gradient(90deg, rgba(33,33,33,0.92) 0%, rgba(33,33,33,0.8) 50%, rgba(33,33,33,0.65) 100%), url(/images/cases/factor50/foto-volgt.svg) center / cover; }
+    background: linear-gradient(90deg, rgba(33,33,33,0.92) 0%, rgba(33,33,33,0.8) 50%, rgba(33,33,33,0.65) 100%), url(/images/cases/factor50/laadpalen-parkeerplaats.jpg) center / cover; }
 #probleem .chapter { background: var(--yellow); color: var(--dark); }
 #probleem .vraag { background: rgba(33, 33, 33, 0.82); border: 1px solid rgba(251, 251, 251, 0.16); }
 #probleem .plant { box-shadow: 0 0 0 1px rgba(251, 251, 251, 0.12); }
@@ -463,9 +463,11 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
     </nav>
     <div class="st-progress" aria-hidden="true"></div>
 
-    <!-- foto's: er is nog geen foto van dit project; overal staat foto-volgt.svg -->
+    <!-- foto's: nog geen foto's van dit project. Tijdelijk rechtenvrije foto's (CC0, Raysonho @ Open Grid Scheduler / Grid Engine, Wikimedia Commons:
+         File:SolarPoweredEVCharging.jpg = kantoor-carport.jpg, File:HyundaiAutoCanadaEVCharging.jpg = laadpalen-parkeerplaats.jpg).
+         Warmtepomp en airco's: foto-volgt.svg -->
     <header class="a-hero" id="top">
-        <img src="/images/cases/factor50/foto-volgt.svg" alt="">
+        <img src="/images/cases/factor50/kantoor-carport.jpg" alt="Een kantoorpand met ervoor een carport vol zonnepanelen, laadpalen en elektrische auto's">
         <div class="a-hero-inner">
             <span class="hero-sector">Kantoor</span>
             <span class="hero-type">Installateur</span>
@@ -493,7 +495,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                 </div>
                 <div class="wie-row">
                     <figure class="wie-photo">
-                        <div class="wie-media"><img class="wie-img" src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div>
+                        <div class="wie-media"><img class="wie-img" src="/images/cases/factor50/laadpalen-parkeerplaats.jpg" alt="Laadpalen op de parkeerplaats naast een bedrijfspand, met een elektrische auto en een bestelbus" loading="lazy"></div>
                     </figure>
                     <aside class="factbox" aria-label="Klantprofiel">
                         <h4>KLANTPROFIEL</h4>
@@ -568,7 +570,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
 
         <!-- QUOTE: nog aan te leveren (Factor 50) -->
         <section class="a-quote" id="quote" aria-label="Quote">
-            <img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy">
+            <img src="/images/cases/factor50/kantoor-carport.jpg" alt="" loading="lazy" style="object-position:30% center">
             <blockquote>
                 <p><span class="volgt">Quote volgt</span></p>
                 <footer class="q-by"><b><span class="volgt">Naam</span></b> – <span class="volgt">functie, Factor 50</span></footer>
@@ -593,11 +595,11 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
                     <div class="dev-tabs"><button type="button" aria-current="true">Batterij</button><button type="button" aria-current="false">Laadpalen</button><button type="button" aria-current="false">Warmtepomp</button><button type="button" aria-current="false">Airco’s</button><button type="button" aria-current="false">Zonnepanelen</button></div>
                     <div class="dev-media">
                         <div class="dev-track">
-                            <article class="dev-slide" aria-label="1 van 5: Batterij"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Batterij</h4><span class="kw">260 kWh</span><p>Laadt op zonnestroom en op goedkope uren, en levert als het verbruik piekt. Zo komt er ruimte vrij op de aansluiting voor de auto's en de warmtepomp.</p></div></article>
-                            <article class="dev-slide" aria-label="2 van 5: Laadpalen"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Laadpalen</h4><span class="kw">20 palen</span><p>De auto's laden als er zonnestroom over is of als stroom goedkoop is. Laden er veel tegelijk, dan verdeelt SAMBA het vermogen over de palen.</p></div></article>
+                            <article class="dev-slide" aria-label="1 van 5: Batterij"><div class="dev-ph"><img src="/images/cases/factor50/kantoor-carport.jpg" alt="Een batterijkast naast de laadpalen onder een zonnecarport" loading="lazy" style="object-position:88% center"></div><div class="dev-box"><h4>Batterij</h4><span class="kw">260 kWh</span><p>Laadt op zonnestroom en op goedkope uren, en levert als het verbruik piekt. Zo komt er ruimte vrij op de aansluiting voor de auto's en de warmtepomp.</p></div></article>
+                            <article class="dev-slide" aria-label="2 van 5: Laadpalen"><div class="dev-ph"><img src="/images/cases/factor50/laadpalen-parkeerplaats.jpg" alt="Laadpalen op een bedrijfsparkeerplaats met een elektrische auto" loading="lazy" style="object-position:40% center"></div><div class="dev-box"><h4>Laadpalen</h4><span class="kw">20 palen</span><p>De auto's laden als er zonnestroom over is of als stroom goedkoop is. Laden er veel tegelijk, dan verdeelt SAMBA het vermogen over de palen.</p></div></article>
                             <article class="dev-slide" aria-label="3 van 5: Warmtepomp"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Warmtepomp</h4><span class="kw"><span class="volgt">kW volgt</span></span><p>De temperatuur in het pand mag iets schuiven. Zo verwarmt de warmtepomp op zonnestroom en goedkope uren, en maakt hij ruimte als de laadpalen die nodig hebben.</p></div></article>
                             <article class="dev-slide" aria-label="4 van 5: Airco’s"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Airco’s</h4><span class="kw"><span class="volgt">kW volgt</span></span><p>Op zonnige dagen koelen de airco’s het pand alvast voor op eigen zonnestroom. Zo vragen ze minder op het moment dat de auto’s laden.</p></div></article>
-                            <article class="dev-slide" aria-label="5 van 5: Zonnepanelen"><div class="dev-ph"><img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy"></div><div class="dev-box"><h4>Zonnepanelen</h4><span class="kw">50 kWp</span><p>Leveren overdag stroom voor het pand en de auto's. Wat over is, gaat de batterij in in plaats van het net op.</p></div></article>
+                            <article class="dev-slide" aria-label="5 van 5: Zonnepanelen"><div class="dev-ph"><img src="/images/cases/factor50/kantoor-carport.jpg" alt="Een carport met zonnepanelen voor een kantoorpand" loading="lazy" style="object-position:35% center"></div><div class="dev-box"><h4>Zonnepanelen</h4><span class="kw">50 kWp</span><p>Leveren overdag stroom voor het pand en de auto's. Wat over is, gaat de batterij in in plaats van het net op.</p></div></article>
                         </div>
                         <button type="button" class="dev-arrow dev-prev" aria-label="Vorig apparaat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"></polyline></svg></button>
                         <button type="button" class="dev-arrow dev-next" aria-label="Volgend apparaat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"></polyline></svg></button>
@@ -608,7 +610,7 @@ figure:not([data-now]) .cap[data-cap="sturing"] { display: inline; }
         </div>
 
         <section class="a-cta" id="cta">
-            <img src="/images/cases/factor50/foto-volgt.svg" alt="" loading="lazy">
+            <img src="/images/cases/factor50/laadpalen-parkeerplaats.jpg" alt="" loading="lazy">
             <h2>Benieuwd wat slim aansturen bij jou oplevert?</h2>
             <div class="btns"><a class="btn btn-yellow" href="/draft/#request">Vraag een energiescan aan</a><a class="btn btn-ghost" href="/draft/#request">Plan een demo</a></div>
         </section>
